@@ -1,0 +1,2279 @@
+
+  <!-- Casino 2 -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Wesbets</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Archivo:wght@800;900&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cb-dark': '#0f0b15',
+                        'cb-stripe': '#16111e',
+                        'cb-orange': '#FF7A2F',
+                        'cb-volt': '#D8FF5B',
+                        'cb-lavender': '#C5A3FF',
+                        'cb-nav': 'rgba(255, 255, 255, 0.7)',
+                        brand: '#CCFF00',
+                        darkBg: '#0B0B0F',
+                        cardBg: '#1A1A22',
+                        accentPurple: '#8B5CF6',
+                        borderPurple: '#3B2A5E',
+                        'cb-black': '#0b0a0c',
+                        'cb-orange': '#ff6b3d',
+                        'cb-lime': '#d4ff3f',
+                        'cb-purple': '#a855f7',
+                        'cb-dark-gray': '#1a1a1e',
+                        'cloudBlack': '#0b0a0c',
+                        'cloudDark': '#0e0e0e',
+                        'cloudPurple': '#2d1b4d',
+                        'cloudOrange': '#ff6b3d',
+                        'cloudLime': '#daff47',
+                        'cloudGrey': '#a3a3a3',
+                        'casino-bg': '#0d0b0e',
+                        'casino-card': '#161317',
+                        'purple-accent': '#8b5cf6',
+                        'cb-card': '#1a1a1c',
+                        'cb-accent': '#d4ff3f',
+                        'cb-orange': '#ff5c35',
+                        'cb-purple-bg': '#2d1b4d',
+                        'cb-text-gray': '#a1a1a1',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Archivo', 'sans-serif'],
+                        'heading': ['Orbitron', 'sans-serif'],
+                        'body': ['Inter', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "radial-gradient(circle at 50% -20%, #1a1226 0%, #0f0b15 60%)",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .stripe-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .stripe {
+            position: absolute;
+            width: 200px;
+            height: 150%;
+            background: linear-gradient(to bottom, transparent, #16111e, transparent);
+            transform: rotate(-10deg) skewX(-5deg);
+            filter: blur(40px);
+            opacity: 0.4;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .glass-purple { background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(139, 92, 246, 0) 100%); border: 1px solid #3B2A5E; }
+        .banner-glow { box-shadow: 0 0 20px rgba(139, 92, 246, 0.15); }
+
+        .banner-row {
+            transition: transform 1.2s cubic-bezier(0.25, 0.1, 0.25, 1), max-width 1.2s cubic-bezier(0.25, 0.1, 0.25, 1), margin 1.2s ease;
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .banner-row.expanded {
+            max-width: 98vw !important;
+            transform: scale(1.15) translateY(-4px);
+            margin-left: auto !important;
+            margin-right: auto !important;
+            margin-top: -10px !important;
+            margin-bottom: 20px !important;
+            z-index: 30;
+            position: relative;
+        }
+ 
+        #navRow.banner-row.expanded {
+            transform: scale(1.1) translateY(-2px);
+            margin-top: -8px !important;
+            margin-bottom: 25px !important;
+            padding-top: 20px !important;
+        }
+
+        .payment-center-card {
+            transition: background 0.5s, box-shadow 0.6s, border-color 0.5s, transform 0.4s;
+            z-index: 5;
+            position: relative;
+        }
+        .payment-center-card.glow {
+            background: linear-gradient(145deg, #352b4a, #221f33);
+            border-color: #7b1818 !important;
+            box-shadow: 0 0 50px #651d1d, 0 0 90px #a0217ab3;
+            transform: scale(1.06);
+        }
+
+        .slide-left, .slide-right {
+            transition: transform 0.9s cubic-bezier(0.15, 0.9, 0.25, 1.1), opacity 0.6s;
+            will-change: transform;
+        }
+        .slide-right.active {
+            transform: translateX(80px) scale(1.15);
+        }
+        .slide-left.active {
+            transform: translateX(-80px) scale(1.15);
+        }
+        @media (max-width: 768px) {
+            .slide-right.active { transform: translateX(40px) scale(1.08); }
+            .slide-left.active { transform: translateX(-40px) scale(1.08); }
+        }
+
+        .main-content-fade {
+            transition: opacity 0.6s ease, filter 0.6s ease;
+            opacity: 1;
+            filter: blur(0px);
+        }
+        .main-content-fade.fade-out {
+            opacity: 0.6;
+            filter: blur(4px);
+            pointer-events: none;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #0e0e0e;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .scroll-container {
+            width: 100%;
+            background: #0e0e0e;
+        }
+        
+        .sticky-sections-container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 40px auto;
+            border: 2px solid #3B2A5E;
+            border-radius: 40px;
+            overflow: hidden;           
+            background: #0e0e0e;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            position: relative;
+            display: block;
+            overflow: visible;
+        }
+        
+        .section {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            will-change: transform;
+            box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.7);
+            border-bottom: 1px solid #3B2A5E;
+        }
+        
+        .section-3 {
+            border-bottom: none;
+        }
+        
+        .section-1 { z-index: 10; background: #0e0e0e; }
+        .section-2 { z-index: 20; background: #110f12; }
+        .section-3 { z-index: 30; background: #0e0e0e; }
+        .sticky-panel {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: inherit;
+        }
+        .panel1 { background: #0e0e0e; }
+        .panel2 { background: #110f12; }
+        .panel3 { background: #0e0e0e; }
+        .section-container {
+            width: 82%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        @media (min-width: 640px) {
+            .section-container { width: 78%; }
+        }
+        @media (min-width: 1024px) {
+            .section-container { width: 75%; }
+        }
+        .glass-gradient { background: linear-gradient(145deg, #1a1a1c 0%, #121212 100%); }
+        .app-shadow { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+        .gradient-bg { background: radial-gradient(circle at 70% 30%, #2a1b3d 0%, #110f12 60%); }
+        .card-glow { box-shadow: 0 0 20px rgba(124,58,237,0.15); }
+        .coin-float { animation: float 6s ease-in-out infinite; }
+        @keyframes float { 0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-20px) rotate(10deg);} }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+        .image-mask { mask-image: linear-gradient(to bottom, black 80%, transparent 100%); }
+        button { cursor: pointer; min-height: 48px; }
+        .overflow-x-auto { -webkit-overflow-scrolling: touch; }
+
+        #mainContent {
+            overflow: visible !important;
+        }
+
+        footer .flex-wrap {
+            position: relative;
+            z-index: 10;
+        }
+        #rightLogos.slide-left.active {
+            z-index: 1;
+        }
+        #paymentCard {
+            z-index: 20;
+        }
+        #leftLogos {
+            z-index: 15;
+        }
+        .aspect-box {
+            transition: transform 0.2s;
+        }
+
+        .glass-card {
+            background: linear-gradient(180deg, rgba(26, 26, 30, 0.8) 0%, rgba(11, 10, 12, 1) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .text-glow-orange { text-shadow: 0 0 15px rgba(255, 107, 61, 0.5); }
+        .bg-purple-radial {
+            background: radial-gradient(circle at center, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
+        }
+        @keyframes float2 {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float { animation: float2 3s ease-in-out infinite; }
+        @keyframes celebration {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.02); }
+        }
+        .animate-celebrate { animation: celebration 0.6s ease-in-out infinite; }
+        .orion-gradient {
+            background: radial-gradient(circle at center, #4c1d95 0%, #0b0a0c 100%);
+        }
+        .phone-shadow {
+            filter: drop-shadow(0 25px 25px rgba(0,0,0,0.9));
+        }
+
+        section { opacity: 0; transform: translateY(20px); transition: all 0.8s ease-out; }
+        section.visible { opacity: 1; transform: translateY(0); }
+
+        @keyframes slideLeftRightDrop {
+            0% { opacity: 0.3; transform: translateX(-40px) translateY(0); }
+            50% { opacity: 1; transform: translateX(8px) translateY(12px); }
+            100% { opacity: 1; transform: translateX(0) translateY(0); }
+        }
+        .animate-fish {
+            animation: slideLeftRightDrop 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+        @keyframes slideLeftRightUp {
+            0% { opacity: 0.3; transform: translateX(-40px) translateY(0); }
+            50% { opacity: 1; transform: translateX(8px) translateY(-12px); }
+            100% { opacity: 1; transform: translateX(0) translateY(0); }
+        }
+        .animate-slot {
+            animation: slideLeftRightUp 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+        @keyframes slideRightLeftDrop {
+            0% { opacity: 0.3; transform: translateX(40px) translateY(0); }
+            50% { opacity: 1; transform: translateX(-8px) translateY(12px); }
+            100% { opacity: 1; transform: translateX(0) translateY(0); }
+        }
+        .animate-links {
+            animation: slideRightLeftDrop 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+        @keyframes slideRightLeftUp {
+            0% { opacity: 0.3; transform: translateX(40px) translateY(0); }
+            50% { opacity: 1; transform: translateX(-8px) translateY(-12px); }
+            100% { opacity: 1; transform: translateX(0) translateY(0); }
+        }
+        .animate-table {
+            animation: slideRightLeftUp 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+        @keyframes smoothShake {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            15% { transform: translate(-3px, 1px) rotate(-1deg); }
+            30% { transform: translate(4px, -1px) rotate(1.5deg); }
+            45% { transform: translate(-4px, -2px) rotate(-1.8deg); }
+            60% { transform: translate(3px, 2px) rotate(1.2deg); }
+            75% { transform: translate(-2px, -1px) rotate(-0.8deg); }
+            90% { transform: translate(1px, 1px) rotate(0.5deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+        .animate-shake-smooth {
+            animation: smoothShake 2.5s ease-in-out infinite;
+        }
+        .slanted-right {
+            transform: perspective(800px) rotateY(-8deg) rotateX(2deg);
+            transition: transform 0.4s ease;
+        }
+        .slanted-right:hover {
+            transform: perspective(800px) rotateY(-4deg) rotateX(1deg) scale(1.02);
+        }
+        .feature-icon-large {
+            width: 5rem !important;
+            height: 5rem !important;
+            border-width: 3px !important;
+        }
+        .feature-icon-large .inner-icon {
+            font-size: 2rem;
+        }
+        .feature-text-large h3 {
+            font-size: 1.5rem;
+            line-height: 2rem;
+        }
+        .feature-text-large p {
+            font-size: 1rem;
+        }
+        .space-y-16 > * { margin-bottom: 4rem; }
+
+        .purple-gradient-border {
+            background: linear-gradient(to bottom right, #8b5cf6, transparent 40%, transparent 60%, #8b5cf6);
+            padding: 1px;
+            border-radius: 1.5rem;
+        }
+        .inner-card {
+            background: radial-gradient(circle at top left, #1c181d, #0d0b0e);
+            border-radius: 1.45rem;
+        }
+
+        .gradient-purple {
+            background: radial-gradient(circle at center, #2d1b4d 0%, #0f0f12 100%);
+        }
+        .text-outline {
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.1);
+        }
+  
+        .hover-scale {
+            transition: transform 0.15s ease;
+        }
+        .hover-scale:active {
+            transform: scale(0.98);
+        }
+
+        .text-cb-text-gray {
+            color: #a1a1a1;
+        }
+        .hover\:bg-purple-accent:hover {
+            background-color: #8b5cf6;
+        }
+        #rules-book {
+            transition: transform 0.15s ease;
+        }
+
+        .regular-content {
+            position: relative;
+            z-index: 60;
+            background: #0e0e0e;
+        }
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .hero-video-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .hero-video-iframe {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100vw;
+            height: 56.25vw; 
+            min-height: 100vh;
+            min-width: 177.77vh; 
+            pointer-events: none;
+            border: none;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(11, 0, 15, 0.6);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-section .stripe-container {
+            z-index: 2;
+        }
+        
+        .hero-section .relative.z-10 {
+            z-index: 3;
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            text-align: center;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40vh 1rem 0;
+        }
+        
+        .hero-content h1 {
+            text-align: center;
+        }
+        
+        .hero-content .mt-10 {
+            display: flex;
+            justify-content: center;
+        }
+        
+        .hero-content .mt-24 {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .hero-content .flex-wrap {
+            justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            /* Change 1: Make video play on mobile/tablet */
+            .hero-video-iframe {
+                display: block; /* Ensure it's displayed */
+            }
+            .hero-section {
+                background: none; /* Remove fallback background to show video */
+            }
+            
+            .hero-content {
+                padding: 30vh 1rem 0;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+                line-height: 1.2;
+            }
+            
+            .sticky-sections-container {
+                width: 95%;
+                border-radius: 20px;
+            }
+            
+            .section {
+                height: auto;
+                min-height: 100vh;
+            }
+            
+            .sticky-panel {
+                height: auto;
+                min-height: 100vh;
+                padding: 2rem 0;
+            }
+            
+            .section-container {
+                width: 90%;
+                padding: 1rem 0;
+            }
+            
+            .grid {
+                gap: 1rem;
+            }
+            
+            .feature-icon-large {
+                width: 3.5rem !important;
+                height: 3.5rem !important;
+            }
+            
+            .feature-text-large h3 {
+                font-size: 1.2rem;
+                line-height: 1.5rem;
+            }
+            
+            .feature-text-large p {
+                font-size: 0.875rem;
+            }
+            
+            .space-y-16 {
+                margin-bottom: 2rem;
+            }
+            
+            .bg-purple-radial {
+                padding: 1rem 0;
+            }
+            
+            .w-96.h-96 {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .lg\:w-\[450px\].lg\:h-\[450px\] {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .grid-cols-1.md\:grid-cols-2 {
+                grid-template-columns: 1fr;
+            }
+            
+            .flex-col.md\:flex-row {
+                flex-direction: column;
+            }
+            
+            .gap-12.md\:gap-24 {
+                gap: 2rem;
+            }
+            
+            .w-\[320px\].sm\:w-\[450px\] {
+                width: 280px;
+            }
+            
+            .w-\[180px\].sm\:w-\[240px\] {
+                width: 160px;
+            }
+            
+            .text-right {
+                text-align: left;
+            }
+            
+            .group .flex.items-start {
+                flex-direction: row;
+            }
+            
+            .group .text-right {
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .grid-cols-2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .gap-4 {
+                gap: 0.75rem;
+            }
+            
+            .p-4 {
+                padding: 0.75rem;
+            }
+            
+            .text-3xl {
+                font-size: 1.875rem;
+            }
+            
+            .text-4xl {
+                font-size: 2rem;
+            }
+            
+            .text-5xl {
+                font-size: 2.25rem;
+            }
+            
+            .mt-24 {
+                margin-top: 4rem;
+            }
+            
+            .flex-wrap.items-center.gap-8.lg\:gap-12 {
+                gap: 1rem;
+            }
+            
+            .h-8.w-auto {
+                height: 1.5rem;
+            }
+            
+            .text-sm.ml-2 {
+                font-size: 0.75rem;
+            }
+        }
+
+        header.fixed {
+            background: rgba(15, 11, 21, 0.95) !important;
+            backdrop-filter: blur(8px) !important;
+            -webkit-backdrop-filter: blur(8px) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        button {
+            outline: none !important;
+            box-shadow: none !important;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        button:focus {
+            outline: none !important;
+            box-shadow: none !important;
+        }
+
+        button:focus-visible {
+            outline: none !important;
+            box-shadow: none !important;
+        }
+
+        .language-selector-simple {
+            position: relative;
+            display: inline-block;
+            margin-left: 15px;
+        }
+
+        .selected-language {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 6px 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .selected-language:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(52, 152, 219, 0.5);
+        }
+
+        .selected-flag {
+            width: 20px;
+            height: 15px;
+            object-fit: cover;
+            border-radius: 3px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .dropdown-arrow {
+            margin-left: auto;
+            color: #3498db;
+            transition: transform 0.3s ease;
+        }
+
+        .language-selector-simple.active .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .language-select-hidden {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        @media (max-width: 768px) {
+            .language-selector-simple {
+                margin-left: 8px;
+            }
+            
+            .selected-language {
+                padding: 4px 8px;
+                font-size: 12px;
+                gap: 4px;
+            }
+            
+            .selected-flag {
+                width: 16px;
+                height: 12px;
+            }
+        }
+
+        .floating-socials {
+            position: fixed;
+            right: 10px;
+            top: 70%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .floating-socials {
+                right: 5px;
+                gap: 3px;
+            }
+            
+            .social-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+            
+            .social-text {
+                font-size: 8px;
+                padding: 2px 4px;
+            }
+        }
+
+        .social-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .social-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            animation: socialGlow 2s infinite ease-in-out;
+        }
+
+        .social-icon i {
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+
+        .social-icon.messenger { background: linear-gradient(135deg, #00B2FF, #006AFF); }
+        .social-icon.whatsapp { background: linear-gradient(135deg, #25D366, #128C7E); }
+        .social-icon.telegram { background: linear-gradient(135deg, #0088cc, #005c99); }
+        .social-icon.instagram { background: linear-gradient(45deg, #f09433, #d62976, #962fbf, #4f5bd5); }
+
+        @keyframes socialGlow {
+            0% { box-shadow: 0 0 5px rgba(255,255,255,0.3), 0 0 10px currentColor; }
+            50% { box-shadow: 0 0 20px rgba(255,255,255,0.6), 0 0 30px currentColor; }
+            100% { box-shadow: 0 0 5px rgba(255,255,255,0.3), 0 0 10px currentColor; }
+        }
+
+        .social-icon:hover {
+            transform: scale(1.1) translateX(-5px);
+            animation: none;
+            box-shadow: 0 0 30px currentColor;
+        }
+
+        .social-text {
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: rgba(0,0,0,0.5);
+            padding: 4px 8px;
+            border-radius: 20px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.2);
+            white-space: nowrap;
+            opacity: 0;
+            transform: translateX(10px);
+            transition: all 0.3s ease;
+        }
+
+        .social-item:hover .social-text {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Mobile Menu Styles */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 400px;
+            height: 100vh;
+            background: #0f0b15;
+            z-index: 1000;
+            transition: right 0.3s ease;
+            padding: 2rem 1.5rem;
+            border-left: 1px solid rgba(139, 92, 246, 0.3);
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-menu-close {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .mobile-menu-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+            display: block;
+            text-decoration: none;
+        }
+
+        .mobile-menu-item:hover {
+            color: #8b5cf6;
+            padding-left: 10px;
+        }
+
+        .mobile-menu-socials {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+
+        .mobile-menu-social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        @media (min-width: 1025px) {
+            .mobile-menu-trigger {
+                display: none !important;
+            }
+        }
+    </style>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  
+    <div class="floating-socials">
+        <div class="social-item">
+            <a href="https://www.facebook.com/profile.php?id=61586380964033" target="_blank" class="social-icon messenger">
+                <i class="fab fa-facebook-messenger"></i>
+            </a>
+            <span class="social-text">Start play</span>
+        </div>
+        
+        <div class="social-item">
+            <a href="https://www.facebook.com/profile.php?id=61586380964033" target="_blank" class="social-icon whatsapp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <span class="social-text">Start play</span>
+        </div>
+      
+        <div class="social-item">
+            <a href="https://t.me/crx_15" target="_blank" class="social-icon telegram">
+                <i class="fab fa-telegram-plane"></i>
+            </a>
+            <span class="social-text">Start play</span>
+        </div>
+      
+        <div class="social-item">
+            <a href="https://www.instagram.com/wesbets1.0/" target="_blank" class="social-icon instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <span class="social-text">Start play</span>
+        </div>
+    </div>
+
+    <header class="fixed top-0 left-0 w-full z-50 bg-cb-dark/95 backdrop-blur-md px-4 lg:px-10 py-3 lg:py-4 flex items-center justify-between border-b border-white/5">
+        <!-- Left side: Logo -->
+        <a href="index.html" class="flex items-center gap-3 lg:gap-4 cursor-pointer group">
+            <img src="assets/wesbets logo bg removed.png" alt="Wesbets Gaming" class="h-12 lg:h-16 w-auto transition-transform group-hover:scale-105">
+            <div class="flex items-center gap-1.5">
+                
+                <span class="text-xl lg:text-3xl font-black tracking-tighter italic">Wesbets</span>
+                
+            </div>
+        </a>
+
+        <nav class="hidden lg:flex absolute left-1/2 transform -translate-x-1/2 items-center gap-6 text-sm font-semibold text-cb-nav">
+            <a href="index.html" class="hover:text-white transition-colors">Home</a>
+            <a href="about.html" class="hover:text-white transition-colors">About</a>
+            <a href="games.html" class="hover:text-white transition-colors">Games</a>
+            <a href="terms.html" class="hover:text-white transition-colors">Terms & Policy</a>
+            <a href="rules.html" class="hover:text-white transition-colors">Offers</a>
+            
+        </nav>
+
+        <!-- Right side: Login/Join buttons -->
+        <div class="flex items-center gap-2 lg:gap-3">
+            <div class="language-selector-simple hidden sm:block">
+                <div class="selected-language" id="selectedLanguage">
+                    <img src="https://flagcdn.com/w40/us.png" alt="US" class="selected-flag" id="selectedFlag">
+                    <span id="selectedLanguageName" class="hidden md:inline">English</span>
+                    <svg class="dropdown-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 9l6 6 6-6"/>
+                    </svg>
+                </div>
+                <select id="languageSelect" class="language-select-hidden" style="background-color: #66626d; color: white;">
+                    <optgroup label="Americas">
+                        <option value="es" data-flag="es" data-name="Español">🇪🇸 Spanish</option>
+                        <option value="es-mx" data-flag="mx" data-name="Español (México)">🇲🇽 Mexico</option>
+                        <option value="es-co" data-flag="co" data-name="Español (Colombia)">🇨🇴 Colombia</option>
+                        <option value="pt-br" data-flag="br" data-name="Português (Brasil)">🇧🇷 Brazil</option>
+                        <option value="fr" data-flag="fr" data-name="Français">🇫🇷 French</option>
+                        <option value="ru" data-flag="ru" data-name="Русский">🇷🇺 Russian</option>
+                        <option value="zh-CN" data-flag="cn" data-name="中文">🇨🇳 Chinese</option>
+                        <option value="de" data-flag="de" data-name="Deutsch">🇩🇪 German</option>
+                    </optgroup>
+                    <optgroup label="Western">
+                        <option value="en" data-flag="us" data-name="English (US)" selected>🇺🇸 US</option>
+                        <option value="en-gb" data-flag="gb" data-name="English (UK)">🇬🇧 UK</option>
+                    </optgroup>
+                </select>
+            </div>
+            
+            <div id="google_translate_element" style="display:none"></div>
+            
+            <a href="https://www.facebook.com/profile.php?id=61586380964033"  rel="noopener noreferrer">
+                <button class="px-4 lg:px-6 py-2 lg:py-0 bg-cb-lavender text-cb-dark rounded-full text-xs lg:text-sm font-bold hover:brightness-110 transition-all shadow-[0_0_20px_rgba(197,163,255,0.3)] whitespace-nowrap">
+                    PLAY NOW
+                </button>
+            </a>
+            
+            <!-- Mobile Menu Trigger -->
+            <button class="lg:hidden p-2 text-white mobile-menu-trigger" id="mobileMenuTrigger">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <span class="text-xl font-black tracking-tighter italic">Wesbets</span>
+            <div class="mobile-menu-close" id="mobileMenuClose">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </div>
+        </div>
+        
+        <div class="space-y-1">
+            <a href="index.html" class="mobile-menu-item">Home</a>
+            <a href="about.html" class="mobile-menu-item">About</a>
+            <a href="games.html" class="mobile-menu-item">Games</a>
+            <a href="terms.html" class="mobile-menu-item">Terms & Policy</a>
+            <a href="rules.html" class="mobile-menu-item">Offers</a>
+        </div>
+        
+        <!-- Mobile Language Selector -->
+
+        <div class="mt-6">
+            <label class="text-sm font-semibold text-gray-400 mb-2 block">Language</label>
+            <select id="mobileLanguageSelect" class="w-full bg-gradient-to-r from-purple-900/80 to-purple-800/80 border border-purple-500/30 rounded-xl p-3 text-white font-medium cursor-pointer">
+                <optgroup label="Americas" style="background: #2d1b4d; color: #a855f7;">
+                    <option value="es" data-flag="es" style="background: #1a1a2e; color: white;">🇪🇸 Spanish</option>
+                    <option value="es-mx" data-flag="mx" style="background: #1a1a2e; color: white;">🇲🇽 Mexico</option>
+                    <option value="pt-br" data-flag="br" style="background: #1a1a2e; color: white;">🇧🇷 Brazil</option>
+                    <option value="fr" data-flag="fr" style="background: #1a1a2e; color: white;">🇫🇷 French</option>
+                    <option value="ru" data-flag="ru" style="background: #1a1a2e; color: white;">🇷🇺 Russian</option>
+                    <option value="zh-CN" data-flag="cn" style="background: #1a1a2e; color: white;">🇨🇳 Chinese</option>
+                    <option value="de" data-flag="de" style="background: #1a1a2e; color: white;">🇩🇪 German</option>
+                </optgroup>
+                <optgroup label="Western" style="background: #2d1b4d; color: #a855f7;">
+                    <option value="en" data-flag="us" selected style="background: #1a1a2e; color: white;">🇺🇸 English (US)</option>
+                    <option value="en-gb" data-flag="gb" style="background: #1a1a2e; color: white;">🇬🇧 English (UK)</option>
+                </optgroup>
+            </select>
+        </div>
+        
+        <div class="mobile-menu-socials">
+            <a href="https://www.facebook.com/profile.php?id=61586380964033" target="_blank" class="mobile-menu-social-icon bg-[#1877F2]">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://www.instagram.com/wesbets1.0/" target="_blank" class="mobile-menu-social-icon bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://t.me/crx_15" target="_blank" class="mobile-menu-social-icon bg-[#0088cc]">
+                <i class="fab fa-telegram-plane"></i>
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61586380964033" target="_blank" class="mobile-menu-social-icon bg-[#25D366]">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- HERO SECTION-->
+    <section class="hero-section">
+        <div class="hero-video-container">
+            <iframe class="hero-video-iframe" 
+                    src="https://www.youtube.com/embed/11hVMXTJb70?autoplay=1&mute=1&loop=1&playlist=11hVMXTJb70&controls=0&showinfo=0&rel=0&iv_load_policy=3&modestbranding=1&disablekb=1&fs=0" 
+                    allow="autoplay; encrypted-media"
+                    allowfullscreen>
+            </iframe>
+        </div>
+    
+        <div class="hero-overlay"></div>
+        
+        <div class="stripe-container">
+            <div class="stripe" style="left: 10%;"></div>
+            <div class="stripe" style="left: 35%;"></div>
+            <div class="stripe" style="left: 60%;"></div>
+            <div class="stripe" style="left: 85%;"></div>
+        </div>
+
+        <!-- Hero content -->
+        <div class="relative z-10 hero-content">
+            <h1 class="text-3xl md:text-4xl lg:text-[80px] font-heading italic font-black leading-tight uppercase tracking-tight">
+                <span>#1 CRYPTO <span class="text-cb-orange">CASINO</span></span>
+            </h1>
+
+            <div class="mt-6 lg:mt-10">
+
+                <a href="https://www.facebook.com/profile.php?id=61586380964033"  rel="noopener noreferrer">
+                    <button class="px-5 py-3 bg-cb-volt text-cb-dark rounded-[24px] text-sm lg:text-lg font-black hover:scale-105 hover:bg-red-600 hover:text-white transition-all duration-300 shadow-[0_0_40px_rgba(216,255,91,0.2)] hover:shadow-[0_0_40px_rgba(255,0,0,0.3)]">
+                        Join now
+                    </button>
+                </a>
+                
+            </div>
+
+            <div class="mt-12 lg:mt-24 space-y-4 lg:space-y-6 opacity-80">
+                <p class="text-xs lg:text-sm font-medium tracking-wide">Accepted payment methods</p>
+                <div class="flex flex-wrap items-center justify-center gap-4 lg:gap-12">
+                    <div class="flex items-center justify-center group transition-all duration-300 hover:scale-110 hover:opacity-100 opacity-70">
+                        <img src="assets/payments/paypallogo.png" alt="Paypal" class="h-6 lg:h-8 w-auto">
+                        <span class="text-white font-bold text-xs lg:text-sm ml-1 lg:ml-2">Paypal</span>
+                    </div>
+                    <div class="flex items-center justify-center group transition-all duration-300 hover:scale-110 hover:opacity-100 opacity-70">
+                        <img src="assets/payments/bitcoinlogo.png" alt="Crypto" class="h-6 lg:h-8 w-auto">
+                        <span class="text-white font-bold text-xs lg:text-sm ml-1 lg:ml-2">Crypto   </span>
+                    </div>
+                    <div class="flex items-center justify-center group transition-all duration-300 hover:scale-110 hover:opacity-100 opacity-70">
+                        <img src="assets/payments/chimelogo.png" alt="Chime" class="h-6 lg:h-8 w-auto">
+                        <span class="text-white font-bold text-xs lg:text-sm ml-1 lg:ml-2">Chime</span>
+                    </div>
+                    <div class="flex items-center justify-center group transition-all duration-300 hover:scale-110 hover:opacity-100 opacity-70">
+                        <img src="assets/payments/cashapplogo.png" alt="Cash App" class="h-6 lg:h-8 w-auto">
+                        <span class="text-white font-bold text-xs lg:text-sm ml-1 lg:ml-2">Cash App</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Change 2: Vertical gap in mobile view added via mt-10 md:mt-0 -->
+    <div id="mainContent" class="max-w-[1200px] mx-auto border-2 border-borderPurple rounded-[20px] lg:rounded-[40px] p-3 lg:p-6 min-h-screen relative overflow-hidden my-5 lg:my-10 bg-darkBg">
+        
+        <header class="flex flex-wrap items-center justify-between gap-4 mb-6 lg:mb-8">
+            <!-- Left section -->
+            <div class="bg-cardBg/50 p-2 lg:p-3 rounded-full border border-white/10 hover:bg-cardBg transition cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white/60"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+            
+            <div class="absolute left-1/2 transform -translate-x-1/2">
+                <div class="flex items-center gap-1 lg:gap-2 bg-black/40 px-2 lg:px-4 py-1 lg:py-2 rounded-full border border-white/10">
+                    <span class="text-orange-400 text-xs lg:text-base">₿</span>
+                    <span class="font-bold text-xs lg:text-sm">$4,420.00</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-white/40"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+                <button class="bg-brand text-black font-extrabold px-3 lg:px-6 py-1 lg:py-2 rounded-full text-xs lg:text-sm hover:brightness-110 transition ml-2">Deposit</button>
+            </div>
+            
+            <div class="flex items-center gap-1 lg:gap-3">
+                <div class="relative bg-cardBg p-1 lg:p-2 rounded-xl border border-white/5">
+                    <span class="absolute -top-1 -right-1 bg-accentPurple text-[8px] px-1 rounded-sm font-bold">15</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                </div>
+                <div class="bg-cardBg p-1 lg:p-2 rounded-xl border border-white/5 cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+                <div class="bg-cardBg p-1 lg:p-2 rounded-xl border border-white/5 cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
+                
+                <div class="flex items-center gap-1 lg:gap-3 bg-white/5 px-2 lg:px-4 py-1 lg:py-2 rounded-2xl border border-white/5">
+                    <div class="bg-accentPurple/20 p-1 lg:p-2 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-accentPurple"><path d="M20 12V8H4v4"/><path d="M2 12h20"/><path d="M7 12V8"/><path d="M17 12V8"/><path d="M12 12V8"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M12 12v10"/><path d="M12 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg></div>
+                    <div class="hidden sm:block">
+                        <p class="text-[9px] lg:text-[11px] font-bold">Rewards</p>
+                        <p class="text-[7px] lg:text-[9px] text-white/40">Play to add</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white/10 w-8 h-8 lg:w-10 lg:h-10 rounded-full border border-white/20 flex items-center justify-center cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-white/40"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </div>
+            </div>
+        </header>
+
+        <!-- Change 2: Added mt-10 for mobile gap, md:mt-0 to remove on larger screens -->
+        <section id="bannerRow" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 lg:gap-4 mb-6 lg:mb-8 banner-row mt-10 md:mt-0 pt-4 lg:pt-6">
+            <!-- card 1 -->
+            <div class="relative bg-cardBg rounded-[20px] lg:rounded-[32px] p-4 lg:p-6 border-2 border-white/5 overflow-hidden group banner-glow h-24 lg:h-32 bg-cover bg-center bg-no-repeat" style="background-image: url('assets/Cash.png');">
+                <div class="relative z-10">
+                    <h2 class="text-lg lg:text-2xl font-black text-brand mb-1">100% Welcome</h2>
+                    <button class="flex items-center gap-1 lg:gap-2 text-brand text-[9px] lg:text-[11px] font-bold hover:translate-x-1 transition-transform focus:outline-none focus:ring-0 active:outline-none">
+                        <span class="bg-brand text-black rounded-full p-1"><svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="m9 18 6-6-6-6"/></svg></span>
+                        Deposit
+                    </button>
+                </div>
+            </div>
+            <!-- card 2 -->
+            <div class="relative bg-cardBg rounded-[20px] lg:rounded-[32px] p-4 lg:p-6 border-2 border-white/5 overflow-hidden group banner-glow h-24 lg:h-32">
+                <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('assets/Player.png');"></div>
+                <div class="absolute inset-0 bg-black/40"></div>
+                <div class="relative z-10">
+                    <h2 class="text-lg lg:text-2xl font-black text-accentPurple mb-1 italic">40-50% Reload</h2>
+                    <button class="flex items-center gap-1 lg:gap-2 text-white/80 text-[9px] lg:text-[11px] font-bold group-hover:text-white transition-colors">
+                        <span class="bg-white/10 rounded-full p-1"><svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="m9 18 6-6-6-6"/></svg></span>
+                        Join
+                    </button>
+                </div>
+            </div>
+            <!-- card 3 -->
+            <div class="relative bg-cardBg rounded-[20px] lg:rounded-[32px] p-4 lg:p-6 border-2 border-white/5 overflow-hidden group banner-glow h-24 lg:h-32">
+                <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('assets/Zeus.png');"></div>
+                <div class="absolute inset-0 bg-black/40"></div>
+                <div class="relative z-10">
+                    <h2 class="text-lg lg:text-2xl font-black text-brand mb-1">50% Referral</h2>
+                    <button class="flex items-center gap-1 lg:gap-2 text-white/70 text-[9px] lg:text-[11px] font-bold group-hover:text-white transition-colors">
+                        <span class="bg-white/20 rounded-full p-1"><svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="m9 18 6-6-6-6"/></svg></span>
+                        Wins
+                    </button>
+                </div>
+            </div>
+        </section>
+
+     
+        <nav id="navRow" class="flex items-center gap-1 lg:gap-2 mb-6 lg:mb-8 overflow-x-auto no-scrollbar pb-2 banner-row">
+            <button class="flex flex-col items-center justify-center min-w-[70px] lg:min-w-[100px] h-16 lg:h-20 rounded-2xl border-2 border-accentPurple bg-accentPurple/10 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="text-accentPurple"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                <span class="text-[8px] lg:text-[10px] font-bold mt-1 lg:mt-2">For You</span>
+            </button>
+            <div class="h-8 lg:h-10 w-[1px] bg-white/10 mx-1 lg:mx-2"></div>
+            <div id="category-container" class="flex gap-1 lg:gap-2"></div>
+        </nav>
+
+        <div class="flex flex-wrap items-center gap-2 lg:gap-3 mb-6 lg:mb-8">
+            <div class="flex-1 min-w-[150px] lg:min-w-[200px] relative">
+                <input type="text" placeholder="Search..." class="w-full bg-white/5 border border-white/10 rounded-full py-1.5 lg:py-2.5 pl-8 lg:pl-10 pr-3 lg:pr-4 text-xs lg:text-sm focus:outline-none focus:border-brand/50 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="absolute left-3 top-1/2 -translate-y-1/2 text-white/30"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+            <div class="bg-white/5 border border-white/10 p-1.5 lg:p-2.5 rounded-xl cursor-pointer hover:bg-white/10 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M7 12h10M10 18h4"/></svg>
+            </div>
+            <div id="filter-pills" class="flex gap-1 lg:gap-2 overflow-x-auto no-scrollbar"></div>
+            <div class="bg-white/5 border border-white/10 p-1.5 lg:p-2 rounded-full cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+            </div>
+        </div>
+
+    
+        <section>
+            <h3 class="text-xs lg:text-sm font-bold text-white/40 mb-3 lg:mb-4 tracking-wide uppercase">Popular games</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2 lg:gap-4">
+                <a href="slots.html" class="group cursor-pointer block relative">
+                    <div class="aspect-[3/4] rounded-xl lg:rounded-2xl overflow-hidden border border-white/10 relative">
+                        <img src="https://casino.betmgm.ca/en/blog/wp-content/uploads/2024/09/A-gold-slot-machine-with-three-red-sevens-Online-jackpot-slots.jpg" alt="Reactoonz" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-10">
+                            <span class="bg-gradient-to-r from-purple-600 to-orange-500 text-white text-xs lg:text-sm font-bold px-3 lg:px-6 py-1 lg:py-3 rounded-full transform scale-75 group-hover:scale-100 transition-all duration-300 shadow-lg hover:scale-105">
+                                Play
+                            </span>
+                        </div>
+                        <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 p-1 lg:p-2 transition-all duration-300 group-hover:py-2 lg:group-hover:py-4 group-hover:bg-black/90 z-20">
+                            <p class="text-[8px] lg:text-[10px] font-black tracking-widest text-blue-400 text-center transition-all duration-300 group-hover:text-xs lg:group-hover:text-sm group-hover:text-blue-300">
+                                SLOTS
+                            </p>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="crash.html" class="group cursor-pointer block relative">
+                    <div class="aspect-[3/4] rounded-xl lg:rounded-2xl overflow-hidden border border-white/10 relative">
+                        <img src="https://crash-casino.com/wp-content/uploads/2023/06/lucky-jet-rocket-man-768x497.jpg" alt="Reactoonz" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-10">
+                            <span class="bg-gradient-to-r from-purple-600 to-orange-500 text-white text-xs lg:text-sm font-bold px-3 lg:px-6 py-1 lg:py-3 rounded-full transform scale-75 group-hover:scale-100 transition-all duration-300 shadow-lg hover:scale-105">
+                                Play
+                            </span>
+                        </div>
+                        <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 p-1 lg:p-2 transition-all duration-300 group-hover:py-2 lg:group-hover:py-4 group-hover:bg-black/90 z-20">
+                            <p class="text-[8px] lg:text-[10px] font-black tracking-widest text-blue-400 text-center transition-all duration-300 group-hover:text-xs lg:group-hover:text-sm group-hover:text-blue-300">
+                                CRASH
+                            </p>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="roulette.html" class="group cursor-pointer block relative">
+                    <div class="aspect-[3/4] rounded-xl lg:rounded-2xl overflow-hidden border border-white/10 relative">
+                        <img src="https://casino.hardrock.com/sacramento/-/media/project/shrss/hri/casinos/hard-rock/sacramento/blog/page-content-images/baccarat-casino-table-555x370.jpg?rev=6a9d30d4acfa4f7db4d8a9b3017070a7" alt="Book of Dead" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-10">
+                            <span class="bg-gradient-to-r from-purple-600 to-orange-500 text-white text-xs lg:text-sm font-bold px-3 lg:px-6 py-1 lg:py-3 rounded-full transform scale-75 group-hover:scale-100 transition-all duration-300 shadow-lg hover:scale-105">
+                                Play
+                            </span>
+                        </div>
+                        <div class="absolute bottom-1 lg:bottom-2 inset-x-0 text-center transition-all duration-300 group-hover:bottom-2 lg:group-hover:bottom-4 z-20">
+                            <p class="text-[8px] lg:text-[10px] font-bold text-orange-200 transition-all duration-300 group-hover:text-xs lg:group-hover:text-sm group-hover:text-orange-100">
+                                BACCARAT
+                            </p>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="aviator.html" class="group cursor-pointer block relative">
+                    <div class="absolute top-1 left-1 z-30 bg-accentPurple text-[6px] lg:text-[8px] font-black px-1 py-0.5 rounded-sm flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="6" height="6" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+                        </svg>
+                        CRAZY
+                    </div>
+                    <div class="aspect-[3/4] rounded-xl lg:rounded-2xl overflow-hidden border border-white/10 relative">
+                        <img src="https://www.evolution.com/wp-content/uploads/2022/01/crazy_time_bonus_game_pid_4.jpg" alt="RA" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20">
+                            <span class="bg-gradient-to-r from-purple-600 to-orange-500 text-white text-xs lg:text-sm font-bold px-3 lg:px-6 py-1 lg:py-3 rounded-full transform scale-75 group-hover:scale-100 transition-all duration-300 shadow-lg hover:scale-105">
+                                Play
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="chicken.html" class="group cursor-pointer block relative">
+                    <div class="aspect-[3/4] rounded-xl lg:rounded-2xl overflow-hidden border border-white/10 relative">
+                        <img src="https://play-lh.googleusercontent.com/9--DTcGDM8Cn6dEkvtlLmyeGiIZO8so3XuBgNn09Mys6SIirpSvzLn1eFiCjYwalKGxSfT0M-JqCBHqF6lqXnQ=w851-h2160-rw" alt="Crazy Time" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-10">
+                            <span class="bg-gradient-to-r from-purple-600 to-orange-500 text-white text-xs lg:text-sm font-bold px-3 lg:px-6 py-1 lg:py-3 rounded-full transform scale-75 group-hover:scale-100 transition-all duration-300 shadow-lg hover:scale-105">
+                                Play
+                            </span>
+                        </div>
+                        <div class="absolute bottom-0 inset-x-0 bg-red-600/60 p-1 text-center transition-all duration-300 group-hover:py-2 lg:group-hover:py-3 group-hover:bg-red-600/80 z-20">
+                            <p class="font-black text-[7px] lg:text-[9px] transition-all duration-300 group-hover:text-xs lg:group-hover:text-sm">
+                                TEMPLE
+                            </p>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="crash.html" class="group cursor-pointer block relative">
+                    <div class="aspect-[3/4] rounded-xl lg:rounded-2xl overflow-hidden border border-white/10 relative">
+                        <img src="https://www.casinohawks.com/wp-content/uploads/first_person_craps_thumbnail_1280x720_2020_09_01-1.png" alt="Mega slot" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-10">
+                            <span class="bg-gradient-to-r from-purple-600 to-orange-500 text-white text-xs lg:text-sm font-bold px-3 lg:px-6 py-1 lg:py-3 rounded-full transform scale-75 group-hover:scale-100 transition-all duration-300 shadow-lg hover:scale-105">
+                                Play
+                            </span>
+                        </div>
+                        <div class="absolute bottom-0 inset-x-0 bg-black/70 p-1 text-center transition-all duration-300 group-hover:py-2 lg:group-hover:py-3 group-hover:bg-black/90 z-20">
+                            <span class="text-[7px] lg:text-[9px] font-bold transition-all duration-300 group-hover:text-xs lg:group-hover:text-sm">
+                                DICE
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Dimmed cards (opacity-20) with hover effect -->
+                <a href="roulette.html" class="group cursor-pointer  hover:opacity-100 transition-opacity duration-300 block relative">
+                    <div class="aspect-[1/1] rounded-xl lg:rounded-2xl overflow-hidden border border-white/10 relative">
+                        <img src="https://play-lh.googleusercontent.com/GHpdsgLj9J74kkdRwUD1qF6KAcAMUS7ywgK9NoHj5w5ftkYZdIkEdtbvDdj8Vuqz8Q" alt="Reactoonz" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-10">
+                            <span class="bg-gradient-to-r from-purple-600 to-orange-500 text-white text-xs lg:text-sm font-bold px-3 lg:px-6 py-1 lg:py-3 rounded-full transform scale-75 group-hover:scale-100 transition-all duration-300 shadow-lg hover:scale-105">
+                                Play
+                            </span>
+                        </div>
+                        <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 p-1 lg:p-2 transition-all duration-300 group-hover:py-2 lg:group-hover:py-4 group-hover:bg-black/90 z-20">
+                            <p class="text-[8px] lg:text-[10px] font-black tracking-widest text-blue-400 text-center transition-all duration-300 group-hover:text-xs lg:group-hover:text-sm group-hover:text-blue-300">
+                                BLACK JACK
+                            </p>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="slots.html" class="group cursor-pointer  hover:opacity-100 transition-opacity duration-300 block relative">
+                    <div class="aspect-[1/1] rounded-xl lg:rounded-2xl overflow-hidden border border-white/10 relative">
+                        <img src="https://www.winindia.co.in/wp-content/uploads/Ludo-App.jpg" alt="Reactoonz" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-10">
+                            <span class="bg-gradient-to-r from-purple-600 to-orange-500 text-white text-xs lg:text-sm font-bold px-3 lg:px-6 py-1 lg:py-3 rounded-full transform scale-75 group-hover:scale-100 transition-all duration-300 shadow-lg hover:scale-105">
+                                Play
+                            </span>
+                        </div>
+                        <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 p-1 lg:p-2 transition-all duration-300 group-hover:py-2 lg:group-hover:py-4 group-hover:bg-black/90 z-20">
+                            <p class="text-[8px] lg:text-[10px] font-black tracking-widest text-blue-400 text-center transition-all duration-300 group-hover:text-xs lg:group-hover:text-sm group-hover:text-blue-300">
+                                LUDO
+                            </p>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="aviator.html" class="group cursor-pointer hover:opacity-100 transition-opacity duration-300 block relative">
+                    <div class="aspect-[1/1] rounded-xl lg:rounded-2xl overflow-hidden border border-white/10 relative">
+                        <img src="https://innovareacademics.in/blog/wp-content/uploads/2024/07/16-facts-about-roulette-1690805803.jpg" alt="Book of Dead" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-10">
+                            <span class="bg-gradient-to-r from-purple-600 to-orange-500 text-white text-xs lg:text-sm font-bold px-3 lg:px-6 py-1 lg:py-3 rounded-full transform scale-75 group-hover:scale-100 transition-all duration-300 shadow-lg hover:scale-105">
+                                Play
+                            </span>
+                        </div>
+                        <div class="absolute bottom-1 lg:bottom-2 inset-x-0 text-center transition-all duration-300 group-hover:bottom-2 lg:group-hover:bottom-4 z-20">
+                            <p class="text-[8px] lg:text-[10px] font-bold text-orange-200 transition-all duration-300 group-hover:text-xs lg:group-hover:text-sm group-hover:text-orange-100">
+                                ROULETTE
+                            </p>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="chicken.html" class="group cursor-pointer  hover:opacity-100 transition-opacity duration-300 block relative">
+                    <div class="aspect-[1/1] rounded-2xl overflow-hidden border border-white/10 relative">
+                        <img src="https://eidk95seyu2.exactdn.com/en/blog/wp-content/uploads/2025/02/aug16-casino-the-complete-guide-to-casual-arcade-style-casino-games-header-min.jpg?strip=all" alt="Book of Dead" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-10">
+                            <span class="bg-gradient-to-r from-purple-600 to-orange-500 text-white text-sm font-bold px-6 py-3 rounded-full transform scale-75 group-hover:scale-100 transition-all duration-300 shadow-lg hover:scale-105">
+                                Play Now
+                            </span>
+                        </div>
+                        <div class="absolute bottom-2 inset-x-0 text-center transition-all duration-300 group-hover:bottom-4 z-20">
+                            <p class="text-[10px] font-bold text-orange-200 transition-all duration-300 group-hover:text-sm group-hover:text-orange-100">
+                                ARCADE
+                            </p>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="roulette.html" class="group cursor-pointer  hover:opacity-100 transition-opacity duration-300 block relative">
+                    <div class="aspect-[1/1] rounded-2xl overflow-hidden border border-white/10 relative">
+                        <img src="https://www.evolution.com/wp-content/uploads/2024/12/infinite_bet_stacker_blackjack_website_thumbnail_700x700_2024_11_02.jpg" alt="Crazy Time" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-10">
+                            <span class="bg-gradient-to-r from-purple-600 to-orange-500 text-white text-sm font-bold px-6 py-3 rounded-full transform scale-75 group-hover:scale-100 transition-all duration-300 shadow-lg hover:scale-105">
+                                Play Now
+                            </span>
+                        </div>
+                        <div class="absolute bottom-0 inset-x-0 bg-red-600/60 p-1 text-center transition-all duration-300 group-hover:py-3 group-hover:bg-red-600/80 z-20">
+                            <p class="font-black text-[9px] transition-all duration-300 group-hover:text-sm">
+                                LIMITLESS BLACK JACK
+                            </p>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="chicken.html" class="group cursor-pointer  hover:opacity-100 transition-opacity duration-300 block relative">
+                    <div class="aspect-[1/1] rounded-2xl overflow-hidden border border-white/10 relative">
+                        <img src="https://clientarea.relax-gaming.com/gameassets/bountycounty/thumbnail2x/AX7YKRQmqKB35TPQR7cq/Thumbnail_BountyCounty_600x600.png" alt="Mega slot" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-10">
+                            <span class="bg-gradient-to-r from-purple-600 to-orange-500 text-white text-sm font-bold px-6 py-3 rounded-full transform scale-75 group-hover:scale-100 transition-all duration-300 shadow-lg hover:scale-105">
+                                Play Now
+                            </span>
+                        </div>
+                        <div class="absolute bottom-0 inset-x-0 bg-black/70 p-1 text-center transition-all duration-300 group-hover:py-3 group-hover:bg-black/90 z-20">
+                            <span class="text-[9px] font-bold transition-all duration-300 group-hover:text-sm">
+                                BOUNTY
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+    </div>
+
+
+    <footer class="max-w-[1200px] mx-auto mt-12 lg:mt-24 mb-8 lg:mb-12 px-3 lg:px-0">
+        <div class="flex flex-wrap justify-center items-center gap-3 lg:gap-4 md:gap-6 transition-all duration-500 relative">
+            <div class="flex items-center gap-3 lg:gap-4 md:gap-5 slide-right" id="leftLogos">
+                <div class="flex items-center gap-3 lg:gap-4 md:gap-5 slide-right" id="leftLogos">
+                    <div class="w-8 h-8 lg:w-12 lg:h-12 rounded-full bg-white flex items-center justify-center overflow-hidden">
+                        <img src="data:image/png;base64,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" alt="Mastercard" class="w-3 h-3 lg:w-5 lg:h-5 object-contain">
+                    </div>
+                   
+                    <div class="w-8 h-8 lg:w-12 lg:h-12 rounded-full bg-white flex items-center justify-center overflow-hidden">
+                        <img src="https://cdn.prod.website-files.com/67368a5ed2d15c6674d79564/677c3959fa9c073dbeb5aae1_chime.png" alt="Google Pay" class="w-5 lg:w-8 h-5 lg:h-8 object-contain">
+                    </div>
+                    
+                    <div class="w-8 h-8 lg:w-12 lg:h-12 rounded-full bg-white flex items-center justify-center overflow-hidden">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/PayPal.svg/960px-PayPal.svg.png" alt="Facebook" class="w-5 lg:w-8 h-5 lg:h-8 object-contain">
+                    </div>
+                    
+                    <div class="w-8 h-8 lg:w-12 lg:h-12 rounded-full bg-white flex items-center justify-center overflow-hidden">
+                        <img src="https://images.vexels.com/media/users/3/144837/isolated/preview/40f189daa5c0279718484ca5f5569f78-crypto-icon.png" alt="YouTube" class="w-5 lg:w-8 h-5 lg:h-8 object-contain">
+                    </div>
+                    <div class="w-8 h-8 lg:w-12 lg:h-12 rounded-full bg-white flex items-center justify-center overflow-hidden">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJDn0ojTITvcdAzMsfBMJaZC4STaDHzduleQ&s" alt="Facebook" class="w-5 lg:w-8 h-5 lg:h-8 object-contain">
+                    </div>
+                </div>
+            </div>
+            <div id="paymentCard" class="bg-zinc-900/50 border border-borderPurple rounded-2xl lg:rounded-3xl p-4 lg:p-6 md:p-8 flex flex-col items-center gap-3 lg:gap-6 payment-center-card">
+                <p class="text-[8px] lg:text-xs font-black tracking-[0.1em] lg:tracking-[0.2em] text-white">MANY WAYS TO PAY</p>
+                <div class="flex flex-wrap justify-center items-center gap-3 lg:gap-6">
+                    <span class="text-sm lg:text-xl font-bold italic tracking-tighter text-orange-400">Crypto</span>
+                    <span class="text-sm lg:text-xl font-bold italic tracking-tighter text-white">Cash App</span>
+                    <span class="text-sm lg:text-xl font-bold italic tracking-tighter text-green-400">Chime</span>
+                    <span class="text-sm lg:text-xl font-bold italic tracking-tighter text-blue-400">Paypal</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-3 lg:gap-4 md:gap-5 slide-left" id="rightLogos">
+                <div class="w-8 h-8 lg:w-12 lg:h-12 rounded-full bg-white flex items-center justify-center overflow-hidden">
+                    <img src="data:image/png;base64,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" alt="Mastercard" class="w-3 h-3 lg:w-5 lg:h-5 object-contain">
+                    </div>
+                    
+                    <div class="w-8 h-8 lg:w-12 lg:h-12 rounded-full bg-white flex items-center justify-center overflow-hidden">
+                        <img src="https://www.creativefabrica.com/wp-content/uploads/2021/06/16/Cryptocurrency-Litecoin-Logo-Graphics-13458855-1.jpg" alt="Google Pay" class="w-5 lg:w-8 h-5 lg:h-8 object-contain">
+                    </div>
+                    
+                    <div class="w-8 h-8 lg:w-12 lg:h-12 rounded-full bg-white flex items-center justify-center overflow-hidden">
+                        <img src="https://www.shutterstock.com/image-vector/cryptocurrency-logo-drawings-on-transparent-600nw-2712052593.jpg" alt="Facebook" class="w-5 lg:w-8 h-5 lg:h-8 object-contain">
+                    </div>
+                    
+                    <div class="w-8 h-8 lg:w-12 lg:h-12 rounded-full bg-white flex items-center justify-center overflow-hidden">
+                        <img src="https://www.shutterstock.com/image-vector/cryptocurrency-logo-drawings-on-transparent-600nw-2712052593.jpg" alt="YouTube" class="w-5 lg:w-8 h-5 lg:h-8 object-contain">
+                    </div>
+                    <div class="w-8 h-8 lg:w-12 lg:h-12 rounded-full bg-white flex items-center justify-center overflow-hidden">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJDn0ojTITvcdAzMsfBMJaZC4STaDHzduleQ&s" alt="Facebook" class="w-5 lg:w-8 h-5 lg:h-8 object-contain">
+                    </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="sticky-sections-container max-w-[1200px]">
+        <!-- SECTION 1 -->
+        <section class="section section-1 rounded-[20px] lg:rounded-[40px]">
+            <div class="sticky-panel panel1 w-full h-full">
+                <div class="section-container grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-8 items-center h-full py-4 lg:py-6">
+                    <div class="relative flex justify-center lg:justify-end order-2 lg:order-1">
+                        <div class="absolute -top-6 lg:-top-12 -left-4 lg:-left-8 w-20 lg:w-32 h-20 lg:h-32 z-0 opacity-70 md:opacity-100"><svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="45" fill="#d4ff3f" /><path d="M20 30 Q50 50 20 70" stroke="#fff" stroke-width="2" fill="none" opacity="0.6"/><path d="M80 30 Q50 50 80 70" stroke="#fff" stroke-width="2" fill="none" opacity="0.6"/></svg></div>
+                        <div class="relative z-10 w-full max-w-[200px] lg:max-w-[280px] md:max-w-[320px] bg-[#1a1a1c] rounded-[20px] lg:rounded-[40px] border-[4px] lg:border-[6px] md:border-[8px] border-[#222] overflow-hidden app-shadow">
+                            <div class="bg-[#3d1c5e] p-2 lg:p-3 md:p-4 pt-3 lg:pt-4 md:pt-6"><div class="flex justify-between items-center mb-2 lg:mb-3"><span class="text-[10px] lg:text-xs md:text-sm font-bold">In-Play</span><div class="w-2 lg:w-3 h-2 lg:h-3 rounded-full bg-white/20"></div></div><div class="flex gap-1 lg:gap-1 md:gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-2"><span class="bg-white/20 px-1 lg:px-2 md:px-3 py-0.5 lg:py-1 rounded-full text-[7px] lg:text-[8px] md:text-[10px] whitespace-nowrap">🎾 Tennis</span><span class="bg-white/5 px-1 lg:px-2 md:px-3 py-0.5 lg:py-1 rounded-full text-[7px] lg:text-[8px] md:text-[10px] whitespace-nowrap">⚽ Soccer</span><span class="bg-white/5 px-1 lg:px-2 md:px-3 py-0.5 lg:py-1 rounded-full text-[7px] lg:text-[8px] md:text-[10px] whitespace-nowrap">⚾ Baseball</span></div></div>
+                            <div class="p-2 lg:p-3 md:p-4 space-y-2 lg:space-y-3"><div class="flex items-center gap-1 lg:gap-2 mb-1"><div class="w-3 lg:w-4 h-3 lg:h-4 bg-cyan-400 rounded-sm"></div><span class="text-[7px] lg:text-[8px] md:text-[10px] font-bold">ATP Wimbledon</span></div><div class="space-y-1 lg:space-y-2"><div class="flex justify-between items-center text-[7px] lg:text-[8px] md:text-[10px]"><div class="flex items-center gap-1 lg:gap-2"><span class="w-2 lg:w-3 h-1.5 lg:h-2 bg-red-600"></span><span>Alcaraz, C.</span></div><div class="flex gap-1 lg:gap-2 lg:gap-3"><span class="bg-[#222] px-1 lg:px-2 py-0.5 lg:py-1 rounded">1.57</span><span class="bg-[#222] px-1 lg:px-2 py-0.5 lg:py-1 rounded">1.99</span></div></div><div class="flex justify-between items-center text-[7px] lg:text-[8px] md:text-[10px]"><div class="flex items-center gap-1 lg:gap-2"><span class="w-2 lg:w-3 h-1.5 lg:h-2 bg-blue-800"></span><span>Djokovic, N.</span></div><div class="flex gap-1 lg:gap-2 lg:gap-3"><span class="bg-[#222] px-1 lg:px-2 py-0.5 lg:py-1 rounded">2.54</span><span class="bg-[#222] px-1 lg:px-2 py-0.5 lg:py-1 rounded">1.87</span></div></div></div><hr class="border-white/5"><div><div class="flex justify-between items-center text-[7px] lg:text-[8px] md:text-[10px]"><div class="flex items-center gap-1 lg:gap-2"><span class="w-2 lg:w-3 h-1.5 lg:h-2 bg-green-600"></span><span>Sinner, J.</span></div><div class="flex gap-1 lg:gap-2 lg:gap-3"><span class="bg-[#222] px-1 lg:px-2 py-0.5 lg:py-1 rounded">1.57</span><span class="bg-[#222] px-1 lg:px-2 py-0.5 lg:py-1 rounded">1.99</span></div></div></div></div>
+                        </div>
+                        <div class="absolute bottom-0 -right-4 lg:-right-8 md:-right-12 z-20 w-24 lg:w-32 md:w-48 opacity-30 pointer-events-none"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='600' viewBox='0 0 400 600'%3E%3Crect width='400' height='600' fill='%231a1a1c' /%3E%3C/svg%3E" alt="" class="w-full"></div>
+                    </div>
+
+                    <div class="space-y-3 lg:space-y-4 md:space-y-6 order-1 lg:order-2 text-center lg:text-left">
+                        <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-[900] leading-tight tracking-tight uppercase">
+                            BET ON YOUR<br>FAVORITE GAMES,<br><span class="text-[#ff5c35] italic">ANYTIME</span>
+                        </h1>
+                        <p class="text-[#a1a1a1] text-xs sm:text-sm md:text-base lg:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                            Get the best odds on the world's biggest leagues.
+                        </p>
+                        <div>
+                            <button class="bg-[#d4ff3f] text-black font-bold px-4 lg:px-6 md:px-8 py-2 lg:py-3 md:py-4 rounded-full text-xs lg:text-sm md:text-lg hover:brightness-110 transition-transform hover:scale-105 active:scale-95">
+                                Explore Gaming Markets
+                            </button>
+                        </div>
+                        <div class="pt-3 lg:pt-4 md:pt-6 space-y-2 lg:space-y-3">
+                            <div class="flex flex-wrap justify-center lg:justify-start gap-1 lg:gap-2 md:gap-4 items-center">
+                                <div class="w-5 h-5 lg:w-6 lg:h-6 md:w-8 md:h-8 rounded-full overflow-hidden">
+                                    <img src="assets/crash.jpg" alt="Logo 1" class="w-full h-full object-cover">
+                                </div>
+                                <div class="w-5 h-5 lg:w-6 lg:h-6 md:w-8 md:h-8 rounded-full overflow-hidden">
+                                    <img src="assets/slots1.webp" alt="Logo 2" class="w-full h-full object-cover">
+                                </div>
+                                <div class="w-5 h-5 lg:w-6 lg:h-6 md:w-8 md:h-8 rounded-full overflow-hidden">
+                                    <img src="assets/table games.avif" alt="Logo 3" class="w-full h-full object-cover">
+                                </div>
+                                <div class="w-32 h-32 lg:w-40 lg:h-40 md:w-48 md:h-48 xl:w-64 xl:h-64 relative group">
+                                    <img src="assets/mythic.png" alt="Logo 4" class="w-full h-full object-cover">
+                                </div>
+                                <span class="text-[#a1a1a1] font-bold text-[10px] lg:text-xs md:text-sm">200+</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section section-2 rounded-[20px] lg:rounded-[40px]">
+            <div class="sticky-panel panel2 w-full h-full">
+                <div class="absolute inset-0 gradient-bg opacity-90 pointer-events-none"></div>
+                <div class="section-container relative z-10 flex items-center justify-center h-full">
+                    <div class="w-full max-w-6xl mx-auto px-3 lg:px-4">
+                        <h2 class="text-xl lg:text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-4 lg:mb-6 md:mb-8 text-white drop-shadow-lg">
+                            POPULAR <span class="text-[#ff7c33]">CASINO GAMES</span>
+                        </h2>
+                        
+                        <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4 md:gap-5">
+                            <!-- Card 1 -->
+                            <div class="group relative rounded-xl lg:rounded-2xl overflow-hidden border border-purple-500/30 shadow-xl hover:shadow-2xl hover:shadow-purple-500/20 transition-all duration-300 hover:-translate-y-2">
+                                <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('assets/casinogames/orion\ stars.png');"></div>
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-purple-900/40 to-transparent"></div>
+                                <div class="absolute inset-0 bg-gradient-to-br from-purple-600/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                
+                                <div class="relative z-10 p-3 lg:p-4 flex flex-col h-full min-h-[180px] lg:min-h-[240px] md:min-h-[280px]">
+                                    <div class="flex items-end justify-center h-full">
+                                        <a href="https://www.facebook.com/profile.php?id=61586380964033">
+                                            <button class="px-2 lg:px-3 py-1 lg:py-1.5 bg-gradient-to-r from-purple-600 to-orange-500 text-white text-[10px] lg:text-xs font-bold rounded-full hover:scale-105 transition-transform shadow-lg">Play Now</button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 2 -->
+                            <div class="group relative rounded-xl lg:rounded-2xl overflow-hidden border border-blue-500/30 shadow-xl hover:shadow-2xl hover:shadow-blue-500/20 transition-all duration-300 hover:-translate-y-2">
+                                <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('assets/casinogames/gamevault.png');"></div>
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-blue-900/40 to-transparent"></div>
+                                
+                                <div class="relative z-10 p-3 lg:p-4 flex flex-col h-full min-h-[180px] lg:min-h-[240px] md:min-h-[280px]">
+                                    <div class="flex items-end justify-center h-full">
+                                        <a href="https://www.facebook.com/profile.php?id=61586380964033">
+                                            <button class="px-2 lg:px-3 py-1 lg:py-1.5 bg-gradient-to-r from-blue-600 to-purple-600 text-white text-[10px] lg:text-xs font-bold rounded-full hover:scale-105 transition-transform shadow-lg">Play Now</button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 3 -->
+                            <div class="group relative rounded-xl lg:rounded-2xl overflow-hidden border border-green-500/30 shadow-xl hover:shadow-2xl hover:shadow-green-500/20 transition-all duration-300 hover:-translate-y-2">
+                                <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('assets/casinogames/juwa.png');"></div>
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-green-900/40 to-transparent"></div>
+                                
+                                <div class="relative z-10 p-3 lg:p-4 flex flex-col h-full min-h-[180px] lg:min-h-[240px] md:min-h-[280px]">
+                                    <div class="flex items-end justify-center h-full">
+                                        <a href="https://www.facebook.com/profile.php?id=61586380964033">
+                                            <button class="px-2 lg:px-3 py-1 lg:py-1.5 bg-gradient-to-r from-green-600 to-teal-600 text-white text-[10px] lg:text-xs font-bold rounded-full hover:scale-105 transition-transform shadow-lg">Play Now</button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 4 -->
+                            <div class="group relative rounded-xl lg:rounded-2xl overflow-hidden border border-red-500/30 shadow-xl hover:shadow-2xl hover:shadow-red-500/20 transition-all duration-300 hover:-translate-y-2">
+                                <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('assets/casinogames/vegassweeps.png');"></div>
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-red-900/40 to-transparent"></div>
+                                
+                                <div class="relative z-10 p-3 lg:p-4 flex flex-col h-full min-h-[180px] lg:min-h-[240px] md:min-h-[280px]">
+                                    <div class="flex items-end justify-center h-full">
+                                        <a href="https://www.facebook.com/profile.php?id=61586380964033">
+                                            <button class="px-2 lg:px-3 py-1 lg:py-1.5 bg-gradient-to-r from-red-600 to-orange-600 text-white text-[10px] lg:text-xs font-bold rounded-full hover:scale-105 transition-transform shadow-lg">Play Now</button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 5 -->
+                            <div class="group relative rounded-xl lg:rounded-2xl overflow-hidden border border-yellow-500/30 shadow-xl hover:shadow-2xl hover:shadow-yellow-500/20 transition-all duration-300 hover:-translate-y-2">
+                                <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('assets/casinogames/gameroom.jpg');"></div>
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-yellow-900/40 to-transparent"></div>
+                                
+                                <div class="relative z-10 p-3 lg:p-4 flex flex-col h-full min-h-[180px] lg:min-h-[240px] md:min-h-[280px]">
+                                    <div class="flex items-end justify-center h-full">
+                                        <a href="https://www.facebook.com/profile.php?id=61586380964033">
+                                            <button class="px-2 lg:px-3 py-1 lg:py-1.5 bg-gradient-to-r from-yellow-600 to-orange-600 text-white text-[10px] lg:text-xs font-bold rounded-full hover:scale-105 transition-transform shadow-lg">Play Now</button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 6 -->
+                            <div class="group relative rounded-xl lg:rounded-2xl overflow-hidden border border-orange-500/30 shadow-xl hover:shadow-2xl hover:shadow-orange-500/20 transition-all duration-300 hover:-translate-y-2">
+                                <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('assets/casinogames/pandamaster.png');"></div>
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-orange-900/40 to-transparent"></div>
+                                
+                                <div class="relative z-10 p-3 lg:p-4 flex flex-col h-full min-h-[180px] lg:min-h-[240px] md:min-h-[280px]">
+                                    <div class="flex items-end justify-center h-full">
+                                        <a href="https://www.facebook.com/profile.php?id=61586380964033">
+                                            <button class="px-2 lg:px-3 py-1 lg:py-1.5 bg-gradient-to-r from-orange-600 to-red-600 text-white text-[10px] lg:text-xs font-bold rounded-full hover:scale-105 transition-transform shadow-lg">Play Now</button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 7 -->
+                            <div class="group relative rounded-xl lg:rounded-2xl overflow-hidden border border-purple-500/30 shadow-xl hover:shadow-2xl hover:shadow-purple-500/20 transition-all duration-300 hover:-translate-y-2">
+                                <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('assets/casinogames/milkyway.png');"></div>
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-purple-900/40 to-transparent"></div>
+                                
+                                <div class="relative z-10 p-3 lg:p-4 flex flex-col h-full min-h-[180px] lg:min-h-[240px] md:min-h-[280px]">
+                                    <div class="flex items-end justify-center h-full">
+                                        <a href="https://www.facebook.com/profile.php?id=61586380964033">
+                                            <button class="px-2 lg:px-3 py-1 lg:py-1.5 bg-gradient-to-r from-purple-600 to-pink-600 text-white text-[10px] lg:text-xs font-bold rounded-full hover:scale-105 transition-transform shadow-lg">Play Now</button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                    
+                            <!-- Card 8 -->
+                            <div class="group relative rounded-xl lg:rounded-2xl overflow-hidden border border-green-500/30 shadow-xl hover:shadow-2xl hover:shadow-green-500/20 transition-all duration-300 hover:-translate-y-2">
+                                <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('assets/casinogames/firekirin.jpg');"></div>
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-green-900/40 to-transparent"></div>
+                                
+                                <div class="relative z-10 p-3 lg:p-4 flex flex-col h-full min-h-[180px] lg:min-h-[240px] md:min-h-[280px]">
+                                    <div class="flex items-end justify-center h-full">
+                                        <a href="https://www.facebook.com/profile.php?id=61586380964033">
+                                            <button class="px-2 lg:px-3 py-1 lg:py-1.5 bg-gradient-to-r from-green-600 to-blue-600 text-white text-[10px] lg:text-xs font-bold rounded-full hover:scale-105 transition-transform shadow-lg">
+                                                Play Now
+                                            </button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section class="bg-black py-12 lg:py-16 md:py-24 px-4 lg:px-6 relative visible" style="position: sticky; top: 0; z-index: 40; min-height: 100vh; display: flex; align-items: center;">
+        <div class="container mx-auto max-w-7xl">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6 md:gap-8 items-center">
+                <!-- left column -->
+                <div class="space-y-4 lg:space-y-8 md:space-y-16">
+                    <div class="flex items-start gap-3 lg:gap-4 md:gap-6 group animate-fish">
+                        <div class="text-right flex-1 feature-text-large">
+                            <h3 class="font-semibold text-base lg:text-lg md:text-xl xl:text-2xl mb-1 lg:mb-2 group-hover:text-cb-purple transition-colors">Fish Games</h3>
+                            <p class="text-gray-400 text-xs lg:text-sm md:text-base leading-relaxed">The Orion Stars platform has the best Fish Games</p>
+                        </div>
+                        <div class="w-10 h-10 lg:w-12 lg:h-12 md:w-14 md:h-14 xl:w-16 xl:h-16 rounded-full border-2 lg:border-3 border-cb-purple p-1 flex-shrink-0 feature-icon-large overflow-hidden">
+                            <img src="assets/fish games.jpg" alt="Feature icon" class="w-full h-full object-cover rounded-full">
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3 lg:gap-4 md:gap-6 group animate-slot">
+                        <div class="text-right flex-1 feature-text-large">
+                            <h3 class="font-semibold text-base lg:text-lg md:text-xl xl:text-2xl mb-1 lg:mb-2 group-hover:text-cb-purple transition-colors">Slot Games</h3>
+                            <p class="text-gray-400 text-xs lg:text-sm md:text-base leading-relaxed">We have a huge selection of amazing slot games.</p>
+                        </div>
+                        <div class="w-10 h-10 lg:w-12 lg:h-12 md:w-14 md:h-14 xl:w-16 xl:h-16 rounded-full border-2 lg:border-3 border-cb-purple p-1 flex-shrink-0 feature-icon-large overflow-hidden">
+                            <img src="assets/slots1.webp" alt="Feature icon" class="w-full h-full object-cover rounded-full">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- center icon -->
+                <div class="flex justify-center relative bg-purple-radial py-4 lg:py-6 md:py-8 xl:py-12 animate-shake-smooth">
+                    <div class="w-64 h-64 lg:w-72 lg:h-72 md:w-80 md:h-80 xl:w-96 xl:h-96 relative group">
+                        <img src="assets/mythic.png" alt="Center image" class="w-full h-full object-contain drop-shadow-[0_0_30px_rgba(168,85,247,0.4)]">
+                    </div>
+                </div>
+
+                <!-- right column -->
+                <div class="space-y-4 lg:space-y-8 md:space-y-16">
+                    <div class="flex items-start gap-3 lg:gap-4 md:gap-6 group animate-links">
+                        <div class="w-10 h-10 lg:w-12 lg:h-12 md:w-14 md:h-14 xl:w-16 xl:h-16 rounded-full border-2 lg:border-3 border-cb-purple p-1 flex-shrink-0 feature-icon-large overflow-hidden">
+                            <img src="assets/crash.jpg" alt="Feature icon" class="w-full h-full object-cover rounded-full">
+                        </div>
+                        <div class="text-left flex-1 feature-text-large">
+                            <h3 class="font-semibold text-base lg:text-lg md:text-xl xl:text-2xl mb-1 lg:mb-2 group-hover:text-cb-purple transition-colors">Crash</h3>
+                            <p class="text-gray-400 text-xs lg:text-sm md:text-base leading-relaxed">Orion Links is our version of the popular fire links games.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3 lg:gap-4 md:gap-6 group animate-table">
+                        <div class="w-10 h-10 lg:w-12 lg:h-12 md:w-14 md:h-14 xl:w-16 xl:h-16 rounded-full border-2 lg:border-3 border-cb-purple p-1 flex-shrink-0 feature-icon-large overflow-hidden">
+                            <img src="assets/table games.avif" alt="Feature icon" class="w-full h-full object-cover rounded-full">
+                        </div>
+                        <div class="text-left flex-1 feature-text-large">
+                            <h3 class="font-semibold text-base lg:text-lg md:text-xl xl:text-2xl mb-1 lg:mb-2 group-hover:text-cb-purple transition-colors">Table Games</h3>
+                            <p class="text-gray-400 text-xs lg:text-sm md:text-base leading-relaxed">Orion Stars also has table games, Keno, and more.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="orion" class="relative min-h-screen flex items-center justify-center px-4 lg:px-6 py-12 lg:py-16 md:py-24 orion-gradient" style="position: sticky; top: 0; z-index: 50;">
+        <div class="max-w-7xl w-full flex flex-col items-center">
+            <div class="relative w-full flex flex-col md:flex-row items-center justify-center gap-6 lg:gap-8 md:gap-12 xl:gap-24 mt-6 lg:mt-8 md:mt-12 xl:mt-16">
+                <!-- LEFT SIDE-->
+                <div class="flex flex-col items-center w-full md:w-auto">
+                    <div class="text-center mb-4 lg:mb-6 md:mb-8 max-w-xl">
+                        <h2 class="text-xl lg:text-2xl md:text-3xl lg:text-4xl font-normal tracking-tight font-heading text-white">
+                            Experience seamless gameplay 
+                        </h2>
+                        <p class="text-cloudGrey text-xs lg:text-sm md:text-base lg:text-lg leading-relaxed mt-2 lg:mt-3 md:mt-4">
+                            Authentic Vendor Games, all in one place. Play with the best odds.
+                        </p>
+                    </div>
+                    <div class="relative w-[220px] sm:w-[280px] lg:w-[320px] md:w-[350px] xl:w-[450px] aspect-[16/9] bg-black rounded-[1.5rem] lg:rounded-[2rem] border-[3px] lg:border-[4px] border-slate-800 p-1 lg:p-2 phone-shadow">
+                        <div class="w-full h-full bg-[#0a0a0c] rounded-[1rem] lg:rounded-[1.5rem] overflow-hidden p-1 lg:p-2 grid grid-cols-4 gap-0.5 lg:gap-1">
+                            <div class="rounded border border-blue-500/30 overflow-hidden"><img src="assets/games-phone/casi1.webp" alt="Slot" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110"></div>
+                            <div class="rounded border border-blue-500/30 overflow-hidden"><img src="assets/games-phone/casi2.jpg" alt="Slot" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110"></div>
+                            <div class="rounded border border-blue-500/30 overflow-hidden"><img src="assets/games-phone/casi3.jpg" alt="Slot" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110"></div>
+                            <div class="rounded border border-blue-500/30 overflow-hidden"><img src="assets/games-phone/casi4.jpg" alt="Slot" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110"></div>
+                            <div class="rounded border border-blue-500/30 overflow-hidden"><img src="assets/games-phone/casi5.jpg" alt="Slot" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110"></div>
+                            <div class="rounded border border-blue-500/30 overflow-hidden"><img src="assets/games-phone/casi6.png" alt="Slot" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110"></div>
+                            <div class="rounded border border-blue-500/30 overflow-hidden"><img src="assets/games-phone/casi7.webp" alt="Slot" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110"></div>
+                            <div class="rounded border border-blue-500/30 overflow-hidden"><img src="assets/games-phone/casi8.jpg" alt="Slot" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative w-[120px] sm:w-[140px] lg:w-[160px] md:w-[180px] xl:w-[240px] aspect-[9/19] bg-black rounded-[1.5rem] lg:rounded-[2.5rem] border-[4px] lg:border-[6px] border-slate-800 p-1 lg:p-2 phone-shadow md:mt-6 lg:mt-8 xl:mt-12 slanted-right">
+                    <div class="w-full h-full bg-[#0a0a0c] rounded-[1rem] lg:rounded-[2rem] overflow-hidden flex flex-col">
+                        <div class="h-1/4 p-1 lg:p-2 text-[6px] lg:text-[8px] md:text-[10px] font-bold flex flex-col items-center justify-center text-center relative overflow-hidden">                 
+                            <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('assets/games-phone/crash.jpg');"></div>
+                            <div class="absolute inset-0 bg-gradient-to-br from-pink-600/80 to-purple-800/80"></div>               
+                            <div class="relative z-10 flex flex-col items-center justify-center">
+                                <span class="text-xs lg:text-base">💰</span>
+                                <span>PIGGY</span>
+                                <span>BANK</span>
+                            </div>
+                        </div>
+                        <div class="flex-1 p-1 lg:p-2 grid grid-cols-3 gap-0.5 lg:gap-1 overflow-y-auto no-scrollbar">
+                            <div class="rounded border border-blue-500/30 overflow-hidden"><img src="assets/games-phone/casi9.webp" alt="Slot" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110"></div>                            
+                            <div class="rounded border border-blue-500/30 overflow-hidden"><img src="assets/games-phone/casi10.png" alt="Slot" class="w-full h-full object-cover"></div>
+                            <div class="rounded border border-blue-500/30 overflow-hidden"><img src="assets/games-phone/casi11.jpg" alt="Slot" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110"></div>
+                            <div class="rounded border border-blue-500/30 overflow-hidden"><img src="assets/games-phone/casi12.webp" alt="Slot" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110"></div>
+                            <div class="rounded border border-blue-500/30 overflow-hidden"><img src="assets/games-phone/casi13.jpg" alt="Slot" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110"></div>
+                            <div class="rounded border border-blue-500/30 overflow-hidden"><img src="assets/games-phone/casi14.jpg" alt="Slot" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110"></div>
+                            <div class="rounded border border-blue-500/30 overflow-hidden"><img src="assets/games-phone/casi15.avif" alt="Slot" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110"></div>
+                            <div class="rounded border border-blue-500/30 overflow-hidden"><img src="assets/games-phone/casi16.jpg" alt="Slot" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110"></div>
+                            <div class="rounded border border-blue-500/30 overflow-hidden"><img src="assets/games-phone/casi17.jpeg" alt="Slot" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <div class="regular-content">
+        
+        <main class="w-full max-w-6xl mx-auto px-3 lg:px-4 pt-12 lg:pt-16 md:pt-24 pb-4 lg:pb-6 md:pb-8 flex-1">
+           
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6 md:gap-8 mb-8 lg:mb-12 md:mb-16">
+                
+                <!-- card 1-->
+                <div class="purple-gradient-border h-full">
+                    <div class="inner-card h-full p-4 lg:p-6 md:p-8 xl:p-10 flex flex-col items-center text-center justify-center">
+                        <span class="text-purple-accent font-heading text-[10px] lg:text-xs md:text-sm tracking-widest mb-2 lg:mb-3 md:mb-4">TRUSTED SINCE 2013</span>
+                        <h1 class="font-heading text-xl lg:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-black mb-2 lg:mb-3 md:mb-4 xl:mb-6 leading-tight uppercase">
+                            BET SAFE WITH <br> Wesbets
+                        </h1>
+                        <p class="text-gray-400 text-xs lg:text-sm md:text-base lg:text-lg leading-relaxed max-w-sm">
+                            Take advantage of 2FA account security, crypto privacy, and a dedicated, 24/7 customer service team.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- card 2-->
+                <div class="purple-gradient-border h-full">
+                    <div class="inner-card h-full p-4 lg:p-6 md:p-8 xl:p-10 flex flex-col items-center text-center justify-center">
+                        <div class="flex items-center space-x-3 lg:space-x-4 md:space-x-6 mb-3 lg:mb-4 md:mb-6 xl:mb-8 flex-wrap justify-center gap-y-3">
+                            <img src="assets/payments/cashapp.webp" alt="Visa" class="h-6 lg:h-8 md:h-10 opacity-100">
+                            <img src="assets/payments/chime.png" alt="Apple Pay" class="h-6 lg:h-8 md:h-10 invert opacity-100">
+                            <img src="assets/payments/Bitcoin.webp" alt="Mastercard" class="h-6 lg:h-8 md:h-10">
+                            <img src="assets/payments/paypal.png" alt="Google Pay" class="h-4 lg:h-5 md:h-6">
+                        </div>
+                        <h2 class="font-heading text-xl lg:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-black mb-2 lg:mb-3 md:mb-4 xl:mb-6 leading-tight uppercase">
+                            DON'T OWN <br> CRYPTO?
+                        </h2>
+                        <p class="text-gray-400 text-xs lg:text-sm md:text-base lg:text-lg leading-relaxed max-w-sm">
+                            Buying in is quick and easy with Chime, Cash App. Deposit and start betting in minutes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <section class="w-full max-w-4xl mx-auto relative group cursor-pointer mb-8 lg:mb-12 md:mb-16 xl:mb-20" id="rules-book">
+                <div class="absolute -inset-1 bg-purple-accent rounded-lg blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+                <div class="relative bg-white rounded-lg overflow-hidden shadow-2xl flex items-center justify-center min-h-[250px] lg:min-h-[300px] md:min-h-[350px] xl:min-h-[400px]">
+                    <div class="absolute inset-0 opacity-20 bg-center bg-no-repeat bg-contain" style="background-image: url('https://img.freepik.com/free-photo/blank-old-book-spread_1101-831.jpg');"></div>
+                    
+                    <div class="relative z-10 text-casino-bg p-4 lg:p-6 md:p-8 xl:p-12 text-center">
+                        <h3 class="font-heading text-lg lg:text-xl md:text-2xl mb-2 lg:mb-3 md:mb-4 italic">THE RULES OF THE GAME</h3>
+                        <p class="font-serif text-sm lg:text-base md:text-lg text-gray-800 max-w-md mx-auto">
+                            Click to flip through our heritage journal and discover the history of Wesbets Gaming.
+                        </p>
+                        <a href="rules.html" class="inline-block">
+                            <button class="mt-4 lg:mt-5 md:mt-6 xl:mt-8 px-4 lg:px-5 md:px-6 py-1 lg:py-1.5 md:py-2 bg-casino-bg text-white rounded-full font-heading text-[10px] lg:text-xs md:text-sm tracking-tighter hover:bg-purple-accent transition-colors">
+                                OPEN JOURNAL
+                            </button>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+            <!-- ==================== FOOTER SECTION (FULL EXTRACT) ==================== -->
+    <footer class="bg-[#121214] border-t border-white/5 pt-20 pb-10 px-6 md:px-12 lg:px-24">
+        <div class="flex flex-col items-center mb-16">
+            <div class="text-center">
+                <span class="block text-p-gold font-serif text-2xl tracking-tighter" style="color:#c09d4a;">WESBETS</span>
+                <span class="block text-[8px] tracking-[0.4em] text-white/60 uppercase -mt-1">Since 2024</span>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+            <div class="lg:pr-10">
+                <h2 class="font-serif text-2xl mb-8 leading-tight" style="font-family: 'Cinzel', serif;">Subscribe To Receive<br>Latest Offers</h2>
+                <form class="flex mb-6" onsubmit="event.preventDefault(); alert('Subscribed! Thanks for joining.');">
+                    <input type="email" placeholder="Enter Email" class="bg-[#1c1c1e] text-xs px-4 py-3 w-full focus:outline-none border border-transparent focus:border-[#c09d4a]/50 transition-all text-white">
+                    <button class="bg-[#c09d4a] text-black font-bold px-6 py-3 text-[10px] uppercase tracking-widest hover:brightness-110">Subscribe</button>
+                </form>
+                <div class="flex gap-4">
+                    <a href="#" class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-[#c09d4a] hover:border-[#c09d4a] transition-all duration-300 text-white"><i class="fab fa-facebook-f text-xs"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-[#c09d4a] hover:border-[#c09d4a] transition-all duration-300"><i class="fab fa-whatsapp text-xs"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-[#c09d4a] hover:border-[#c09d4a] transition-all duration-300"><i class="fab fa-telegram text-xs"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-[#c09d4a] hover:border-[#c09d4a] transition-all duration-300"><i class="fab fa-youtube text-xs"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-[#c09d4a] hover:border-[#c09d4a] transition-all duration-300"><i class="fab fa-instagram text-xs"></i></a>
+                </div>
+            </div>
+            <div><h4 class="font-serif text-lg mb-8" style="font-family: 'Cinzel', serif;">Useful Link</h4><ul class="space-y-4 text-p-gray text-xs" style="color:#a1a1a1;"><li class="flex items-center gap-2 hover-gold cursor-pointer"><span class="text-[#c09d4a]">→</span> About us</li><li class="flex items-center gap-2 hover-gold cursor-pointer"><span class="text-[#c09d4a]">→</span> Games</li><li class="flex items-center gap-2 hover-gold cursor-pointer"><span class="text-[#c09d4a]">→</span> Terms</li><li class="flex items-center gap-2 hover-gold cursor-pointer"><span class="text-[#c09d4a]">→</span> Promotions</li></ul></div>
+            <div><h4 class="font-serif text-lg mb-8" style="font-family: 'Cinzel', serif;">Game Platforms</h4><ul class="space-y-4 text-p-gray text-xs"><li class="flex items-center gap-2 hover-gold cursor-pointer"><span class="text-[#c09d4a]">→</span> Juwa</li><li class="flex items-center gap-2 hover-gold cursor-pointer"><span class="text-[#c09d4a]">→</span> Orion Stars</li><li class="flex items-center gap-2 hover-gold cursor-pointer"><span class="text-[#c09d4a]">→</span> Game Vault</li><li class="flex items-center gap-2 hover-gold cursor-pointer"><span class="text-[#c09d4a]">→</span> Vegas Sweeps</li><li class="flex items-center gap-2 hover-gold cursor-pointer"><span class="text-[#c09d4a]">→</span> Milky Way</li><li class="flex items-center gap-2 hover-gold cursor-pointer"><span class="text-[#c09d4a]">→</span> Fire Kirin</li></ul></div>
+            <div><h4 class="font-serif text-lg mb-8" style="font-family: 'Cinzel', serif;">Get In Touch</h4><div class="space-y-6 text-p-gray text-xs"><div class="flex gap-4"><span class="text-[#c09d4a]">📍</span><p>789 Inner Lane, Holy park, California, USA</p></div><div class="flex gap-4"><span class="text-[#c09d4a]">📞</span><p>+01 234 567 890<br>+09 876 543 210</p></div><div class="flex gap-4"><span class="text-[#c09d4a]">✉️</span><p>support@gamevault88.com<br>play@gamevault88.com</p></div></div></div>
+        </div>
+        <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center text-[10px] text-p-gray gap-4">
+            <p>Copyright © 2024 Wesbets, All rights reserved.</p>
+            <div class="flex gap-4 items-center"><a href="#" class="hover:text-white transition-colors">Terms of service</a><span>|</span><a href="#" class="hover:text-white transition-colors">Privacy policy</a><span>|</span><a href="#" class="hover:text-white transition-colors">Fair Game</a></div>
+            <div class="flex gap-3 opacity-60"><span class="border border-white/20 px-1 rounded">Cash App</span><span class="border border-white/20 px-1 rounded">Chime</span><span class="border border-white/20 px-1 rounded">Paypal</span><span class="border border-white/20 px-1 rounded">Crypto</span></div>
+        </div>
+    </footer>
+
+    <script>
+        // ==================== FOOTER JAVASCRIPT ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Button press scale effect for all buttons in footer
+            const buttons = document.querySelectorAll('footer button');
+            buttons.forEach(btn => {
+                btn.addEventListener('mousedown', () => btn.style.transform = 'scale(0.95)');
+                btn.addEventListener('mouseup', () => btn.style.transform = 'scale(1)');
+                btn.addEventListener('mouseleave', () => btn.style.transform = 'scale(1)');
+            });
+
+            // Hover effect for footer items with .hover-gold class
+            const goldLinks = document.querySelectorAll('.hover-gold');
+            goldLinks.forEach(link => {
+                link.addEventListener('mouseenter', (e) => {
+                    e.currentTarget.style.color = '#c09d4a';
+                });
+                link.addEventListener('mouseleave', (e) => {
+                    e.currentTarget.style.color = '#a1a1a1';
+                });
+            });
+
+            // Optional: smooth hover for any footer links (additional polish)
+            const footerLinks = document.querySelectorAll('footer a, footer li');
+            footerLinks.forEach(link => {
+                if (link.classList && link.classList.contains('hover-gold')) return;
+                if (link.tagName === 'A') {
+                    link.addEventListener('mouseenter', () => link.style.opacity = '0.8');
+                    link.addEventListener('mouseleave', () => link.style.opacity = '1');
+                }
+            });
+        });
+    </script>
+    </div>
+
+    <script>
+        // Mobile Menu Functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuTrigger = document.getElementById('mobileMenuTrigger');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+            const mobileMenuClose = document.getElementById('mobileMenuClose');
+            
+            if (mobileMenuTrigger && mobileMenu && mobileMenuOverlay) {
+                // Open menu
+                mobileMenuTrigger.addEventListener('click', () => {
+                    mobileMenu.classList.add('active');
+                    mobileMenuOverlay.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+                
+                // Close menu function
+                const closeMenu = () => {
+                    mobileMenu.classList.remove('active');
+                    mobileMenuOverlay.classList.remove('active');
+                    document.body.style.overflow = '';
+                };
+                
+                // Close with close button
+                if (mobileMenuClose) {
+                    mobileMenuClose.addEventListener('click', closeMenu);
+                }
+                
+                // Close with overlay click
+                mobileMenuOverlay.addEventListener('click', closeMenu);
+                
+                // Close with Escape key
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
+                        closeMenu();
+                    }
+                });
+            }
+            
+            // Mobile language selector sync
+            const mobileLangSelect = document.getElementById('mobileLanguageSelect');
+            const mainLangSelect = document.getElementById('languageSelect');
+            
+            if (mobileLangSelect && mainLangSelect) {
+                // Sync initial value
+                mobileLangSelect.value = mainLangSelect.value;
+                
+                // Handle mobile language change
+                mobileLangSelect.addEventListener('change', (e) => {
+                    mainLangSelect.value = e.target.value;
+                    // Trigger the change event on main select
+                    const event = new Event('change', { bubbles: true });
+                    mainLangSelect.dispatchEvent(event);
+                });
+            }
+            
+            // Rest of your existing DOMContentLoaded code
+            const stripes = document.querySelectorAll('.stripe');
+            document.addEventListener('mousemove', (e) => {
+                const x = (e.clientX / window.innerWidth - 0.5) * 20;
+                stripes.forEach((stripe, i) => {
+                    if (stripe) stripe.style.transform = `translateX(${x * (i + 1)}px) rotate(-10deg) skewX(-5deg)`;
+                });
+            });
+            
+            // button press scale
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.addEventListener('mousedown', () => btn.style.transform = 'scale(0.95)');
+                btn.addEventListener('mouseup', () => btn.style.transform = 'scale(1)');
+                btn.addEventListener('mouseleave', () => btn.style.transform = 'scale(1)');
+            });
+
+            // populate categories & filters
+            const categories = [ 
+                { name: 'Recent', icon: '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/>' }, 
+                { name: 'Arcade', icon: '<path d="M11 2h2v4h-2V2Z"/><path d="m20 15-1.1-2.1a3 3 0 0 0-5.3 0L12.5 15l-1.1-2.1a3 3 0 0 0-5.3 0L5 15"/><path d="M2 22h20"/><path d="M4 15v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/>' }, 
+                { name: 'Slots', icon: '<path d="M3 6h18v11H3z"/><path d="M12 6v11"/><path d="M7 6v11"/><path d="M17 6v11"/>' }, 
+                { name: 'High Roller', icon: '<path d="M6 12h12"/><path d="M18 6l-6-4-6 4v12l6 4 6-4V6z"/><path d="m12 12 6-4"/><path d="m6 8 6 4"/><path d="M12 22V12"/>' }, 
+                { name: 'New Games', icon: '<path d="M12 3v19"/><path d="M5 8h14"/><path d="M15 21a3 3 0 0 0-3-3 3 3 0 0 0-3 3"/>' }, 
+                { name: 'Roulette', icon: '<circle cx="12" cy="12" r="10"/><path d="M12 2v20"/><path d="M2 12h20"/><path d="m19.07 4.93-14.14 14.14"/><path d="m4.93 4.93 14.14 14.14"/>' }, 
+                { name: 'Baccarat', icon: '<path d="M12 2v20"/><path d="M7 12h10"/><path d="M3 6h18"/><path d="M3 18h18"/>' }, 
+                { name: 'Game Shows', icon: '<rect width="20" height="15" x="2" y="7" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/>' }, 
+                { name: 'Jackpot Slots', icon: '<path d="M12 2v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="M2 12h4"/><path d="m4.93 19.07 2.83-2.83"/><path d="M12 22v-4"/><path d="m19.07 19.07-2.83-2.83"/><path d="M22 12h-4"/><path d="m19.07 4.93-2.83 2.83"/>' } 
+            ];
+            const filters = ['Feature buy', 'RNG', 'Pragmatic Play', 'Live', 'Hot', 'Cold'];
+            const catBox = document.getElementById('category-container');
+            if (catBox) {
+                categories.forEach(cat => {
+                    const btn = document.createElement('button');
+                    btn.className = "flex flex-col items-center justify-center min-w-[70px] lg:min-w-[100px] h-14 lg:h-20 rounded-2xl border border-white/5 bg-white/5 hover:bg-white/10 transition group";
+                    btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white/40 group-hover:text-white transition">${cat.icon}</svg><span class="text-[8px] lg:text-[10px] font-bold mt-1 lg:mt-2 text-white/40 group-hover:text-white transition">${cat.name}</span>`;
+                    catBox.appendChild(btn);
+                });
+            }
+            const filterBox = document.getElementById('filter-pills');
+            if (filterBox) {
+                filters.forEach(f => {
+                    const pill = document.createElement('div');
+                    pill.className = "flex items-center gap-1 lg:gap-2 bg-white/5 border border-white/10 px-2 lg:px-3 py-1.5 lg:py-2.5 rounded-full text-[10px] lg:text-xs font-bold whitespace-nowrap cursor-pointer hover:bg-white/10 transition";
+                    let icon = ''; if(f === 'Live') icon = '🔴 '; if(f === 'Hot') icon = '🔥 '; if(f === 'Cold') icon = '❄️ ';
+                    pill.innerHTML = `${icon}${f}`;
+                    filterBox.appendChild(pill);
+                });
+            }
+
+            // scroll animations (banner, logos, fade)
+            const banner = document.getElementById('bannerRow');
+            const leftLogos = document.getElementById('leftLogos');
+            const rightLogos = document.getElementById('rightLogos');
+            const payCard = document.getElementById('paymentCard');
+            const mainContent = document.getElementById('mainContent');
+            const navRow = document.getElementById('navRow');
+
+            function handleScroll() {
+                const scrollPos = window.scrollY;
+                const footer = document.querySelector('.regular-content footer');
+                const footerTop = footer ? footer.offsetTop - 500 : 1000;
+                const zoomThreshold = 150;
+                
+                if (banner) { 
+                    if (scrollPos > zoomThreshold) banner.classList.add('expanded'); 
+                    else banner.classList.remove('expanded'); 
+                }
+                if (navRow) { 
+                    if (scrollPos > zoomThreshold) navRow.classList.add('expanded'); 
+                    else navRow.classList.remove('expanded'); 
+                }
+                if (payCard && leftLogos && rightLogos) {
+                    if (scrollPos > footerTop - 200) { 
+                        payCard.classList.add('glow'); 
+                        leftLogos.classList.add('active'); 
+                        rightLogos.classList.add('active'); 
+                    }
+                    else { 
+                        payCard.classList.remove('glow'); 
+                        leftLogos.classList.remove('active'); 
+                        rightLogos.classList.remove('active'); 
+                    }
+                }
+                if (mainContent) { 
+                    // Change 3: Prevent fade-out on mobile by checking window width
+                    if (window.innerWidth > 768) { // Only apply fade-out on desktop
+                        if (scrollPos > 1200) mainContent.classList.add('fade-out'); 
+                        else mainContent.classList.remove('fade-out'); 
+                    } else {
+                        // Ensure fade-out class is removed on mobile
+                        mainContent.classList.remove('fade-out'); 
+                    }
+                }
+            }
+            window.addEventListener('scroll', handleScroll); 
+            handleScroll();
+
+            // card border + parallax
+            const cards = document.querySelectorAll('.bg-\\[\\#1e1b1e\\]');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => card.style.borderColor = 'rgba(124,58,237,0.7)');
+                card.addEventListener('mouseleave', () => card.style.borderColor = card.classList.contains('border-purple-600/30') ? 'rgba(124,58,237,0.3)' : 'rgba(255,255,255,0.1)');
+            });
+            document.addEventListener('mousemove', (e) => {
+                const amount = 3; 
+                const x = (e.clientX / window.innerWidth - 0.5) * amount; 
+                const y = (e.clientY / window.innerHeight - 0.5) * amount;
+                document.querySelectorAll('.card-glow, .bg-\\[\\#1e1b1e\\]').forEach(card => { 
+                    if (!card.classList.contains('absolute')) card.style.transform = `translate(${x}px, ${y}px)`; 
+                });
+            });
+
+            // Intersection Observer for join code sections
+            const observerOptions = { threshold: 0.2 };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            document.querySelectorAll('section').forEach(section => observer.observe(section));
+
+            // rules book click interaction
+            const book = document.getElementById('rules-book');
+            if (book) {
+                book.addEventListener('click', function(e) {
+                    this.style.transform = "scale(0.98)";
+                    setTimeout(() => {
+                        this.style.transform = "scale(1)";
+                        alert("Journal opening animation would trigger here.");
+                    }, 150);
+                });
+            }
+
+            // hover glow on any button
+            const buttons2 = document.querySelectorAll('button');
+            buttons2.forEach(btn => {
+                btn.addEventListener('mouseenter', () => {
+                    btn.classList.add('shadow-[0_0_20px_rgba(212,255,63,0.4)]');
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.classList.remove('shadow-[0_0_20px_rgba(212,255,63,0.4)]');
+                });
+            });
+            
+            // Test if video is playing
+            const video = document.querySelector('.hero-video-iframe');
+            if (video) {
+                console.log('YouTube video background loaded');
+            }
+        });
+
+        // Google Translate and language selector code
+        (function() {
+            "use strict";
+
+            const MAP = {
+                "en": "en", "en-gb": "en", "en-ke": "en", "en-ug": "en", "en-gh": "en",
+                "en-zm": "en", "en-mu": "en", "en-sl": "en", "en-ng": "en",
+                "ru": "ru",
+                "es": "es",
+                "es-mx": "es", "es-es": "es", "es-ar": "es", "es-co": "es", "es-pe": "es",
+                "de": "de",
+                "de-de": "de", "de-at": "de", "de-ch": "de",
+                "fr": "fr",
+                "fr-fr": "fr", "fr-ca": "fr", "fr-be": "fr", "fr-ch": "fr",
+                "zh-CN": "zh-CN",
+                "fr-cm": "fr",
+                "es-mx": "es", "es-co": "es", "es-pe": "es", "es-do": "es",
+                "pt-br": "pt"
+            };
+
+            window.googleTranslateElementInit = function() {
+                new google.translate.TranslateElement({
+                    pageLanguage: 'en',
+                    includedLanguages: uniqueValues(MAP),
+                    autoDisplay: false
+                }, 'google_translate_element');
+
+                const saved = getSavedLang();
+                setLanguage(saved, false);
+
+                const select = document.getElementById('languageSelect');
+                if (select) {
+                    select.value = saved in MAP ? saved : 'en';
+                }
+            };
+
+            window.changeLanguage = function(appValue) {
+                setLanguage(appValue, true);
+            };
+
+            function setLanguage(appValue, reload = true) {
+                const tgt = MAP[appValue] || "en";
+                setHtmlLangDir(tgt);
+                localStorage.setItem("lang", appValue);
+
+                const cookieVal = "/auto/" + tgt;
+                const exp = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toUTCString();
+                document.cookie = "googtrans=" + cookieVal + "; expires=" + exp + "; path=/";
+                document.cookie = "googtrans=" + cookieVal + "; expires=" + exp + "; path=/; domain=" + location.hostname;
+
+                if (reload) location.reload();
+            }
+
+            function setHtmlLangDir(code) {
+                document.documentElement.lang = code;
+                const rtl = new Set(["ar", "he", "fa", "ur"]);
+                document.documentElement.dir = rtl.has(code) ? "rtl" : "ltr";
+            }
+
+            function getSavedLang() {
+                const saved = localStorage.getItem("lang");
+                return (saved && (saved in MAP)) ? saved : "en";
+            }
+
+            function uniqueValues(obj) {
+                return Array.from(new Set(Object.values(obj))).join(',');
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const select = document.getElementById('languageSelect');
+                if (select) {
+                    const saved = getSavedLang();
+                    select.value = saved in MAP ? saved : 'en';
+                    
+                    select.removeAttribute('onchange');
+                    select.addEventListener('change', function(e) {
+                        setLanguage(this.value, true);
+                    });
+                }
+            });
+
+            const s = document.createElement('script');
+            s.src = "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+            s.defer = true;
+            document.head.appendChild(s);
+        })();
+
+        // Update flag display when language changes
+        function updateSelectedLanguage(option) {
+            const selectedDiv = document.getElementById('selectedLanguage');
+            const selectedFlag = document.getElementById('selectedFlag');
+            const selectedName = document.getElementById('selectedLanguageName');
+            const select = document.getElementById('languageSelect');
+            
+            if (option) {
+                const flagCode = option.getAttribute('data-flag');
+                const langName = option.getAttribute('data-name');
+                
+                selectedFlag.src = `https://flagcdn.com/w40/${flagCode}.png`;
+                selectedFlag.alt = flagCode.toUpperCase();
+                
+                selectedName.textContent = langName;
+                
+                select.value = option.value;
+            }
+        }
+
+        window.changeLanguage = function(appValue) {
+            const select = document.getElementById('languageSelect');
+            const selectedOption = select.querySelector(`option[value="${appValue}"]`);
+            
+            if (selectedOption) {
+                updateSelectedLanguage(selectedOption);
+            }
+            
+            setLanguage(appValue, true);
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const select = document.getElementById('languageSelect');
+            const selectedDiv = document.getElementById('selectedLanguage');
+            
+            if (select && selectedDiv) {
+                const saved = getSavedLang();
+                const savedOption = select.querySelector(`option[value="${saved}"]`) || 
+                                select.querySelector('option[value="en"]');
+                
+                if (savedOption) {
+                    updateSelectedLanguage(savedOption);
+                }
+                
+                selectedDiv.addEventListener('click', () => {
+                    select.click();
+                });
+                
+                select.addEventListener('change', function(e) {
+                    const selectedOption = this.options[this.selectedIndex];
+                    updateSelectedLanguage(selectedOption);
+                    setLanguage(this.value, true);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

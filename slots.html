@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Wesbets - Premium Casino Slots</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Archivo:wght@800;900&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'casino-gold': '#ffd700',
+                        'casino-border': '#c2952e',
+                        'casino-panel': '#1a0533',
+                        'cb-dark': '#0f0b15',
+                        'cb-lavender': '#c5a3ff',
+                        'cb-text-gray': '#9ca3af',
+                        'cb-nav': '#b0a8c0'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ========== HEADER & FOOTER + GAME STYLES ========== */
+        body {
+            background: #0e0e0e;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Header styles */
+        header.fixed {
+            background: rgba(15, 11, 21, 0.95) !important;
+            backdrop-filter: blur(8px) !important;
+            -webkit-backdrop-filter: blur(8px) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Language selector */
+        .language-selector-simple {
+            position: relative;
+            display: inline-block;
+            margin-left: 15px;
+        }
+        .selected-language {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 6px 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .selected-language:hover { background: rgba(255, 255, 255, 0.2); border-color: rgba(52, 152, 219, 0.5); }
+        .selected-flag { width: 20px; height: 15px; object-fit: cover; border-radius: 3px; }
+        .dropdown-arrow { margin-left: auto; color: #3498db; transition: transform 0.3s ease; }
+        .language-selector-simple.active .dropdown-arrow { transform: rotate(180deg); }
+        .language-select-hidden { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 2; }
+
+        /* Mobile Menu Styles */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 400px;
+            height: 100vh;
+            background: #0f0b15;
+            z-index: 1000;
+            transition: right 0.3s ease;
+            padding: 2rem 1.5rem;
+            border-left: 1px solid rgba(139, 92, 246, 0.3);
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+            overflow-y: auto;
+        }
+        .mobile-menu.active { right: 0; }
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .mobile-menu-overlay.active { opacity: 1; visibility: visible; }
+        .mobile-menu-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+        .mobile-menu-close { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.1); border-radius: 50%; cursor: pointer; transition: all 0.3s ease; }
+        .mobile-menu-close:hover { background: rgba(255, 255, 255, 0.2); transform: rotate(90deg); }
+        .mobile-menu-item { padding: 1rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); font-size: 1.1rem; font-weight: 600; color: rgba(255, 255, 255, 0.8); transition: all 0.3s ease; display: block; text-decoration: none; }
+        .mobile-menu-item:hover { color: #8b5cf6; padding-left: 10px; }
+        .mobile-menu-socials { display: flex; gap: 1rem; margin-top: 2rem; justify-content: center; }
+        .mobile-menu-social-icon { width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; color: white; transition: all 0.3s ease; }
+        @media (min-width: 1025px) { .mobile-menu-trigger { display: none !important; } }
+
+        /* Game specific styles */
+        .reel-container {
+            height: 420px;
+            background: linear-gradient(180deg, #2d0a4e 0%, #1a0533 100%);
+            border: 6px solid #c2952e;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.8), 0 0 20px rgba(194, 149, 46, 0.4);
+        }
+        .reel-column {
+            position: relative;
+            height: 100%;
+            overflow: hidden;
+            border-right: 2px solid rgba(255,255,255,0.1);
+        }
+        .reel-strip {
+            position: absolute;
+            width: 100%;
+            transition: transform 3s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+        }
+        .symbol {
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            filter: drop-shadow(0 0 10px rgba(0,0,0,0.5));
+        }
+        .header-grad {
+            background: linear-gradient(to right, #5a3300, #c2952e, #fceabb, #c2952e, #5a3300);
+        }
+        .neon-side {
+            background: repeating-linear-gradient(0deg, #ff00ff 0px, #ff00ff 10px, #ff8800 11px, #ff8800 20px);
+        }
+        .spin-glow {
+            box-shadow: 0 0 25px #4ade80, inset 0 0 15px rgba(255,255,255,0.5);
+        }
+        .modal-overlay {
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(5px);
+        }
+        button {
+            cursor: pointer;
+            min-height: 48px;
+            outline: none !important;
+            -webkit-tap-highlight-color: transparent;
+        }
+        button:focus { outline: none !important; }
+        @media (max-width: 768px) {
+            .language-selector-simple { margin-left: 8px; }
+            .selected-language { padding: 4px 8px; font-size: 12px; gap: 4px; }
+            .selected-flag { width: 16px; height: 12px; }
+            .reel-container { height: 300px; }
+            .symbol { height: 100px; font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== HEADER SECTION ==================== -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-cb-dark/95 backdrop-blur-md px-4 lg:px-10 py-3 lg:py-4 flex items-center justify-between border-b border-white/5">
+        <a href="index.html" class="flex items-center gap-3 lg:gap-4 cursor-pointer group">
+            <img src="assets/wesbets logo bg removed.png" alt="Wesbets Gaming" class="h-12 lg:h-16 w-auto transition-transform group-hover:scale-105">
+            <div class="flex items-center gap-1.5">
+                <span class="text-xl lg:text-3xl font-black tracking-tighter italic">Wesbets</span>
+            </div>
+        </a>
+
+        <nav class="hidden lg:flex absolute left-1/2 transform -translate-x-1/2 items-center gap-6 text-sm font-semibold text-cb-nav">
+            <a href="games.html" class="hover:text-white transition-colors">Games</a>
+            <a href="rules.html" class="hover:text-white transition-colors">Promotions</a>
+            <a href="aviator.html" class="hover:text-white transition-colors">Aviator</a>
+            <a href="crash.html" class="hover:text-white transition-colors">Crash</a>
+            <a href="chicken.html" class="hover:text-white transition-colors">Chicken Road</a>
+            <a href="roulette.html" class="hover:text-white transition-colors">Roulette</a>
+            <a href="slots.html" class="hover:text-white transition-colors">Slots</a>
+        </nav>
+
+        <div class="flex items-center gap-2 lg:gap-3">
+            <div class="language-selector-simple hidden sm:block">
+                <div class="selected-language" id="selectedLanguage">
+                    <img src="https://flagcdn.com/w40/us.png" alt="US" class="selected-flag" id="selectedFlag">
+                    <span id="selectedLanguageName" class="hidden md:inline">English</span>
+                    <svg class="dropdown-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                </div>
+                <select id="languageSelect" class="language-select-hidden" style="background-color: #66626d; color: white;">
+                    <optgroup label="Americas">
+                        <option value="es" data-flag="es" data-name="Español">🇪🇸 Spanish</option>
+                        <option value="es-mx" data-flag="mx" data-name="Español (México)">🇲🇽 Mexico</option>
+                        <option value="pt-br" data-flag="br" data-name="Português (Brasil)">🇧🇷 Brazil</option>
+                        <option value="fr" data-flag="fr" data-name="Français">🇫🇷 French</option>
+                        <option value="ru" data-flag="ru" data-name="Русский">🇷🇺 Russian</option>
+                        <option value="zh-CN" data-flag="cn" data-name="中文">🇨🇳 Chinese</option>
+                        <option value="de" data-flag="de" data-name="Deutsch">🇩🇪 German</option>
+                    </optgroup>
+                    <optgroup label="Western">
+                        <option value="en" data-flag="us" data-name="English (US)" selected>🇺🇸 US</option>
+                        <option value="en-gb" data-flag="gb" data-name="English (UK)">🇬🇧 UK</option>
+                    </optgroup>
+                </select>
+            </div>
+            <div id="google_translate_element" style="display:none"></div>
+            
+            <a href="https://www.facebook.com/profile.php?id=61586380964033"  rel="noopener noreferrer">
+                <button class="px-4 lg:px-6 py-2 lg:py-0 bg-cb-lavender text-cb-dark rounded-full text-xs lg:text-sm font-bold hover:brightness-110 transition-all shadow-[0_0_20px_rgba(197,163,255,0.3)] whitespace-nowrap">
+                    PLAY NOW
+                </button>
+            </a>
+
+            
+            <button class="lg:hidden p-2 text-white mobile-menu-trigger" id="mobileMenuTrigger">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <span class="text-xl font-black tracking-tighter italic">Wesbets</span>
+            <div class="mobile-menu-close" id="mobileMenuClose"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></div>
+        </div>
+        <div class="space-y-1">
+            <a href="#" class="mobile-menu-item">Slots</a><a href="#" class="mobile-menu-item">Arcade</a><a href="#" class="mobile-menu-item">Fishing</a>
+            <a href="#" class="mobile-menu-item">Crash</a><a href="#" class="mobile-menu-item">Games</a><a href="#" class="mobile-menu-item">Promotions</a>
+        </div>
+        <div class="mt-6">
+            <label class="text-sm font-semibold text-gray-400 mb-2 block">Language</label>
+            <select id="mobileLanguageSelect" class="w-full bg-gradient-to-r from-purple-900/80 to-purple-800/80 border border-purple-500/30 rounded-xl p-3 text-white font-medium cursor-pointer">
+                <optgroup label="Americas"><option value="es" data-flag="es">🇪🇸 Spanish</option><option value="es-mx" data-flag="mx">🇲🇽 Mexico</option><option value="pt-br" data-flag="br">🇧🇷 Brazil</option><option value="fr" data-flag="fr">🇫🇷 French</option><option value="ru" data-flag="ru">🇷🇺 Russian</option><option value="zh-CN" data-flag="cn">🇨🇳 Chinese</option><option value="de" data-flag="de">🇩🇪 German</option></optgroup>
+                <optgroup label="Western"><option value="en" data-flag="us" selected>🇺🇸 English (US)</option><option value="en-gb" data-flag="gb">🇬🇧 English (UK)</option></optgroup>
+            </select>
+        </div>
+        <div class="mobile-menu-socials">
+            <a href="#" target="_blank" class="mobile-menu-social-icon bg-[#1877F2]"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" target="_blank" class="mobile-menu-social-icon bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500"><i class="fab fa-instagram"></i></a>
+            <a href="#" target="_blank" class="mobile-menu-social-icon bg-[#0088cc]"><i class="fab fa-telegram-plane"></i></a>
+            <a href="#" target="_blank" class="mobile-menu-social-icon bg-[#25D366]"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </div>
+
+    <!-- ==================== SLOTS GAME SECTION ==================== -->
+    <div class="pt-24 md:pt-28 pb-8 px-4 max-w-7xl mx-auto">
+        <div class="w-full flex flex-col gap-2">
+            <!-- Game Header with Balance -->
+            <div class="header-grad p-1 rounded-t-2xl flex justify-between items-center border-b-2 border-white/30 shadow-lg flex-wrap gap-2">
+                <div class="flex items-center gap-3 px-2 md:px-4">
+                    <button class="bg-[#2d1a00] p-2 rounded-lg border border-white/20 text-xl">🏠</button>
+                    <div class="bg-black/50 px-4 py-1 rounded-full flex items-center gap-2 border border-yellow-400">
+                        <span class="text-yellow-400 text-lg">💰</span>
+                        <span id="balance-display" class="font-black text-white text-lg tracking-wide">20.670.000</span>
+                        <button class="bg-green-500 text-white rounded-full w-6 h-6 flex items-center justify-center font-black">+</button>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <button id="buyBonusBtn" class="bg-gradient-to-b from-green-400 to-green-700 px-6 md:px-8 py-1 rounded-lg font-black text-white italic border-2 border-white/40 uppercase shadow-md hover:scale-105 transition">Buy</button>
+                    <button id="dealBtn" class="bg-gradient-to-b from-red-500 to-red-900 px-6 md:px-8 py-1 rounded-lg font-black text-white italic border-2 border-white/40 uppercase shadow-md hover:scale-105 transition">Deal</button>
+                </div>
+                <div class="flex items-center gap-4 px-2 md:px-4">
+                    <div class="bg-gradient-to-r from-blue-600 to-blue-900 px-6 md:px-10 py-1 rounded-full border-2 border-white/50 relative shadow-inner">
+                        <span class="absolute -left-3 -top-1 text-2xl drop-shadow-md">⭐</span>
+                        <span class="font-black text-white uppercase text-sm italic">Level 3</span>
+                    </div>
+                    <button class="bg-[#2d1a00] p-2 rounded-lg border border-white/20 text-white font-black">☰</button>
+                </div>
+            </div>
+
+            <!-- Slot Reels -->
+            <div class="relative reel-container rounded-xl flex overflow-hidden">
+                <div class="w-8 neon-side opacity-60 border-r-2 border-casino-gold"></div>
+                <main class="flex-1 grid grid-cols-5 gap-1 p-1">
+                    <div id="reel-0" class="reel-column"><div class="reel-strip"></div></div>
+                    <div id="reel-1" class="reel-column"><div class="reel-strip"></div></div>
+                    <div id="reel-2" class="reel-column"><div class="reel-strip"></div></div>
+                    <div id="reel-3" class="reel-column"><div class="reel-strip"></div></div>
+                    <div id="reel-4" class="reel-column"><div class="reel-strip"></div></div>
+                </main>
+                <div class="w-8 neon-side opacity-60 border-l-2 border-casino-gold"></div>
+            </div>
+
+            <!-- Footer Controls -->
+            <div class="bg-gradient-to-b from-[#1a1a1a] to-black p-4 rounded-b-2xl border-t-4 border-casino-border flex flex-wrap justify-between items-center shadow-2xl gap-4">
+                <div class="flex items-center gap-4 md:gap-6">
+                    <button class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-gradient-to-b from-red-500 to-red-800 text-white font-black text-2xl border-2 border-white/50 shadow-lg italic">i</button>
+                    <div class="flex items-center bg-black border-2 border-blue-500 rounded-full p-1 gap-2 md:gap-4 shadow-inner">
+                        <button id="betMinus" class="bg-blue-600 w-10 h-10 md:w-12 md:h-12 rounded-full font-black text-2xl shadow-lg border-2 border-blue-400 hover:bg-blue-500">-</button>
+                        <div class="text-center min-w-[80px] md:min-w-[100px]">
+                            <p class="text-[9px] md:text-[10px] text-blue-400 uppercase font-black tracking-widest">Total Bet</p>
+                            <p id="bet-display" class="text-white font-black text-base md:text-xl">10.000</p>
+                        </div>
+                        <button id="betPlus" class="bg-blue-600 w-10 h-10 md:w-12 md:h-12 rounded-full font-black text-2xl shadow-lg border-2 border-blue-400 hover:bg-blue-500">+</button>
+                    </div>
+                </div>
+                <div class="bg-black/80 border-2 border-blue-400 rounded-2xl px-8 md:px-16 py-2 md:py-3 text-center shadow-inner relative overflow-hidden">
+                    <div class="absolute inset-0 bg-blue-500/10 animate-pulse"></div>
+                    <p class="text-[10px] md:text-[11px] text-blue-400 uppercase font-black tracking-widest relative z-10">Total Win</p>
+                    <p id="win-display" class="text-white font-black text-2xl md:text-3xl drop-shadow-lg relative z-10">0</p>
+                </div>
+                <div class="flex items-center gap-4 md:gap-6">
+                    <button id="maxBetBtn" class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-gradient-to-b from-purple-500 to-purple-800 border-4 border-purple-300 text-white font-black text-xs md:text-sm uppercase leading-tight shadow-xl hover:brightness-125 transition">Max<br>Bet</button>
+                    <button id="spinBtn" class="w-28 h-28 md:w-36 md:h-36 rounded-full bg-gradient-to-b from-green-300 to-green-700 border-4 border-green-200 spin-glow flex flex-col items-center justify-center transition-all active:scale-95 group">
+                        <span class="text-white font-black text-3xl md:text-4xl uppercase tracking-tighter drop-shadow-md">Spin</span>
+                        <span class="text-[7px] md:text-[9px] text-white/80 font-black uppercase text-center mt-1 leading-none">Hold for<br>Autospin</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Popup -->
+    <div id="action-modal" class="modal-overlay fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-casino-panel border-4 border-casino-border rounded-3xl p-8 max-w-md w-full text-center shadow-2xl">
+            <h2 id="modal-title" class="text-3xl font-black italic uppercase text-casino-gold mb-4">Bonus Feature</h2>
+            <p id="modal-desc" class="text-lg mb-6">Are you sure you want to purchase a bonus round for 100,000?</p>
+            <div class="flex gap-4">
+                <button id="modal-cancel" class="flex-1 bg-gray-600 py-3 rounded-xl font-bold uppercase">Cancel</button>
+                <button id="modal-confirm" class="flex-1 bg-green-600 py-3 rounded-xl font-bold uppercase shadow-lg">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-cb-dark pt-10 lg:pt-12 md:pt-16 xl:pt-20 pb-5 lg:pb-6 md:pb-8 xl:pb-10 px-4 lg:px-6 border-t border-white/5 mt-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 lg:gap-6 md:gap-8 xl:gap-12 mb-8 lg:mb-12 md:mb-16 xl:mb-20 text-[10px] lg:text-xs">
+                <div><h4 class="font-black uppercase mb-3 lg:mb-4 tracking-widest">Resources</h4><ul class="space-y-1 lg:space-y-2 text-cb-text-gray"><li>Home</li><li>Games</li><li>Offers</li></ul></div>
+                <div><h4 class="font-black uppercase mb-3 lg:mb-4 tracking-widest">Platforms</h4><ul class="space-y-1 lg:space-y-2 text-cb-text-gray"><li>Orion Stars</li><li>Game Vault</li><li>Juwa</li><li>Gameroom</li></ul></div>
+                <div><h4 class="font-black uppercase mb-3 lg:mb-4 tracking-widest">Games</h4><ul class="space-y-1 lg:space-y-2 text-cb-text-gray"><li>Casino</li><li>Blackjack</li><li>Roulette</li><li>Slots</li></ul></div>
+                <div><h4 class="font-black uppercase mb-3 lg:mb-4 tracking-widest">Grand Slams</h4><ul class="space-y-1 lg:space-y-2 text-cb-text-gray"><li>Dice</li><li>Temple Run</li><li>Shooter</li><li>Gambling</li></ul></div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center pt-5 lg:pt-6 border-t border-white/5 gap-4">
+                <div class="flex gap-3 lg:gap-4">
+                    <a href="#" class="opacity-40 hover:opacity-100 transition"><div class="w-6 h-6 lg:w-7 lg:h-7 rounded-full bg-[#1877F2] flex items-center justify-center"><i class="fab fa-facebook-f text-white text-[10px]"></i></div></a>
+                    <a href="#" class="opacity-40 hover:opacity-100 transition"><div class="w-6 h-6 lg:w-7 lg:h-7 rounded-full bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 flex items-center justify-center"><i class="fab fa-instagram text-white text-[10px]"></i></div></a>
+                    <a href="#" class="opacity-40 hover:opacity-100 transition"><div class="w-6 h-6 lg:w-7 lg:h-7 rounded-full bg-[#0088cc] flex items-center justify-center"><i class="fab fa-telegram-plane text-white text-[10px]"></i></div></a>
+                    <a href="#" class="opacity-40 hover:opacity-100 transition"><div class="w-6 h-6 lg:w-7 lg:h-7 rounded-full bg-[#25D366] flex items-center justify-center"><i class="fab fa-whatsapp text-white text-[10px]"></i></div></a>
+                </div>
+                <div class="text-[8px] lg:text-[9px] text-cb-text-gray text-center">#1 global Casino Platform | Wesbets Gaming</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ==================== SLOTS GAME LOGIC ====================
+        const symbols = ['💎', '🍒', '🎲', '🔔', '7️⃣', '🍉', '🍇', '🍋', '🐎', '🍫', '🎰', '🃏'];
+        const REEL_COUNT = 5;
+        let balance = 20670000;
+        let currentBet = 10000;
+        let isSpinning = false;
+
+        function formatNum(n) { return n.toLocaleString().replace(/,/g, '.'); }
+
+        function populateStrip(strip) {
+            strip.innerHTML = '';
+            for (let i = 0; i < 40; i++) {
+                const sym = document.createElement('div');
+                sym.className = 'symbol';
+                sym.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                strip.appendChild(sym);
+            }
+            strip.style.transform = `translateY(0px)`;
+        }
+
+        function initGame() {
+            for (let i = 0; i < REEL_COUNT; i++) {
+                const strip = document.querySelector(`#reel-${i} .reel-strip`);
+                populateStrip(strip);
+            }
+            updateDisplays();
+        }
+
+        function updateDisplays() {
+            document.getElementById('balance-display').innerText = formatNum(balance);
+            document.getElementById('bet-display').innerText = formatNum(currentBet);
+        }
+
+        function changeBet(val) {
+            if (isSpinning) return;
+            currentBet = Math.max(1000, currentBet + val);
+            updateDisplays();
+        }
+
+        function maxBet() {
+            if (isSpinning) return;
+            currentBet = 50000;
+            updateDisplays();
+        }
+
+        // Modal handling
+        const modal = document.getElementById('action-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDesc = document.getElementById('modal-desc');
+        let modalConfirmCallback = null;
+
+        function closeModal() { modal.classList.add('hidden'); }
+        function openModal(title, desc, onConfirm) {
+            modalTitle.innerText = title;
+            modalDesc.innerText = desc;
+            modalConfirmCallback = onConfirm;
+            modal.classList.remove('hidden');
+        }
+
+        document.getElementById('modal-cancel').onclick = closeModal;
+        document.getElementById('modal-confirm').onclick = () => { if(modalConfirmCallback) modalConfirmCallback(); closeModal(); };
+
+        async function spin(forceBigWin = false) {
+            if (isSpinning || balance < currentBet) return;
+            isSpinning = true;
+            balance -= currentBet;
+            document.getElementById('win-display').innerText = "0";
+            updateDisplays();
+            const spinBtn = document.getElementById('spinBtn');
+            spinBtn.classList.remove('spin-glow');
+            
+            const promises = [];
+            for (let i = 0; i < REEL_COUNT; i++) {
+                const strip = document.querySelector(`#reel-${i} .reel-strip`);
+                const targetY = -(Math.floor(Math.random() * 10 + 20) * 140);
+                promises.push(new Promise(res => {
+                    setTimeout(() => {
+                        strip.style.transform = `translateY(${targetY}px)`;
+                        setTimeout(() => {
+                            strip.style.transition = 'none';
+                            strip.style.transform = `translateY(0px)`;
+                            populateStrip(strip);
+                            setTimeout(() => strip.style.transition = 'transform 3s cubic-bezier(0.45, 0.05, 0.55, 0.95)', 50);
+                            res();
+                        }, 3100);
+                    }, i * 150);
+                }));
+            }
+            await Promise.all(promises);
+            
+            let win = 0;
+            if (forceBigWin) {
+                win = currentBet * 20;
+            } else if (Math.random() > 0.7) {
+                win = currentBet * (Math.floor(Math.random() * 5) + 2);
+            }
+            if (win > 0) {
+                document.getElementById('win-display').innerText = formatNum(win);
+                balance += win;
+            }
+            isSpinning = false;
+            spinBtn.classList.add('spin-glow');
+            updateDisplays();
+        }
+
+        async function triggerBigWinSpin() { await spin(true); }
+
+        // Event bindings
+        document.getElementById('spinBtn').addEventListener('click', () => spin());
+        document.getElementById('betMinus').addEventListener('click', () => changeBet(-1000));
+        document.getElementById('betPlus').addEventListener('click', () => changeBet(1000));
+        document.getElementById('maxBetBtn').addEventListener('click', maxBet);
+        document.getElementById('buyBonusBtn').addEventListener('click', () => {
+            if(isSpinning) return;
+            const cost = currentBet * 10;
+            openModal("Buy Bonus", `Purchase a high-win multiplier round for ${formatNum(cost)}?`, () => {
+                if(balance >= cost) { balance -= cost; updateDisplays(); triggerBigWinSpin(); }
+                else alert("Insufficient Balance");
+            });
+        });
+        document.getElementById('dealBtn').addEventListener('click', () => {
+            if(isSpinning) return;
+            const cost = currentBet * 5;
+            openModal("Card Deal", `Deal a winning card hand for ${formatNum(cost)}?`, () => {
+                if(balance >= cost) { balance -= cost; updateDisplays(); alert("Card Hand Dealt! Bonus Awarded: 50.000"); balance += 50000; updateDisplays(); }
+                else alert("Insufficient Balance");
+            });
+        });
+
+        initGame();
+
+        // ==================== HEADER & FOOTER JAVASCRIPT ====================
+        (function() {
+            // Mobile Menu
+            const mobileTrigger = document.getElementById('mobileMenuTrigger');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const overlay = document.getElementById('mobileMenuOverlay');
+            const closeBtn = document.getElementById('mobileMenuClose');
+            if(mobileTrigger && mobileMenu && overlay) {
+                mobileTrigger.addEventListener('click', () => { mobileMenu.classList.add('active'); overlay.classList.add('active'); document.body.style.overflow = 'hidden'; });
+                const closeMenu = () => { mobileMenu.classList.remove('active'); overlay.classList.remove('active'); document.body.style.overflow = ''; };
+                closeBtn.addEventListener('click', closeMenu);
+                overlay.addEventListener('click', closeMenu);
+                document.addEventListener('keydown', (e) => { if(e.key === 'Escape' && mobileMenu.classList.contains('active')) closeMenu(); });
+            }
+            // Language sync
+            const mobileLang = document.getElementById('mobileLanguageSelect');
+            const mainLang = document.getElementById('languageSelect');
+            if(mobileLang && mainLang) {
+                mobileLang.value = mainLang.value;
+                mobileLang.addEventListener('change', (e) => { mainLang.value = e.target.value; const ev = new Event('change', {bubbles:true}); mainLang.dispatchEvent(ev); });
+            }
+            // Language selector google translate integration
+            const MAP = { "en":"en","en-gb":"en","es":"es","es-mx":"es","pt-br":"pt","fr":"fr","ru":"ru","zh-CN":"zh-CN","de":"de" };
+            window.googleTranslateElementInit = function() {
+                new google.translate.TranslateElement({ pageLanguage: 'en', includedLanguages: Array.from(new Set(Object.values(MAP))).join(','), autoDisplay: false }, 'google_translate_element');
+                const saved = localStorage.getItem("lang") || "en";
+                function setLang(appValue) {
+                    const tgt = MAP[appValue] || "en";
+                    localStorage.setItem("lang", appValue);
+                    document.cookie = "googtrans=/auto/" + tgt + "; expires=" + new Date(Date.now()+365*24*60*60*1000).toUTCString() + "; path=/";
+                    location.reload();
+                }
+                function updateSelected(option) {
+                    if(option) { const flag = option.getAttribute('data-flag'); const name = option.getAttribute('data-name'); if(flag) document.getElementById('selectedFlag').src = `https://flagcdn.com/w40/${flag}.png`; document.getElementById('selectedLanguageName').innerText = name || 'English'; }
+                }
+                const select = document.getElementById('languageSelect');
+                const selectedDiv = document.getElementById('selectedLanguage');
+                if(select && selectedDiv) {
+                    const savedOpt = select.querySelector(`option[value="${saved}"]`) || select.querySelector('option[value="en"]');
+                    if(savedOpt) updateSelected(savedOpt);
+                    selectedDiv.addEventListener('click', () => select.click());
+                    select.addEventListener('change', (e) => { updateSelected(select.options[select.selectedIndex]); setLang(select.value); });
+                }
+            };
+            const script = document.createElement('script'); script.src = "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"; script.defer = true; document.head.appendChild(script);
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Wesbets - Fairness, Privacy & Terms</title>
+    <!-- Combined Stylesheets & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Archivo:wght@800;900&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ========== HEADER & FOOTER COMBINED STYLES ========== */
+        body {
+            background: #0e0e0e;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Header styles */
+        header.fixed {
+            background: rgba(15, 11, 21, 0.95) !important;
+            backdrop-filter: blur(8px) !important;
+            -webkit-backdrop-filter: blur(8px) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Language selector */
+        .language-selector-simple {
+            position: relative;
+            display: inline-block;
+            margin-left: 15px;
+        }
+
+        .selected-language {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 6px 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .selected-language:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(52, 152, 219, 0.5);
+        }
+
+        .selected-flag {
+            width: 20px;
+            height: 15px;
+            object-fit: cover;
+            border-radius: 3px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .dropdown-arrow {
+            margin-left: auto;
+            color: #3498db;
+            transition: transform 0.3s ease;
+        }
+
+        .language-selector-simple.active .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .language-select-hidden {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        /* Mobile Menu Styles */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 400px;
+            height: 100vh;
+            background: #0f0b15;
+            z-index: 1000;
+            transition: right 0.3s ease;
+            padding: 2rem 1.5rem;
+            border-left: 1px solid rgba(139, 92, 246, 0.3);
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-menu-close {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .mobile-menu-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+            display: block;
+            text-decoration: none;
+        }
+
+        .mobile-menu-item:hover {
+            color: #8b5cf6;
+            padding-left: 10px;
+        }
+
+        .mobile-menu-socials {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+
+        .mobile-menu-social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        @media (min-width: 1025px) {
+            .mobile-menu-trigger {
+                display: none !important;
+            }
+        }
+
+        /* Button interaction */
+        button {
+            cursor: pointer;
+            min-height: 48px;
+            outline: none !important;
+            box-shadow: none !important;
+            -webkit-tap-highlight-color: transparent;
+        }
+        button:focus {
+            outline: none !important;
+            box-shadow: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .language-selector-simple {
+                margin-left: 8px;
+            }
+            .selected-language {
+                padding: 4px 8px;
+                font-size: 12px;
+                gap: 4px;
+            }
+            .selected-flag {
+                width: 16px;
+                height: 12px;
+            }
+        }
+
+        /* Footer specific styling */
+        .bg-pattern {
+            background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+        .hover-gold:hover { color: #c09d4a; transition: 0.3s; }
+        
+        /* Additional safety for footer links */
+        footer a {
+            text-decoration: none;
+        }
+        footer .hover-gold {
+            transition: 0.2s ease;
+        }
+
+        /* ========== CUSTOM TAB & COOKIE STYLES (Integrated from second code) ========== */
+        /* Cookie Consent Popup */
+        #cookie-consent-popup {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+            z-index: 9999;
+            transform: translateY(100%);
+            transition: transform 0.5s ease;
+        }
+
+        #cookie-consent-popup.show {
+            transform: translateY(0);
+        }
+
+        .cookie-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+        }
+
+        .cookie-content {
+            flex: 1;
+            padding-right: 40px;
+        }
+
+        .cookie-content h3 {
+            margin-bottom: 10px;
+            color: #f1c40f;
+        }
+
+        .cookie-content p {
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .cookie-content a {
+            color: #f1c40f;
+            text-decoration: underline;
+        }
+
+        .cookie-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .cookie-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .cookie-accept {
+            background: #f1c40f;
+            color: #2c3e50;
+        }
+
+        .cookie-accept:hover {
+            background: #e67e22;
+            color: white;
+        }
+
+        .cookie-settings {
+            background: transparent;
+            color: white;
+            border: 1px solid #f1c40f;
+        }
+
+        .cookie-settings:hover {
+            background: rgba(241, 196, 15, 0.1);
+        }
+
+        .cookie-close-btn {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: none;
+            border: none;
+            color: #bdc3c7;
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .cookie-close-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        /* Cookie Settings Modal */
+        #cookie-settings-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+
+        #cookie-settings-modal.show {
+            display: flex;
+        }
+
+        .cookie-modal-content {
+            background: white;
+            width: 90%;
+            max-width: 600px;
+            border-radius: 10px;
+            padding: 30px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            color: #333;
+        }
+
+        .cookie-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cookie-modal-header h2 {
+            color: #2c3e50;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #7f8c8d;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .cookie-option {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cookie-option-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .cookie-option-header h3 {
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+
+        .cookie-toggle {
+            position: relative;
+            width: 50px;
+            height: 24px;
+        }
+
+        .cookie-toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .cookie-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .cookie-slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .cookie-slider {
+            background-color: #8b5cf6;
+        }
+
+        input:checked + .cookie-slider:before {
+            transform: translateX(26px);
+        }
+
+        .cookie-option p {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .cookie-modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .cookie-save {
+            background: #8b5cf6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Tab Container Styles */
+        .tab-container {
+            width: 90%;
+            margin: 50px auto;
+            background-color: #1a1a1f;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .tab-buttons {
+            display: flex;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 15px 20px;
+            text-align: center;
+            cursor: pointer;
+            background-color: #111;
+            color: #ccc;
+            font-weight: bold;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .tab-button.active {
+            background-color: #1a1a1f;
+            color: #f1c40f;
+            border-bottom: 3px solid #f1c40f;
+            margin-bottom: -1px;
+        }
+
+        .tab-button:not(.active):hover {
+            background-color: #222;
+        }
+
+        .tab-content {
+            padding: 30px;
+            display: none;
+            min-height: 600px;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-section {
+            margin-bottom: 30px;
+        }
+
+        .content-section h2 {
+            color: #f1c40f;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .content-section h3 {
+            color: #f39c12;
+            margin: 20px 0 10px;
+            font-size: 1.4rem;
+        }
+
+        .content-section p, .content-section li {
+            color: #ddd;
+            line-height: 1.7;
+        }
+
+        .content-section ul {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+
+        .highlight-box {
+            background: rgba(241, 196, 15, 0.1);
+            border-left: 4px solid #f1c40f;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .page-title {
+    text-align: center;
+    margin: 0 auto;
+    padding: 20px;
+    background: linear-gradient(135deg, #1f1b2e, #0a0a0f);
+    color: white;
+}
+        .page-title h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .page-title p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 900px) {
+            .cookie-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            .cookie-content {
+                padding-right: 0;
+                padding-top: 10px;
+            }
+            .tab-container {
+                width: 95%;
+                margin: 20px auto;
+            }
+            .page-title h1 {
+                font-size: 1.8rem;
+            }
+            .tab-content {
+                padding: 20px;
+            }
+        }
+        @media (max-width: 480px) {
+            .tab-button {
+                padding: 12px 10px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== HEADER SECTION ==================== -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-cb-dark/95 backdrop-blur-md px-4 lg:px-10 py-3 lg:py-4 flex items-center justify-between border-b border-white/5">
+        <!-- Left side: Logo -->
+        <a href="#" class="flex items-center gap-3 lg:gap-4 cursor-pointer group">
+            <img src="assets/wesbets logo bg removed.png" alt="Wesbets Gaming" class="h-12 lg:h-16 w-auto transition-transform group-hover:scale-105">
+            <div class="flex items-center gap-1.5">
+                <span class="text-xl lg:text-3xl font-black tracking-tighter italic">Wesbets</span>
+            </div>
+        </a>
+
+        <nav class="hidden lg:flex absolute left-1/2 transform -translate-x-1/2 items-center gap-6 text-sm font-semibold text-cb-nav">
+            <a href="index.html" class="hover:text-white transition-colors">Home</a>
+            <a href="about.html" class="hover:text-white transition-colors">About</a>
+            <a href="games.html" class="hover:text-white transition-colors">Games</a>
+            <a href="terms.html" class="hover:text-white transition-colors">Terms & Policy</a>
+            <a href="rules.html" class="hover:text-white transition-colors">Offers</a>
+        </nav>
+
+        <!-- Right side: Login/Join buttons -->
+        <div class="flex items-center gap-2 lg:gap-3">
+            <div class="language-selector-simple hidden sm:block">
+                <div class="selected-language" id="selectedLanguage">
+                    <img src="https://flagcdn.com/w40/us.png" alt="US" class="selected-flag" id="selectedFlag">
+                    <span id="selectedLanguageName" class="hidden md:inline">English</span>
+                    <svg class="dropdown-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 9l6 6 6-6"/>
+                    </svg>
+                </div>
+                <select id="languageSelect" class="language-select-hidden" style="background-color: #66626d; color: white;">
+                    <optgroup label="Americas">
+                        <option value="es" data-flag="es" data-name="Español">🇪🇸 Spanish</option>
+                        <option value="es-mx" data-flag="mx" data-name="Español (México)">🇲🇽 Mexico</option>
+                        <option value="es-co" data-flag="co" data-name="Español (Colombia)">🇨🇴 Colombia</option>
+                        <option value="pt-br" data-flag="br" data-name="Português (Brasil)">🇧🇷 Brazil</option>
+                        <option value="fr" data-flag="fr" data-name="Français">🇫🇷 French</option>
+                        <option value="ru" data-flag="ru" data-name="Русский">🇷🇺 Russian</option>
+                        <option value="zh-CN" data-flag="cn" data-name="中文">🇨🇳 Chinese</option>
+                        <option value="de" data-flag="de" data-name="Deutsch">🇩🇪 German</option>
+                    </optgroup>
+                    <optgroup label="Western">
+                        <option value="en" data-flag="us" data-name="English (US)" selected>🇺🇸 US</option>
+                        <option value="en-gb" data-flag="gb" data-name="English (UK)">🇬🇧 UK</option>
+                    </optgroup>
+                </select>
+            </div>
+            
+            <div id="google_translate_element" style="display:none"></div>
+            
+            <a href="#"><button class="px-4 lg:px-6 py-2 lg:py-0 bg-purple-600 text-white rounded-full text-xs lg:text-sm font-bold hover:brightness-110 transition-all shadow-[0_0_20px_rgba(197,163,255,0.3)] whitespace-nowrap">
+                PLAY NOW
+            </button></a>
+            
+            <!-- Mobile Menu Trigger -->
+            <button class="lg:hidden p-2 text-white mobile-menu-trigger" id="mobileMenuTrigger">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <span class="text-xl font-black tracking-tighter italic">Wesbets</span>
+            <div class="mobile-menu-close" id="mobileMenuClose">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </div>
+        </div>
+        
+        <div class="space-y-1">
+            <a href="index.html" class="mobile-menu-item">Home</a>
+            <a href="about.html" class="mobile-menu-item">About</a>
+            <a href="games.html" class="mobile-menu-item">Games</a>
+            <a href="terms.html" class="mobile-menu-item">Terms & Policy</a>
+            <a href="rules.html" class="mobile-menu-item">Offers</a>
+        </div>
+        
+        <!-- Mobile Language Selector -->
+        <div class="mt-6">
+            <label class="text-sm font-semibold text-gray-400 mb-2 block">Language</label>
+            <select id="mobileLanguageSelect" class="w-full bg-gradient-to-r from-purple-900/80 to-purple-800/80 border border-purple-500/30 rounded-xl p-3 text-white font-medium cursor-pointer">
+                <optgroup label="Americas">
+                    <option value="es" data-flag="es">🇪🇸 Spanish</option>
+                    <option value="es-mx" data-flag="mx">🇲🇽 Mexico</option>
+                    <option value="pt-br" data-flag="br">🇧🇷 Brazil</option>
+                    <option value="fr" data-flag="fr">🇫🇷 French</option>
+                    <option value="ru" data-flag="ru">🇷🇺 Russian</option>
+                    <option value="zh-CN" data-flag="cn">🇨🇳 Chinese</option>
+                    <option value="de" data-flag="de">🇩🇪 German</option>
+                </optgroup>
+                <optgroup label="Western">
+                    <option value="en" data-flag="us" selected>🇺🇸 English (US)</option>
+                    <option value="en-gb" data-flag="gb">🇬🇧 English (UK)</option>
+                </optgroup>
+            </select>
+        </div>
+        
+        <div class="mobile-menu-socials">
+            <a href="#" target="_blank" class="mobile-menu-social-icon bg-[#1877F2]">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" target="_blank" class="mobile-menu-social-icon bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" target="_blank" class="mobile-menu-social-icon bg-[#0088cc]">
+                <i class="fab fa-telegram-plane"></i>
+            </a>
+            <a href="#" target="_blank" class="mobile-menu-social-icon bg-[#25D366]">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- spacer to avoid header overlap -->
+    <div class="h-24"></div>
+
+    <!-- ==================== MAIN CONTENT (Fairness, Privacy, Terms) ==================== -->
+    <!-- Cookie Consent Popup -->
+    <div id="cookie-consent-popup">
+        <div class="cookie-container">
+            <button class="cookie-close-btn" id="cookie-close-btn">&times;</button>
+            <div class="cookie-content">
+                <h3>Cookie Consent</h3>
+                <p>We use cookies to enhance your browsing experience, analyze site traffic, and personalize content. By clicking "Accept All", you consent to our use of cookies. You can manage your preferences in Cookie Settings. For more information, please read our <a href="#" onclick="openTab(event, 'privacy')">Privacy Policy</a>.</p>
+            </div>
+            <div class="cookie-buttons">
+                <button class="cookie-btn cookie-settings" id="cookie-settings-btn">Cookie Settings</button>
+                <button class="cookie-btn cookie-accept" id="cookie-accept-btn">Accept All</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Settings Modal -->
+    <div id="cookie-settings-modal">
+        <div class="cookie-modal-content">
+            <div class="cookie-modal-header">
+                <h2>Cookie Preferences</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <p>Set your preferences for how we use cookies on our website.</p>
+            <div class="cookie-option">
+                <div class="cookie-option-header">
+                    <h3>Essential Cookies</h3>
+                    <label class="cookie-toggle">
+                        <input type="checkbox" id="essential-cookies" checked disabled>
+                        <span class="cookie-slider"></span>
+                    </label>
+                </div>
+                <p>Necessary for the website to function and cannot be switched off.</p>
+            </div>
+            <div class="cookie-option">
+                <div class="cookie-option-header">
+                    <h3>Analytics Cookies</h3>
+                    <label class="cookie-toggle">
+                        <input type="checkbox" id="analytics-cookies">
+                        <span class="cookie-slider"></span>
+                    </label>
+                </div>
+                <p>Allow us to count visits and traffic sources to improve performance.</p>
+            </div>
+            <div class="cookie-option">
+                <div class="cookie-option-header">
+                    <h3>Marketing Cookies</h3>
+                    <label class="cookie-toggle">
+                        <input type="checkbox" id="marketing-cookies">
+                        <span class="cookie-slider"></span>
+                    </label>
+                </div>
+                <p>Used to deliver relevant adverts and track campaign effectiveness.</p>
+            </div>
+            <div class="cookie-modal-actions">
+                <button class="cookie-save" id="save-cookie-settings">Save Preferences</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Title -->
+    <div class="page-title animate-on-scroll">
+        <h1>Wesbets Integrity Hub</h1>
+        <p>Fairness, Privacy & Responsible Gaming</p>
+    </div>
+
+    <!-- Tab Container -->
+    <div class="tab-container">
+        <div class="tab-buttons">
+            <div class="tab-button active" onclick="openTab(event, 'fairness')"> Fairness & Game Integrity</div>
+            <div class="tab-button" onclick="openTab(event, 'privacy')"> Privacy Policy</div>
+            <div class="tab-button" onclick="openTab(event, 'terms')"> Terms & Conditions</div>
+        </div>
+
+        <!-- Fairness & Game Integrity Tab -->
+        <div id="fairness" class="tab-content active">
+            <div class="content-section animate-on-scroll">
+                <h2>Fairness & Game Integrity</h2>
+                <p>At Wesbets, fairness isn’t just a feature — it’s a promise.</p>
+                <p>All our games, including Slots, Roulette, and Blackjack, use advanced Random Number Generator (RNG) technology. This ensures that every spin, card, or result is completely random and cannot be predicted or manipulated.</p>
+                <div class="highlight-box">
+                    <p><strong>Certified RNG Systems</strong> — Our RNG systems are independently tested and certified by trusted third-party experts before being introduced on our platform. This guarantees that every player gets a fair and equal chance.</p>
+                </div>
+                <h3>Ongoing Monitoring</h3>
+                <p>We continuously monitor all games to maintain fairness and performance. If any unusual activity is detected, immediate action is taken to protect players.</p>
+                <h3>Play with Confidence</h3>
+                <p>At Wesbets, you can enjoy your games knowing that everything is designed to be fair, transparent, and trustworthy.</p>
+            </div>
+        </div>
+
+        <!-- Privacy Policy Tab -->
+        <div id="privacy" class="tab-content">
+            <div class="content-section animate-on-scroll">
+                <h2>Privacy Policy</h2>
+                <div class="highlight-box"><p><strong>Last Updated:</strong> March 2025</p></div>
+                <h3>1. Introduction</h3><p>At Wesbets, we are committed to protecting your personal data and respecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you use our website and services. By accessing or using Wesbets, you agree to the terms outlined in this policy.</p>
+                <h3>2. Information We Collect</h3><p>We may collect and process the following types of personal data:</p><ul><li>Identity Data: Name, username, date of birth</li><li>Contact Data: Email address, phone number</li><li>Financial Data: Payment details, wallet addresses (e.g., crypto), transaction records</li><li>Technical Data: IP address, device information, browser type</li><li>Usage Data: How you interact with our website, games, and services</li></ul>
+                <h3>3. How We Use Your Data</h3><p>We use your information to:</p><ul><li>Create and manage your account</li><li>Process deposits and withdrawals</li><li>Provide gaming services (slots, live casino, etc.)</li><li>Verify your identity (KYC compliance)</li><li>Improve website performance and user experience</li><li>Prevent fraud, abuse, and illegal activities</li><li>Send important updates or promotional offers (if opted in)</li></ul>
+                <h3>4. Data Protection & Security</h3><p>We implement appropriate security measures to protect your personal data from unauthorized access, loss, or misuse. This includes encryption, secure servers, and regular monitoring.</p>
+                <h3>5. Sharing Your Data</h3><p>We do not sell your personal data. However, we may share your data with payment processors, identity verification providers, regulatory authorities (if required by law), and trusted service providers who help operate our platform.</p>
+                <h3>6. Cookies</h3><p>Wesbets uses cookies to improve website functionality, remember your preferences, and analyze site traffic. You can control or disable cookies through your browser settings.</p>
+                <h3>7. Your Rights</h3><p>Depending on your location, you may have the right to access, correct, delete, restrict processing, or withdraw consent. To exercise these rights, contact our support team.</p>
+                <h3>8. Data Retention</h3><p>We retain your data only as long as necessary for legal, regulatory, and operational purposes.</p>
+                <h3>9. Age Restriction</h3><p>Wesbets is strictly for users 18 years or older. We do not knowingly collect data from minors.</p>
+                <h3>10. Updates to This Policy</h3><p>We may update this Privacy Policy from time to time. Continued use of our website means you accept any changes.</p>
+                <h3>11. Contact Us</h3><p>If you have any questions about this Privacy Policy or your data, please contact our support team via the website.</p>
+            </div>
+        </div>
+
+        <!-- Terms & Conditions Tab -->
+        <div id="terms" class="tab-content">
+            <div class="content-section animate-on-scroll">
+                <h2>Terms and Conditions</h2>
+                <p>By accessing and using Wesbets, you agree to comply with the following terms:</p>
+                <h3>Eligibility & Account</h3><p>You must be at least 18 years old or the legal gambling age in your jurisdiction to use our services. You are responsible for ensuring that online gambling is legal in your country before using our platform. Each user is allowed only one account. You are responsible for keeping your login details secure and confidential. Any misuse of accounts or providing false information may result in suspension or closure.</p>
+                <h3>Fair Play & RNG</h3><p>All games on Wesbets use Random Number Generator (RNG) technology to ensure fair and random outcomes. Our systems are regularly tested and monitored to maintain fairness and integrity across all games.</p>
+                <h3>Identity Verification (KYC)</h3><p>We may request identity verification (KYC) at any time to comply with security and regulatory requirements. Failure to complete verification may result in restricted access or withdrawal delays.</p>
+                <h3>Prohibited Activities</h3><p>Users must not engage in fraudulent activity, bonus abuse, game manipulation, or any other prohibited behavior. Wesbets reserves the right to suspend accounts and withhold funds in such cases.</p>
+                <h3>Limitation of Liability</h3><p>We are not responsible for any losses resulting from gameplay, technical issues, or service interruptions beyond our control.</p>
+                <h3>Modifications</h3><p>We may update these Terms and Conditions from time to time. Continued use of the website means you accept any changes.</p>
+                <h3>Language Priority</h3><p>If these Terms are available in multiple languages, the English version will always take priority in case of any conflict.</p>
+                <div class="highlight-box"><p><strong>Responsible Gaming:</strong> Wesbets encourages responsible gaming. If you feel you may have a gambling problem, please seek help from professional organizations.</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER SECTION ==================== -->
+    <footer class="bg-[#121214] border-t border-white/5 pt-20 pb-10 px-6 md:px-12 lg:px-24">
+        <div class="flex flex-col items-center mb-16">
+            <div class="text-center">
+                <span class="block text-p-gold font-serif text-2xl tracking-tighter" style="color:#c09d4a;">WESBETS</span>
+                <span class="block text-[8px] tracking-[0.4em] text-white/60 uppercase -mt-1">Since 2024</span>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+            <div class="lg:pr-10">
+                <h2 class="font-serif text-2xl mb-8 leading-tight" style="font-family: 'Cinzel', serif;">Subscribe To Receive<br>Latest Offers</h2>
+                <form class="flex mb-6" onsubmit="event.preventDefault(); alert('Subscribed! Thanks for joining.');">
+                    <input type="email" placeholder="Enter Email" class="bg-[#1c1c1e] text-xs px-4 py-3 w-full focus:outline-none border border-transparent focus:border-[#c09d4a]/50 transition-all text-white">
+                    <button class="bg-[#c09d4a] text-black font-bold px-6 py-3 text-[10px] uppercase tracking-widest hover:brightness-110">Subscribe</button>
+                </form>
+                <div class="flex gap-4">
+                    <a href="#" class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-[#c09d4a] hover:border-[#c09d4a] transition-all duration-300 text-white"><i class="fab fa-facebook-f text-xs"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-[#c09d4a] hover:border-[#c09d4a] transition-all duration-300"><i class="fab fa-whatsapp text-xs"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-[#c09d4a] hover:border-[#c09d4a] transition-all duration-300"><i class="fab fa-telegram text-xs"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-[#c09d4a] hover:border-[#c09d4a] transition-all duration-300"><i class="fab fa-youtube text-xs"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-[#c09d4a] hover:border-[#c09d4a] transition-all duration-300"><i class="fab fa-instagram text-xs"></i></a>
+                </div>
+            </div>
+            <div><h4 class="font-serif text-lg mb-8" style="font-family: 'Cinzel', serif;">Useful Link</h4><ul class="space-y-4 text-p-gray text-xs" style="color:#a1a1a1;"><li class="flex items-center gap-2 hover-gold cursor-pointer"><span class="text-[#c09d4a]">→</span> About us</li><li class="flex items-center gap-2 hover-gold cursor-pointer"><span class="text-[#c09d4a]">→</span> Games</li><li class="flex items-center gap-2 hover-gold cursor-pointer"><span class="text-[#c09d4a]">→</span> Terms</li><li class="flex items-center gap-2 hover-gold cursor-pointer"><span class="text-[#c09d4a]">→</span> Promotions</li></ul></div>
+            <div><h4 class="font-serif text-lg mb-8" style="font-family: 'Cinzel', serif;">Game Platforms</h4><ul class="space-y-4 text-p-gray text-xs"><li class="flex items-center gap-2 hover-gold cursor-pointer"><span class="text-[#c09d4a]">→</span> Juwa</li><li class="flex items-center gap-2 hover-gold cursor-pointer"><span class="text-[#c09d4a]">→</span> Orion Stars</li><li class="flex items-center gap-2 hover-gold cursor-pointer"><span class="text-[#c09d4a]">→</span> Game Vault</li><li class="flex items-center gap-2 hover-gold cursor-pointer"><span class="text-[#c09d4a]">→</span> Vegas Sweeps</li><li class="flex items-center gap-2 hover-gold cursor-pointer"><span class="text-[#c09d4a]">→</span> Milky Way</li><li class="flex items-center gap-2 hover-gold cursor-pointer"><span class="text-[#c09d4a]">→</span> Fire Kirin</li></ul></div>
+            <div><h4 class="font-serif text-lg mb-8" style="font-family: 'Cinzel', serif;">Get In Touch</h4><div class="space-y-6 text-p-gray text-xs"><div class="flex gap-4"><span class="text-[#c09d4a]">📍</span><p>789 Inner Lane, Holy park, California, USA</p></div><div class="flex gap-4"><span class="text-[#c09d4a]">📞</span><p>+01 234 567 890<br>+09 876 543 210</p></div><div class="flex gap-4"><span class="text-[#c09d4a]">✉️</span><p>support@gamevault88.com<br>play@gamevault88.com</p></div></div></div>
+        </div>
+        <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center text-[10px] text-p-gray gap-4">
+            <p>Copyright © 2024 Wesbets, All rights reserved.</p>
+            <div class="flex gap-4 items-center"><a href="#" class="hover:text-white transition-colors">Terms of service</a><span>|</span><a href="#" class="hover:text-white transition-colors">Privacy policy</a><span>|</span><a href="#" class="hover:text-white transition-colors">Fair Game</a></div>
+            <div class="flex gap-3 opacity-60"><span class="border border-white/20 px-1 rounded">Cash App</span><span class="border border-white/20 px-1 rounded">Chime</span><span class="border border-white/20 px-1 rounded">Paypal</span><span class="border border-white/20 px-1 rounded">Crypto</span></div>
+        </div>
+    </footer>
+
+    <script>
+        // ==================== HEADER & FOOTER + COOKIE + TAB + LANGUAGE ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Functionality
+            const mobileMenuTrigger = document.getElementById('mobileMenuTrigger');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+            const mobileMenuClose = document.getElementById('mobileMenuClose');
+            if (mobileMenuTrigger && mobileMenu && mobileMenuOverlay) {
+                mobileMenuTrigger.addEventListener('click', () => { mobileMenu.classList.add('active'); mobileMenuOverlay.classList.add('active'); document.body.style.overflow = 'hidden'; });
+                const closeMenu = () => { mobileMenu.classList.remove('active'); mobileMenuOverlay.classList.remove('active'); document.body.style.overflow = ''; };
+                if (mobileMenuClose) mobileMenuClose.addEventListener('click', closeMenu);
+                mobileMenuOverlay.addEventListener('click', closeMenu);
+                document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mobileMenu.classList.contains('active')) closeMenu(); });
+            }
+            
+            // Language sync
+            const mobileLangSelect = document.getElementById('mobileLanguageSelect');
+            const mainLangSelect = document.getElementById('languageSelect');
+            if (mobileLangSelect && mainLangSelect) {
+                mobileLangSelect.value = mainLangSelect.value;
+                mobileLangSelect.addEventListener('change', (e) => { mainLangSelect.value = e.target.value; const event = new Event('change', { bubbles: true }); mainLangSelect.dispatchEvent(event); });
+            }
+            
+            // Button press effect
+            document.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('mousedown', () => btn.style.transform = 'scale(0.95)');
+                btn.addEventListener('mouseup', () => btn.style.transform = 'scale(1)');
+                btn.addEventListener('mouseleave', () => btn.style.transform = 'scale(1)');
+            });
+            
+            // Cookie Consent
+            const cookiePopup = document.getElementById('cookie-consent-popup');
+            const cookieSettingsModal = document.getElementById('cookie-settings-modal');
+            const cookieAcceptBtn = document.getElementById('cookie-accept-btn');
+            const cookieSettingsBtn = document.getElementById('cookie-settings-btn');
+            const cookieCloseBtn = document.getElementById('cookie-close-btn');
+            const closeModalBtn = document.querySelector('.close-modal');
+            const saveCookieSettings = document.getElementById('save-cookie-settings');
+            const footerCookieSettings = document.getElementById('footer-cookie-settings');
+            if (!localStorage.getItem('cookieConsent')) setTimeout(() => cookiePopup?.classList.add('show'), 1000);
+            if (cookieAcceptBtn) cookieAcceptBtn.addEventListener('click', () => { localStorage.setItem('cookieConsent', 'all'); cookiePopup.classList.remove('show'); });
+            if (cookieCloseBtn) cookieCloseBtn.addEventListener('click', () => { localStorage.setItem('cookieConsent', 'rejected'); cookiePopup.classList.remove('show'); });
+            if (cookieSettingsBtn) cookieSettingsBtn.addEventListener('click', () => cookieSettingsModal.classList.add('show'));
+            if (footerCookieSettings) footerCookieSettings.addEventListener('click', (e) => { e.preventDefault(); cookieSettingsModal.classList.add('show'); });
+            if (closeModalBtn) closeModalBtn.addEventListener('click', () => cookieSettingsModal.classList.remove('show'));
+            if (saveCookieSettings) saveCookieSettings.addEventListener('click', () => { localStorage.setItem('cookieConsent', 'custom'); cookieSettingsModal.classList.remove('show'); cookiePopup?.classList.remove('show'); });
+            cookieSettingsModal?.addEventListener('click', (e) => { if (e.target === cookieSettingsModal) cookieSettingsModal.classList.remove('show'); });
+            
+            // Scroll Animation
+            function isElementInViewport(el) { const rect = el.getBoundingClientRect(); return rect.top <= (window.innerHeight || document.documentElement.clientHeight) * 0.8 && rect.bottom >= 0; }
+            function handleScrollAnimation() { document.querySelectorAll('.animate-on-scroll').forEach(el => { if (isElementInViewport(el)) el.classList.add('animated'); }); }
+            handleScrollAnimation();
+            window.addEventListener('scroll', handleScrollAnimation);
+        });
+
+        // Tab switching function
+        function openTab(evt, tabName) {
+            let i, tabContent, tabButtons;
+            tabContent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabContent.length; i++) tabContent[i].classList.remove("active");
+            tabButtons = document.getElementsByClassName("tab-button");
+            for (i = 0; i < tabButtons.length; i++) tabButtons[i].classList.remove("active");
+            const targetTab = document.getElementById(tabName);
+            if(targetTab) targetTab.classList.add("active");
+            if(evt && evt.currentTarget) evt.currentTarget.classList.add("active");
+            else { const buttons = document.querySelectorAll('.tab-button'); for(let btn of buttons) { if(btn.innerText.toLowerCase().includes(tabName.toLowerCase()) || (tabName === 'fairness' && btn.innerText.includes('Fairness')) || (tabName === 'privacy' && btn.innerText.includes('Privacy')) || (tabName === 'terms' && btn.innerText.includes('Terms'))) { btn.classList.add('active'); break; } } }
+        }
+
+        // LANGUAGE SELECTOR FUNCTIONALITY (Fully working)
+        (function() {
+            "use strict";
+            const MAP = { "en": "en", "en-gb": "en", "es": "es", "es-mx": "es", "es-co": "es", "pt-br": "pt", "fr": "fr", "ru": "ru", "zh-CN": "zh-CN", "de": "de" };
+            window.googleTranslateElementInit = function() {
+                new google.translate.TranslateElement({ pageLanguage: 'en', includedLanguages: Array.from(new Set(Object.values(MAP))).join(','), autoDisplay: false }, 'google_translate_element');
+                const saved = localStorage.getItem("lang") || "en";
+                setLanguage(saved, false);
+                const select = document.getElementById('languageSelect');
+                if (select) select.value = saved in MAP ? saved : 'en';
+            };
+            function setLanguage(appValue, reload = true) {
+                const tgt = MAP[appValue] || "en";
+                localStorage.setItem("lang", appValue);
+                const cookieVal = "/auto/" + tgt;
+                const exp = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toUTCString();
+                document.cookie = "googtrans=" + cookieVal + "; expires=" + exp + "; path=/";
+                document.cookie = "googtrans=" + cookieVal + "; expires=" + exp + "; path=/; domain=" + location.hostname;
+                if (reload) location.reload();
+            }
+            function updateSelectedLanguage(option) {
+                const selectedFlag = document.getElementById('selectedFlag');
+                const selectedName = document.getElementById('selectedLanguageName');
+                const select = document.getElementById('languageSelect');
+                if (option && selectedFlag && selectedName) {
+                    const flagCode = option.getAttribute('data-flag');
+                    const langName = option.getAttribute('data-name');
+                    if (flagCode) selectedFlag.src = `https://flagcdn.com/w40/${flagCode}.png`;
+                    selectedName.textContent = langName || 'English';
+                    if (select) select.value = option.value;
+                }
+            }
+            document.addEventListener('DOMContentLoaded', () => {
+                const select = document.getElementById('languageSelect');
+                const selectedDiv = document.getElementById('selectedLanguage');
+                if (select && selectedDiv) {
+                    const saved = localStorage.getItem("lang") || "en";
+                    const savedOption = select.querySelector(`option[value="${saved}"]`) || select.querySelector('option[value="en"]');
+                    if (savedOption) updateSelectedLanguage(savedOption);
+                    selectedDiv.addEventListener('click', () => select.click());
+                    select.addEventListener('change', function(e) {
+                        const selectedOption = this.options[this.selectedIndex];
+                        updateSelectedLanguage(selectedOption);
+                        setLanguage(this.value, true);
+                    });
+                }
+            });
+            const s = document.createElement('script');
+            s.src = "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+            s.defer = true;
+            document.head.appendChild(s);
+        })();
+    </script>
+</body>
+</html>

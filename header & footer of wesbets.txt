@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Wesbets - Header & Footer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Archivo:wght@800;900&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ========== HEADER & FOOTER SPECIFIC STYLES ========== */
+        body {
+            background: #0e0e0e;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Header styles */
+        header.fixed {
+            background: rgba(15, 11, 21, 0.95) !important;
+            backdrop-filter: blur(8px) !important;
+            -webkit-backdrop-filter: blur(8px) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Language selector */
+        .language-selector-simple {
+            position: relative;
+            display: inline-block;
+            margin-left: 15px;
+        }
+
+        .selected-language {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 6px 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .selected-language:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(52, 152, 219, 0.5);
+        }
+
+        .selected-flag {
+            width: 20px;
+            height: 15px;
+            object-fit: cover;
+            border-radius: 3px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .dropdown-arrow {
+            margin-left: auto;
+            color: #3498db;
+            transition: transform 0.3s ease;
+        }
+
+        .language-selector-simple.active .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .language-select-hidden {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        /* Mobile Menu Styles */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 400px;
+            height: 100vh;
+            background: #0f0b15;
+            z-index: 1000;
+            transition: right 0.3s ease;
+            padding: 2rem 1.5rem;
+            border-left: 1px solid rgba(139, 92, 246, 0.3);
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-menu-close {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .mobile-menu-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+            display: block;
+            text-decoration: none;
+        }
+
+        .mobile-menu-item:hover {
+            color: #8b5cf6;
+            padding-left: 10px;
+        }
+
+        .mobile-menu-socials {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+
+        .mobile-menu-social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        @media (min-width: 1025px) {
+            .mobile-menu-trigger {
+                display: none !important;
+            }
+        }
+
+        /* Footer specific styles */
+        footer .flex-wrap {
+            position: relative;
+            z-index: 10;
+        }
+
+        .slide-left, .slide-right {
+            transition: transform 0.9s cubic-bezier(0.15, 0.9, 0.25, 1.1), opacity 0.6s;
+            will-change: transform;
+        }
+        .slide-right.active {
+            transform: translateX(80px) scale(1.15);
+        }
+        .slide-left.active {
+            transform: translateX(-80px) scale(1.15);
+        }
+        @media (max-width: 768px) {
+            .slide-right.active { transform: translateX(40px) scale(1.08); }
+            .slide-left.active { transform: translateX(-40px) scale(1.08); }
+        }
+
+        .payment-center-card {
+            transition: background 0.5s, box-shadow 0.6s, border-color 0.5s, transform 0.4s;
+            z-index: 5;
+            position: relative;
+        }
+        .payment-center-card.glow {
+            background: linear-gradient(145deg, #352b4a, #221f33);
+            border-color: #7b1818 !important;
+            box-shadow: 0 0 50px #651d1d, 0 0 90px #a0217ab3;
+            transform: scale(1.06);
+        }
+
+        button {
+            cursor: pointer;
+            min-height: 48px;
+            outline: none !important;
+            box-shadow: none !important;
+            -webkit-tap-highlight-color: transparent;
+        }
+        button:focus {
+            outline: none !important;
+            box-shadow: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .language-selector-simple {
+                margin-left: 8px;
+            }
+            .selected-language {
+                padding: 4px 8px;
+                font-size: 12px;
+                gap: 4px;
+            }
+            .selected-flag {
+                width: 16px;
+                height: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== HEADER SECTION ==================== -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-cb-dark/95 backdrop-blur-md px-4 lg:px-10 py-3 lg:py-4 flex items-center justify-between border-b border-white/5">
+        <!-- Left side: Logo -->
+        <a href="index.html" class="flex items-center gap-3 lg:gap-4 cursor-pointer group">
+            <img src="assets/wesbets logo bg removed.png" alt="Andromeda Gaming" class="h-12 lg:h-16 w-auto transition-transform group-hover:scale-105">
+            <div class="flex items-center gap-1.5">
+                <span class="text-xl lg:text-3xl font-black tracking-tighter italic">Wesbets</span>
+            </div>
+        </a>
+
+        <nav class="hidden lg:flex absolute left-1/2 transform -translate-x-1/2 items-center gap-6 text-sm font-semibold text-cb-nav">
+            <a href="slots.html" class="hover:text-white transition-colors">Slots</a>
+            <a href="crash.html" class="hover:text-white transition-colors">Arcade</a>
+            <a href="roulette.html" class="hover:text-white transition-colors">Fishing</a>
+            <a href="aviator.html" class="hover:text-white transition-colors">Crash</a>
+            <a href="games.html" class="hover:text-white transition-colors">Games</a>
+            <a href="rules.html" class="hover:text-white transition-colors">Promotions</a>
+        </nav>
+
+        <!-- Right side: Login/Join buttons -->
+        <div class="flex items-center gap-2 lg:gap-3">
+            <div class="language-selector-simple hidden sm:block">
+                <div class="selected-language" id="selectedLanguage">
+                    <img src="https://flagcdn.com/w40/us.png" alt="US" class="selected-flag" id="selectedFlag">
+                    <span id="selectedLanguageName" class="hidden md:inline">English</span>
+                    <svg class="dropdown-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 9l6 6 6-6"/>
+                    </svg>
+                </div>
+                <select id="languageSelect" class="language-select-hidden">
+                    <optgroup label="Americas">
+                        <option value="es" data-flag="es" data-name="Español">🇪🇸 Spanish</option>
+                        <option value="es-mx" data-flag="mx" data-name="Español (México)">🇲🇽 Mexico</option>
+                        <option value="es-co" data-flag="co" data-name="Español (Colombia)">🇨🇴 Colombia</option>
+                        <option value="pt-br" data-flag="br" data-name="Português (Brasil)">🇧🇷 Brazil</option>
+                        <option value="fr" data-flag="fr" data-name="Français">🇫🇷 French</option>
+                        <option value="ru" data-flag="ru" data-name="Русский">🇷🇺 Russian</option>
+                        <option value="zh-CN" data-flag="cn" data-name="中文">🇨🇳 Chinese</option>
+                        <option value="de" data-flag="de" data-name="Deutsch">🇩🇪 German</option>
+                    </optgroup>
+                    <optgroup label="Western">
+                        <option value="en" data-flag="us" data-name="English (US)" selected>🇺🇸 US</option>
+                        <option value="en-gb" data-flag="gb" data-name="English (UK)">🇬🇧 UK</option>
+                    </optgroup>
+                </select>
+            </div>
+            
+            <div id="google_translate_element" style="display:none"></div>
+            
+            <button class="px-4 lg:px-6 py-2 lg:py-0 bg-cb-lavender text-cb-dark rounded-full text-xs lg:text-sm font-bold hover:brightness-110 transition-all shadow-[0_0_20px_rgba(197,163,255,0.3)] whitespace-nowrap">
+                PLAY NOW
+            </button>
+            
+            <!-- Mobile Menu Trigger -->
+            <button class="lg:hidden p-2 text-white mobile-menu-trigger" id="mobileMenuTrigger">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <span class="text-xl font-black tracking-tighter italic">Wesbets</span>
+            <div class="mobile-menu-close" id="mobileMenuClose">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </div>
+        </div>
+        
+        <div class="space-y-1">
+            <a href="slots.html" class="mobile-menu-item">Slots</a>
+            <a href="crash.html" class="mobile-menu-item">Arcade</a>
+            <a href="roulette.html" class="mobile-menu-item">Fishing</a>
+            <a href="aviator.html" class="mobile-menu-item">Crash</a>
+            <a href="games.html" class="mobile-menu-item">Games</a>
+            <a href="rules.html" class="mobile-menu-item">Promotions</a>
+        </div>
+        
+        <!-- Mobile Language Selector -->
+        <div class="mt-6">
+            <label class="text-sm font-semibold text-gray-400 mb-2 block">Language</label>
+            <select id="mobileLanguageSelect" class="w-full bg-white/10 border border-white/20 rounded-xl p-3 text-white">
+                <optgroup label="Americas">
+                    <option value="es" data-flag="es">🇪🇸 Spanish</option>
+                    <option value="es-mx" data-flag="mx">🇲🇽 Mexico</option>
+                    <option value="pt-br" data-flag="br">🇧🇷 Brazil</option>
+                    <option value="fr" data-flag="fr">🇫🇷 French</option>
+                    <option value="ru" data-flag="ru">🇷🇺 Russian</option>
+                    <option value="zh-CN" data-flag="cn">🇨🇳 Chinese</option>
+                    <option value="de" data-flag="de">🇩🇪 German</option>
+                </optgroup>
+                <optgroup label="Western">
+                    <option value="en" data-flag="us" selected>🇺🇸 English (US)</option>
+                    <option value="en-gb" data-flag="gb">🇬🇧 English (UK)</option>
+                </optgroup>
+            </select>
+        </div>
+        
+        <div class="mobile-menu-socials">
+            <a href="https://www.facebook.com/profile.php?id=61586380964033" target="_blank" class="mobile-menu-social-icon bg-[#1877F2]">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://www.instagram.com/wesbets1.0/" target="_blank" class="mobile-menu-social-icon bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://t.me/crx_15" target="_blank" class="mobile-menu-social-icon bg-[#0088cc]">
+                <i class="fab fa-telegram-plane"></i>
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61586380964033" target="_blank" class="mobile-menu-social-icon bg-[#25D366]">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+        </div>
+    </div>
+
+    
+
+    <!-- Additional footer section (second footer with detailed links & social) -->
+    <div class="regular-content">
+        <footer class="bg-cb-dark pt-10 lg:pt-12 md:pt-16 xl:pt-20 pb-5 lg:pb-6 md:pb-8 xl:pb-10 px-4 lg:px-6 border-t border-white/5">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 lg:gap-6 md:gap-8 xl:gap-12 mb-8 lg:mb-12 md:mb-16 xl:mb-20 text-[10px] lg:text-xs">
+                    <div>
+                        <h4 class="font-black uppercase mb-3 lg:mb-4 md:mb-5 xl:mb-6 tracking-widest">Resources</h4>
+                        <ul class="space-y-1 lg:space-y-2 text-cb-text-gray">
+                            <li>Home</li><li>Games</li><li>Offers</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-black uppercase mb-3 lg:mb-4 md:mb-5 xl:mb-6 tracking-widest">Platforms</h4>
+                        <ul class="space-y-1 lg:space-y-2 text-cb-text-gray">
+                            <li>Orion Stars</li><li>Game Vault</li><li>Juwa</li><li>Gameroom</li><li>Vegas Sweeps</li><li>Panda Master</li><li>Milky Way</li><li>Fire Kirin</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-black uppercase mb-3 lg:mb-4 md:mb-5 xl:mb-6 tracking-widest">Games</h4>
+                        <ul class="space-y-1 lg:space-y-2 text-cb-text-gray">
+                            <li>Casino</li><li>Blackjack</li><li>Roulette</li><li>Slots</li><li>Table games</li><li>Crash</li><li>Fishing</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-black uppercase mb-3 lg:mb-4 md:mb-5 xl:mb-6 tracking-widest">Grand Slams</h4>
+                        <ul class="space-y-1 lg:space-y-2 text-cb-text-gray">
+                            <li>Dice</li><li>Temple Run</li><li>Shooter</li><li>Gambling</li><li>Black Jack</li><li>Magic Wheels</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col md:flex-row justify-between items-center pt-5 lg:pt-6 md:pt-8 xl:pt-10 border-t border-white/5 gap-4 lg:gap-6 md:gap-8">
+                    <div class="flex gap-3 lg:gap-4 md:gap-5 xl:gap-6">
+                        <a href="https://www.facebook.com/profile.php?id=61586380964033" target="_blank" rel="noopener noreferrer" class="opacity-40 hover:opacity-100 transition-opacity duration-300">
+                            <div class="w-6 h-6 lg:w-7 lg:h-7 md:w-8 md:h-8 rounded-full bg-[#1877F2] flex items-center justify-center">
+                                <i class="fab fa-facebook-f text-white text-[10px] lg:text-xs"></i>
+                            </div>
+                        </a>
+                        <a href="https://www.instagram.com/wesbets1.0/" target="_blank" rel="noopener noreferrer" class="opacity-40 hover:opacity-100 transition-opacity duration-300">
+                            <div class="w-6 h-6 lg:w-7 lg:h-7 md:w-8 md:h-8 rounded-full bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 flex items-center justify-center">
+                                <i class="fab fa-instagram text-white text-[10px] lg:text-xs"></i>
+                            </div>
+                        </a>
+                        <a href="https://t.me/crx_15" target="_blank" rel="noopener noreferrer" class="opacity-40 hover:opacity-100 transition-opacity duration-300">
+                            <div class="w-6 h-6 lg:w-7 lg:h-7 md:w-8 md:h-8 rounded-full bg-[#0088cc] flex items-center justify-center">
+                                <i class="fab fa-telegram-plane text-white text-[10px] lg:text-xs"></i>
+                            </div>
+                        </a>    
+                        <a href="https://www.facebook.com/profile.php?id=61586380964033" target="_blank" rel="noopener noreferrer" class="opacity-40 hover:opacity-100 transition-opacity duration-300">
+                            <div class="w-6 h-6 lg:w-7 lg:h-7 md:w-8 md:h-8 rounded-full bg-[#25D366] flex items-center justify-center">
+                                <i class="fab fa-whatsapp text-white text-[10px] lg:text-xs"></i>
+                            </div>
+                        </a>
+                        <a href="https://www.youtube.com/@Nova-n2m" target="_blank" rel="noopener noreferrer" class="opacity-40 hover:opacity-100 transition-opacity duration-300">
+                            <div class="w-6 h-6 lg:w-7 lg:h-7 md:w-8 md:h-8 rounded-full bg-[#FF0000] flex items-center justify-center">
+                                <i class="fab fa-youtube text-white text-[10px] lg:text-xs"></i>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="text-[8px] lg:text-[9px] md:text-[10px] text-cb-text-gray text-center md:text-right max-w-2xl">
+                        #1 global Casino Platform | Wesbets Gaming<br><br>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // ==================== HEADER & FOOTER JAVASCRIPT ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Functionality
+            const mobileMenuTrigger = document.getElementById('mobileMenuTrigger');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+            const mobileMenuClose = document.getElementById('mobileMenuClose');
+            
+            if (mobileMenuTrigger && mobileMenu && mobileMenuOverlay) {
+                mobileMenuTrigger.addEventListener('click', () => {
+                    mobileMenu.classList.add('active');
+                    mobileMenuOverlay.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+                
+                const closeMenu = () => {
+                    mobileMenu.classList.remove('active');
+                    mobileMenuOverlay.classList.remove('active');
+                    document.body.style.overflow = '';
+                };
+                
+                if (mobileMenuClose) mobileMenuClose.addEventListener('click', closeMenu);
+                mobileMenuOverlay.addEventListener('click', closeMenu);
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && mobileMenu.classList.contains('active')) closeMenu();
+                });
+            }
+            
+            // Mobile language selector sync
+            const mobileLangSelect = document.getElementById('mobileLanguageSelect');
+            const mainLangSelect = document.getElementById('languageSelect');
+            if (mobileLangSelect && mainLangSelect) {
+                mobileLangSelect.value = mainLangSelect.value;
+                mobileLangSelect.addEventListener('change', (e) => {
+                    mainLangSelect.value = e.target.value;
+                    const event = new Event('change', { bubbles: true });
+                    mainLangSelect.dispatchEvent(event);
+                });
+            }
+            
+            // Scroll animations for footer elements (glow + slide)
+            const leftLogos = document.getElementById('leftLogos');
+            const rightLogos = document.getElementById('rightLogos');
+            const payCard = document.getElementById('paymentCard');
+            
+            function handleFooterScroll() {
+                const scrollPos = window.scrollY;
+                const footer = document.querySelector('.regular-content footer');
+                const footerTop = footer ? footer.offsetTop - 500 : 1000;
+                
+                if (payCard && leftLogos && rightLogos) {
+                    if (scrollPos > footerTop - 200) { 
+                        payCard.classList.add('glow'); 
+                        leftLogos.classList.add('active'); 
+                        rightLogos.classList.add('active'); 
+                    }
+                    else { 
+                        payCard.classList.remove('glow'); 
+                        leftLogos.classList.remove('active'); 
+                        rightLogos.classList.remove('active'); 
+                    }
+                }
+            }
+            window.addEventListener('scroll', handleFooterScroll);
+            handleFooterScroll();
+            
+            // Button press scale effect
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.addEventListener('mousedown', () => btn.style.transform = 'scale(0.95)');
+                btn.addEventListener('mouseup', () => btn.style.transform = 'scale(1)');
+                btn.addEventListener('mouseleave', () => btn.style.transform = 'scale(1)');
+            });
+        });
+        
+        // ==================== LANGUAGE SELECTOR FUNCTIONALITY ====================
+        (function() {
+            "use strict";
+            const MAP = {
+                "en": "en", "en-gb": "en", "es": "es", "es-mx": "es", "es-co": "es",
+                "pt-br": "pt", "fr": "fr", "ru": "ru", "zh-CN": "zh-CN", "de": "de"
+            };
+            
+            window.googleTranslateElementInit = function() {
+                new google.translate.TranslateElement({
+                    pageLanguage: 'en',
+                    includedLanguages: Array.from(new Set(Object.values(MAP))).join(','),
+                    autoDisplay: false
+                }, 'google_translate_element');
+                const saved = localStorage.getItem("lang") || "en";
+                setLanguage(saved, false);
+                const select = document.getElementById('languageSelect');
+                if (select) select.value = saved in MAP ? saved : 'en';
+            };
+            
+            function setLanguage(appValue, reload = true) {
+                const tgt = MAP[appValue] || "en";
+                localStorage.setItem("lang", appValue);
+                const cookieVal = "/auto/" + tgt;
+                const exp = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toUTCString();
+                document.cookie = "googtrans=" + cookieVal + "; expires=" + exp + "; path=/";
+                document.cookie = "googtrans=" + cookieVal + "; expires=" + exp + "; path=/; domain=" + location.hostname;
+                if (reload) location.reload();
+            }
+            
+            function getSavedLang() { return localStorage.getItem("lang") || "en"; }
+            
+            function updateSelectedLanguage(option) {
+                const selectedFlag = document.getElementById('selectedFlag');
+                const selectedName = document.getElementById('selectedLanguageName');
+                const select = document.getElementById('languageSelect');
+                if (option && selectedFlag && selectedName) {
+                    const flagCode = option.getAttribute('data-flag');
+                    const langName = option.getAttribute('data-name');
+                    if (flagCode) selectedFlag.src = `https://flagcdn.com/w40/${flagCode}.png`;
+                    selectedName.textContent = langName || 'English';
+                    if (select) select.value = option.value;
+                }
+            }
+            
+            document.addEventListener('DOMContentLoaded', () => {
+                const select = document.getElementById('languageSelect');
+                const selectedDiv = document.getElementById('selectedLanguage');
+                if (select && selectedDiv) {
+                    const saved = getSavedLang();
+                    const savedOption = select.querySelector(`option[value="${saved}"]`) || select.querySelector('option[value="en"]');
+                    if (savedOption) updateSelectedLanguage(savedOption);
+                    selectedDiv.addEventListener('click', () => select.click());
+                    select.addEventListener('change', function(e) {
+                        const selectedOption = this.options[this.selectedIndex];
+                        updateSelectedLanguage(selectedOption);
+                        setLanguage(this.value, true);
+                    });
+                }
+            });
+            
+            const s = document.createElement('script');
+            s.src = "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+            s.defer = true;
+            document.head.appendChild(s);
+        })();
+    </script>
+</body>
+</html>

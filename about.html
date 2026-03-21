@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+
+    <title>Wesbets - Premium Gaming Platform</title>
+
+    <!-- Combined Stylesheets & Fonts -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Archivo:wght@800;900&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* ========== HEADER & FOOTER COMBINED STYLES ========== */
+        body {
+            background: #0e0e0e;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+
+
+        /* Header styles */
+        header.fixed {
+            background: rgba(15, 11, 21, 0.95) !important;
+            backdrop-filter: blur(8px) !important;
+            -webkit-backdrop-filter: blur(8px) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+
+
+        /* Language selector */
+
+        .language-selector-simple {
+
+            position: relative;
+
+            display: inline-block;
+
+            margin-left: 15px;
+
+        }
+
+
+
+        .selected-language {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            background: rgba(255, 255, 255, 0.1);
+
+            backdrop-filter: blur(10px);
+
+            border: 1px solid rgba(255, 255, 255, 0.2);
+
+            border-radius: 30px;
+
+            padding: 6px 12px;
+
+            cursor: pointer;
+
+            transition: all 0.3s ease;
+
+            color: white;
+
+            font-size: 14px;
+
+            font-weight: 500;
+
+            white-space: nowrap;
+
+        }
+
+
+
+        .selected-language:hover {
+
+            background: rgba(255, 255, 255, 0.2);
+
+            border-color: rgba(52, 152, 219, 0.5);
+
+        }
+
+
+
+        .selected-flag {
+
+            width: 20px;
+
+            height: 15px;
+
+            object-fit: cover;
+
+            border-radius: 3px;
+
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+
+        }
+
+
+
+        .dropdown-arrow {
+
+            margin-left: auto;
+
+            color: #3498db;
+
+            transition: transform 0.3s ease;
+
+        }
+
+
+
+        .language-selector-simple.active .dropdown-arrow {
+
+            transform: rotate(180deg);
+
+        }
+
+
+
+        .language-select-hidden {
+
+            position: absolute;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            opacity: 0;
+
+            cursor: pointer;
+
+            z-index: 2;
+
+        }
+
+
+
+        /* Mobile Menu Styles */
+
+        .mobile-menu {
+
+            position: fixed;
+
+            top: 0;
+
+            right: -100%;
+
+            width: 80%;
+
+            max-width: 400px;
+
+            height: 100vh;
+
+            background: #0f0b15;
+
+            z-index: 1000;
+
+            transition: right 0.3s ease;
+
+            padding: 2rem 1.5rem;
+
+            border-left: 1px solid rgba(139, 92, 246, 0.3);
+
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+
+            overflow-y: auto;
+
+        }
+
+
+
+        .mobile-menu.active {
+
+            right: 0;
+
+        }
+
+
+
+        .mobile-menu-overlay {
+
+            position: fixed;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 100vh;
+
+            background: rgba(0, 0, 0, 0.7);
+
+            z-index: 999;
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            transition: all 0.3s ease;
+
+        }
+
+
+
+        .mobile-menu-overlay.active {
+
+            opacity: 1;
+
+            visibility: visible;
+
+        }
+
+
+
+        .mobile-menu-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 2rem;
+
+            padding-bottom: 1rem;
+
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+        }
+
+
+
+        .mobile-menu-close {
+
+            width: 40px;
+
+            height: 40px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: rgba(255, 255, 255, 0.1);
+
+            border-radius: 50%;
+
+            cursor: pointer;
+
+            transition: all 0.3s ease;
+
+        }
+
+
+
+        .mobile-menu-close:hover {
+
+            background: rgba(255, 255, 255, 0.2);
+
+            transform: rotate(90deg);
+
+        }
+
+
+
+        .mobile-menu-item {
+
+            padding: 1rem 0;
+
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+            font-size: 1.1rem;
+
+            font-weight: 600;
+
+            color: rgba(255, 255, 255, 0.8);
+
+            transition: all 0.3s ease;
+
+            display: block;
+
+            text-decoration: none;
+
+        }
+
+
+
+        .mobile-menu-item:hover {
+
+            color: #8b5cf6;
+
+            padding-left: 10px;
+
+        }
+
+
+
+        .mobile-menu-socials {
+
+            display: flex;
+
+            gap: 1rem;
+
+            margin-top: 2rem;
+
+            justify-content: center;
+
+        }
+
+
+
+        .mobile-menu-social-icon {
+
+            width: 45px;
+
+            height: 45px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 20px;
+
+            color: white;
+
+            transition: all 0.3s ease;
+
+        }
+
+
+
+        @media (min-width: 1025px) {
+
+            .mobile-menu-trigger {
+
+                display: none !important;
+
+            }
+
+        }
+
+
+
+        /* Button interaction */
+
+        button {
+
+            cursor: pointer;
+
+            min-height: 48px;
+
+            outline: none !important;
+
+            box-shadow: none !important;
+
+            -webkit-tap-highlight-color: transparent;
+
+        }
+
+        button:focus {
+
+            outline: none !important;
+
+            box-shadow: none !important;
+
+        }
+
+
+
+        @media (max-width: 768px) {
+
+            .language-selector-simple {
+
+                margin-left: 8px;
+
+            }
+
+            .selected-language {
+
+                padding: 4px 8px;
+
+                font-size: 12px;
+
+                gap: 4px;
+
+            }
+
+            .selected-flag {
+
+                width: 16px;
+
+                height: 12px;
+
+            }
+
+        }
+
+
+
+        /* Footer specific styling from second code */
+
+        .bg-pattern {
+
+            background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0);
+
+            background-size: 40px 40px;
+
+        }
+
+        .hover-gold:hover { color: #c09d4a; transition: 0.3s; }
+
+        
+
+        /* Additional safety for footer links */
+
+        footer a {
+
+            text-decoration: none;
+
+        }
+
+        footer .hover-gold {
+
+            transition: 0.2s ease;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <header class="fixed top-0 left-0 w-full z-50 bg-cb-dark/95 backdrop-blur-md px-4 lg:px-10 py-3 lg:py-4 flex items-center justify-between border-b border-white/5">
+
+        <!-- Left side: Logo -->
+
+        <a href="index.html" class="flex items-center gap-3 lg:gap-4 cursor-pointer group">
+            <img src="assets/wesbets logo bg removed.png" alt="Wesbets Gaming" class="h-12 lg:h-16 w-auto transition-transform group-hover:scale-105">
+            <div class="flex items-center gap-1.5">
+                
+                <span class="text-xl lg:text-3xl font-black tracking-tighter italic">Wesbets</span>
+                
+            </div>
+        </a>
+
+        <nav class="hidden lg:flex absolute left-1/2 transform -translate-x-1/2 items-center gap-6 text-sm font-semibold text-cb-nav">
+            <a href="index.html" class="hover:text-white transition-colors">Home</a>
+            <a href="about.html" class="hover:text-white transition-colors">About</a>
+            <a href="games.html" class="hover:text-white transition-colors">Games</a>
+            <a href="terms.html" class="hover:text-white transition-colors">Terms & Policy</a>
+            <a href="rules.html" class="hover:text-white transition-colors">Offers</a>
+
+        </nav>
+
+
+
+        <!-- Right side: Login/Join buttons -->
+
+        <div class="flex items-center gap-2 lg:gap-3">
+
+            <div class="language-selector-simple hidden sm:block">
+
+                <div class="selected-language" id="selectedLanguage">
+
+                    <img src="https://flagcdn.com/w40/us.png" alt="US" class="selected-flag" id="selectedFlag">
+
+                    <span id="selectedLanguageName" class="hidden md:inline">English</span>
+
+                    <svg class="dropdown-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+
+                        <path d="M6 9l6 6 6-6"/>
+
+                    </svg>
+
+                </div>
+
+                <select id="languageSelect" class="language-select-hidden" style="background-color: #66626d; color: white;">
+
+                    <optgroup label="Americas">
+
+                        <option value="es" data-flag="es" data-name="Español">🇪🇸 Spanish</option>
+
+                        <option value="es-mx" data-flag="mx" data-name="Español (México)">🇲🇽 Mexico</option>
+
+                        <option value="es-co" data-flag="co" data-name="Español (Colombia)">🇨🇴 Colombia</option>
+
+                        <option value="pt-br" data-flag="br" data-name="Português (Brasil)">🇧🇷 Brazil</option>
+
+                        <option value="fr" data-flag="fr" data-name="Français">🇫🇷 French</option>
+
+                        <option value="ru" data-flag="ru" data-name="Русский">🇷🇺 Russian</option>
+
+                        <option value="zh-CN" data-flag="cn" data-name="中文">🇨🇳 Chinese</option>
+
+                        <option value="de" data-flag="de" data-name="Deutsch">🇩🇪 German</option>
+
+                    </optgroup>
+
+                    <optgroup label="Western">
+
+                        <option value="en" data-flag="us" data-name="English (US)" selected>🇺🇸 US</option>
+
+                        <option value="en-gb" data-flag="gb" data-name="English (UK)">🇬🇧 UK</option>
+
+                    </optgroup>
+
+                </select>
+
+            </div>
+
+            
+
+            <div id="google_translate_element" style="display:none"></div>
+
+            
+            <a href="https://www.facebook.com/profile.php?id=61586380964033"><button class="px-4 lg:px-6 py-2 lg:py-0 bg-purple-600 text-white rounded-full text-xs lg:text-sm font-bold hover:brightness-110 transition-all shadow-[0_0_20px_rgba(197,163,255,0.3)] whitespace-nowrap">
+
+                PLAY NOW
+
+            </button></a>
+            
+
+            
+
+            <!-- Mobile Menu Trigger -->
+
+            <button class="lg:hidden p-2 text-white mobile-menu-trigger" id="mobileMenuTrigger">
+
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+
+                </svg>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- Mobile Menu Overlay -->
+
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+
+
+    <!-- Mobile Menu -->
+
+    <div class="mobile-menu" id="mobileMenu">
+
+        <div class="mobile-menu-header">
+
+            <span class="text-xl font-black tracking-tighter italic">Wesbets</span>
+
+            <div class="mobile-menu-close" id="mobileMenuClose">
+
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+
+                </svg>
+
+            </div>
+
+        </div>
+
+        
+
+        <div class="space-y-1">
+            <a href="index.html" class="mobile-menu-item">Home</a>
+            <a href="about.html" class="mobile-menu-item">About</a>
+            <a href="games.html" class="mobile-menu-item">Games</a>
+            <a href="terms.html" class="mobile-menu-item">Terms & Policy</a>
+            <a href="rules.html" class="mobile-menu-item">Offers</a>
+
+            
+
+        </div>
+
+        
+
+        <!-- Mobile Language Selector -->
+
+        <div class="mt-6">
+
+            <label class="text-sm font-semibold text-gray-400 mb-2 block">Language</label>
+
+            <select id="mobileLanguageSelect" class="w-full bg-gradient-to-r from-purple-900/80 to-purple-800/80 border border-purple-500/30 rounded-xl p-3 text-white font-medium cursor-pointer">
+
+                <optgroup label="Americas">
+
+                    <option value="es" data-flag="es">🇪🇸 Spanish</option>
+
+                    <option value="es-mx" data-flag="mx">🇲🇽 Mexico</option>
+
+                    <option value="pt-br" data-flag="br">🇧🇷 Brazil</option>
+
+                    <option value="fr" data-flag="fr">🇫🇷 French</option>
+
+                    <option value="ru" data-flag="ru">🇷🇺 Russian</option>
+
+                    <option value="zh-CN" data-flag="cn">🇨🇳 Chinese</option>
+
+                    <option value="de" data-flag="de">🇩🇪 German</option>
+
+                </optgroup>
+
+                <optgroup label="Western">
+
+                    <option value="en" data-flag="us" selected>🇺🇸 English (US)</option>
+
+                    <option value="en-gb" data-flag="gb">🇬🇧 English (UK)</option>
+
+                </optgroup>
+
+            </select>
+
+        </div>
+
+        
+
+        <div class="mobile-menu-socials">
+
+            <a href="https://www.facebook.com/profile.php?id=61586380964033" target="_blank" class="mobile-menu-social-icon bg-[#1877F2]">
+
+                <i class="fab fa-facebook-f"></i>
+
+            </a>
+
+            <a href="https://www.instagram.com/wesbets1.0/reels/" target="_blank" class="mobile-menu-social-icon bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500">
+
+                <i class="fab fa-instagram"></i>
+
+            </a>
+
+            <a href="https://t.me/crx_15" target="_blank" class="mobile-menu-social-icon bg-[#0088cc]">
+
+                <i class="fab fa-telegram-plane"></i>
+
+            </a>
+
+            <a href="https://www.facebook.com/profile.php?id=61586380964033" target="_blank" class="mobile-menu-social-icon bg-[#25D366]">
+
+                <i class="fab fa-whatsapp"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Main Content Area (simple hero to fill page) -->
+
+    <main class="pt-1 pb-10 px-4 min-h-[15vh] flex items-center justify-center"></main>
+
+    <section class="relative h-[90vh] flex flex-col justify-center items-center text-center px-4 overflow-hidden"
+         style="background-image: url('assets/Casinoback.png'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+    
+    <!-- Dark overlay to make text readable -->
+    <div class="absolute inset-0 bg-black/60 z-0"></div>
+    
+    <div class="relative z-10 max-w-4xl">
+        <div class="flex flex-col items-center mb-4">
+            <div class="text-[#C5A059] mb-2">★★★★★</div>
+            <span class="text-[10px] tracking-[0.4em] uppercase text-white/80">Best Odds Guaranteed</span>
+            <p class="text-[10px] text-white/60 mt-1">200+ Reviews</p>
+        </div>
+
+        <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl mb-8 leading-tight" style="font-family: 'Cormorant Garamond', serif;">
+            Bringing you the best<br>Casino Experience
+        </h1>
+        <a href="https://www.facebook.com/profile.php?id=61586380964033">  <button class="border border-white/40 bg-black/20 backdrop-blur-sm hover:bg-[#C5A059] hover:text-black transition-all px-8 py-4 rounded-full flex items-center gap-3 mx-auto uppercase tracking-widest text-[12px]">
+            Play NOW
+        </button> </a>
+        
+
+        <div class="flex justify-center gap-4 mt-12">
+            <div class="w-20 h-20 rounded-full border-2 border-[#C5A059] p-0.5 overflow-hidden">
+                <img src="assets/casinogames/juwa.png" class="w-full h-full object-cover rounded-full">
+            </div>
+            <div class="w-20 h-20 rounded-full border border-white/20 p-0.5 overflow-hidden relative group cursor-pointer">
+                <img src="assets/casinogames/gamevault.png" class="w-full h-full object-cover rounded-full">
+           
+            </div>
+            <div class="w-20 h-20 rounded-full border border-white/20 p-0.5 overflow-hidden relative group cursor-pointer">
+                <img src="assets/casinogames/orion stars.png" class="w-full h-full object-cover rounded-full">
+       
+            </div>
+            <div class="w-20 h-20 rounded-full border border-white/20 p-0.5 overflow-hidden relative group cursor-pointer">
+                <img src="assets/casinogames/vegassweeps.png" class="w-full h-full object-cover rounded-full">
+       
+            </div>
+        </div>
+    </div>
+
+    <div class="absolute bottom-0 left-0 w-full leading-[0]">
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="relative block w-full h-[100px]">
+            <path d="M0,0 C300,120 900,120 1200,0 L1200,120 L0,120 Z" fill="#0A0A0A"></path>
+            <path d="M0,0 C300,110 900,110 1200,0" fill="none" stroke="#C5A059" stroke-width="1.5"></path>
+        </svg>
+    </div>
+</section>
+
+    <section style="background-color: #0A0A0A; color: white; font-family: 'Jost', sans-serif;" class="bg-brand-dark px-6 lg:px-24 py-20">
+        <div class="grid lg:grid-cols-12 gap-16 items-start">
+            
+            <div class="lg:col-span-4 space-y-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-2">
+                        <div class="w-8 h-px bg-[#C5A059]"></div>
+                        <span class="text-[#C5A059] text-2xl font-serif" style="font-family: 'Cormorant Garamond', serif;">Wesbets</span>
+                        <div class="w-8 h-px bg-[#C5A059]"></div>
+                    </div>
+                    <h2 class="text-4xl font-serif mb-6" style="font-family: 'Cormorant Garamond', serif;">About Wesbets</h2>
+                    <p class="text-white/60 text-sm leading-relaxed mb-6">
+                        Wesbets is your #1 trusted crypto casino platform. We offer a vast selection of authentic vendor games — from slots and crash to fish games, roulette, and live table games — all with the best odds and instant payouts.
+                    </p>
+                    <p class="text-white/60 text-sm leading-relaxed">
+                        Take advantage of 2FA account security, crypto privacy, and a dedicated 24/7 customer service team. Bet safe, play smart with Wesbets.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4 border-t border-white/10 pt-8">
+                    <div>
+                        <div class="text-2xl font-serif text-[#C5A059]">200+</div>
+                        <div class="text-[10px] uppercase tracking-widest text-white/50">Casino Games</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-serif text-[#C5A059]">4.8+</div>
+                        <div class="text-[10px] uppercase tracking-widest text-white/50">Player Rating</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-serif text-[#C5A059]">1000+</div>
+                        <div class="text-[10px] uppercase tracking-widest text-white/50">Happy Players</div>
+                    </div>
+                </div>
+                <br>
+                <a href="https://www.facebook.com/profile.php?id=61586380964033"> <button class="bg-[#C5A059] text-black px-8 py-3 rounded-full text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 hover:bg-white transition-colors">
+                    Start Play <span class="text-lg">→</span>
+                </button>  </a>
+                
+            </div>
+
+            <div class="lg:col-span-4 flex flex-col items-center">
+    <div class="relative w-full aspect-[3/5] max-w-[320px]">
+        <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-full text-center">
+        <svg viewBox="0 0 500 200" class="w-full">
+            <!-- Change the curve path to move text higher -->
+            <path id="curve" d="M 50,100 A 300,300 0 0,1 450,100" fill="transparent" stroke="none" />
+            <text class="fill-[#C5A059] uppercase tracking-[0.2em] font-light" 
+                  style="dominant-baseline: middle; font-size: 30px;">
+                <textPath xlink:href="#curve" startOffset="50%" text-anchor="middle">
+                    WELCOME TO WESBETS
+                </textPath>
+            </text>
+        </svg>
+    </div>
+        <div class="w-full h-full rounded-t-full border-4 border-[#C5A059]/30 p-2">
+            <img src="assets/spade.avif" 
+                 alt="Luxury View" 
+                 class="w-full h-full object-cover rounded-t-full">
+        </div>
+    </div>
+</div>
+
+            <div class="lg:col-span-4 space-y-10">
+                <div class="flex items-start gap-6 group">
+                    <div class="w-14 h-14 rounded-full border border-[#C5A059]/50 flex items-center justify-center flex-shrink-0 group-hover:bg-[#C5A059] transition-all overflow-hidden"><img src="assets/offers/open247.jpg" alt="Icon" class="w-full h-full object-cover group-hover:opacity-70 transition-all"></div>                    <div>
+                        <h3 class="text-lg font-serif mb-1">Open 24/7</h3>
+                        <p class="text-xs text-white/50">Your comfort zone away from home</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-6 group"><div class="w-14 h-14 rounded-full border border-[#C5A059]/50 flex items-center justify-center flex-shrink-0 group-hover:bg-[#C5A059] transition-all overflow-hidden"><img src="assets/offers/instantpayout.png" alt="Icon" class="w-full h-full object-cover group-hover:opacity-70 transition-all"></div>
+                    <div>
+                        <h3 class="text-lg font-serif mb-1">Instant Cashouts</h3>
+                        <p class="text-xs text-white/50">Hospitality Meets Home</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-6 group"><div class="w-14 h-14 rounded-full border border-[#C5A059]/50 flex items-center justify-center flex-shrink-0 group-hover:bg-[#C5A059] transition-all overflow-hidden"><img src="assets/offers/100bonus.png" alt="Icon" class="w-full h-full object-cover group-hover:opacity-70 transition-all"></div>                    <div>
+                        <h3 class="text-lg font-serif mb-1">100% Bonus</h3>
+                        <p class="text-xs text-white/50">Hospitality meets home</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-6 group"><div class="w-14 h-14 rounded-full border border-[#C5A059]/50 flex items-center justify-center flex-shrink-0 group-hover:bg-[#C5A059] transition-all overflow-hidden"><img src="assets/offers/50.jpg" alt="Icon" class="w-full h-full object-cover group-hover:opacity-70 transition-all"></div>
+                    <div>
+                        <h3 class="text-lg font-serif mb-1">50% Refular Bonus</h3>
+                        <p class="text-xs text-white/50">Experience elegance stay distinctive</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-6 group"><div class="w-14 h-14 rounded-full border border-[#C5A059]/50 flex items-center justify-center flex-shrink-0 group-hover:bg-[#C5A059] transition-all overflow-hidden"><img src="assets/offers/$5.png" alt="Icon" class="w-full h-full object-cover group-hover:opacity-70 transition-all"></div>
+                    <div>
+                        <h3 class="text-lg font-serif mb-1">$5 Freeplay</h3>
+                        <p class="text-xs text-white/50">Experience elegance stay distinctive</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Second section: Games Grid -->
+    <section style="background-color: #0D0D0D;" class="max-w-7xl mx-auto px-6 py-16">
+        <div class="mb-12">
+            <h4 class="text-[#C5A059] uppercase tracking-[0.3em] text-xs font-semibold mb-2">Games</h4>
+            <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl max-w-2xl leading-tight" style="font-family: 'Playfair Display', serif;">
+                Experience Top-Notch<br> Games At Our Casino
+            </h1>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap- overflow-hidden">
+            <div class="bg-[#161616] p-8 flex flex-col justify-between border border-white/5 min-h-[350px]">
+                <div>
+                    <span class="text-[#C5A059] font-serif text-xl">01</span>
+                    <h3 class="text-2xl font-serif mt-2">Juwa</h3>
+                    <div class="flex text-[#C5A059] text-xs my-3">★★★★★</div>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">Experience the games like Epic Summer, 777 Lucky, Fortune Lion, Black & White Double and many more...</p>
+                </div>
+                <div class="flex items-center gap-4 text-[10px] text-gray-400 mb-6">
+                    <span class="flex items-center gap-1">🛏 Table Games</span>
+                    <span class="flex items-center gap-1">📐 Slots</span>
+                </div>
+                <a href="https://www.facebook.com/people/Wesbets-Your-Ultimate-Online-Casino/61586380964033/"><button class="w-fit border border-white/20 px-6 py-2 text-xs uppercase tracking-widest hover:bg-[#C5A059] hover:text-black transition-all">View Details</button></a>
+            </div>
+            <div class="relative group overflow-hidden min-h-[350px]">
+                <img src="assets/casinogames/juwa.png" alt="Exclusive Deluxe" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute top-4 right-4 bg-[#C5A059] text-black text-[10px] font-bold px-3 py-1">100% Sign Up Bonus</div>
+            </div>
+            <div class="relative group overflow-hidden min-h-[350px]">
+                <img src="assets/casinogames/gamevault.png" alt="Premier Suite" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute top-4 right-4 bg-[#C5A059] text-black text-[10px] font-bold px-3 py-1">50% Referral Bonus</div>
+            </div>
+            <div class="bg-[#161616] p-8 flex flex-col justify-between border border-white/5 min-h-[350px]">
+                <div>
+                    <span class="text-[#C5A059] font-serif text-xl">02</span>
+                    <h3 class="text-2xl font-serif mt-2">Game Vault</h3>
+                    <div class="flex text-[#C5A059] text-xs my-3">★★★★★</div>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">Experience top hits like Golden Dragon, Buffalo King and many more thrilling games waiting for you… 🔥🐉</p>
+                </div>
+                <div class="flex items-center gap-4 text-[10px] text-gray-400 mb-6">
+                    <span class="flex items-center gap-1">🛏 Fishing Games</span>
+                    <span class="flex items-center gap-1">📐 Baccarat</span>
+                </div>
+                <a href="https://www.facebook.com/people/Wesbets-Your-Ultimate-Online-Casino/61586380964033/"><button class="w-fit bg-[#C5A059] text-black px-6 py-2 text-xs uppercase tracking-widest font-bold">View Details</button></a>
+            </div>
+
+
+            <div class="bg-[#161616] p-8 flex flex-col justify-between border border-white/5 min-h-[350px]">
+                <div>
+                    <span class="text-[#C5A059] font-serif text-xl">04</span>
+                    <h3 class="text-2xl font-serif mt-2">Orion Stars</h3>
+                    <div class="flex text-[#C5A059] text-xs my-3">★★★★★</div>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">Dive into fan favorites like Dragon Phoenix, Treasure Island, Golden Toad, Zeus Deluxe and explore a universe of nonstop action… ✨⚡</p>
+                </div>
+                <div class="flex items-center gap-4 text-[10px] text-gray-400 mb-6">
+                    <span class="flex items-center gap-1">🛏 Crash</span>
+                    <span class="flex items-center gap-1">📐 Slots</span>
+                </div>
+                <a href="https://www.facebook.com/people/Wesbets-Your-Ultimate-Online-Casino/61586380964033/"><button class="w-fit border border-white/20 px-6 py-2 text-xs uppercase tracking-widest hover:bg-[#C5A059] hover:text-black transition-all">View Details</button></a>
+            </div>
+            <div class="relative group overflow-hidden min-h-[350px]">
+                <img src="assets/casinogames/vegassweeps.png" alt="Deluxe Twine" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute top-4 right-4 bg-[#C5A059] text-black text-[10px] font-bold px-3 py-1">50% Reload Bonus</div>
+            </div>
+            <div class="relative group overflow-hidden min-h-[350px]">
+                <img src="assets/casinogames/orion stars.png" alt="Oceanview Suite" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute top-4 right-4 bg-[#C5A059] text-black text-[10px] font-bold px-3 py-1">60% Bonus on 5th Reload</div>
+            </div>
+            <div class="bg-[#161616] p-8 flex flex-col justify-between border border-white/5 min-h-[350px]">
+                <div>
+                    <span class="text-[#C5A059] font-serif text-xl">03</span>
+                    <h3 class="text-2xl font-serif mt-2">Vegas Sweeps</h3>
+                    <div class="flex text-[#C5A059] text-xs my-3">★★★★★</div>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">Enjoy exciting titles like Lucky Wheel, Diamond Spins, Cash Frenzy, Mega Jackpot and discover endless ways to win big… 💎🎲</p>
+                </div>
+                <div class="flex items-center gap-4 text-[10px] text-gray-400 mb-6">
+                    <span class="flex items-center gap-1">🛏 Wheel</span>
+                    <span class="flex items-center gap-1">📐 Shooter</span>
+                </div>
+                <a href="https://www.facebook.com/people/Wesbets-Your-Ultimate-Online-Casino/61586380964033/"><button class="w-fit border border-white/20 px-6 py-2 text-xs uppercase tracking-widest hover:bg-[#C5A059] hover:text-black transition-all">View Details</button></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Third: Bonus Facilities -->
+    <section style="background-color: #0D0D0D;" class="py-20 relative overflow-hidden bg-black/40">
+        <div class="text-center mb-16 relative z-10">
+            
+            <h2 class="font-serif text-4xl" style="font-family: 'Playfair Display', serif;">Casino Bonus Facilities</h2>
+        </div>
+        <div class="relative max-w-7xl mx-auto px-6 mb-12 overflow-hidden">
+            <div id="facilitiesContainer" class="flex gap-12 overflow-x-auto pb-8 snap-x no-scrollbar scroll-smooth" style="scrollbar-width: none;">
+                <div class="flex-shrink-0 flex flex-col items-center gap-4 w-40 snap-center">
+                    <div class="w-32 h-32 rounded-full border border-white/10 flex items-center justify-center bg-cover bg-center hover:border-gold transition-colors cursor-pointer group"
+                        style="background-image: url('assets/offers/100bonus.png');">
+                    </div>
+                    <span class="text-xs uppercase tracking-widest text-gray-400">100% Welcome Bonus</span>
+                </div>
+                <div class="flex-shrink-0 flex flex-col items-center gap-4 w-40 snap-center">
+                    <div class="w-32 h-32 rounded-full border border-white/10 flex items-center justify-center bg-cover bg-center hover:border-gold transition-colors cursor-pointer group"
+                        style="background-image: url('assets/offers/$5.png');">
+                    </div>
+                    <span class="text-xs uppercase tracking-widest text-gray-400">$5 Freeplay</span>
+                </div>
+                <div class="flex-shrink-0 flex flex-col items-center gap-4 w-40 snap-center">
+                    <div class="w-32 h-32 rounded-full border border-white/10 flex items-center justify-center bg-cover bg-center hover:border-gold transition-colors cursor-pointer group"
+                        style="background-image: url('assets/offers/50.jpg');">
+                    </div>
+                    <span class="text-xs uppercase tracking-widest text-gray-400">50% Bonus</span>
+                </div>
+                <div class="flex-shrink-0 flex flex-col items-center gap-4 w-40 snap-center">
+                        <div class="w-32 h-32 rounded-full border border-white/10 flex items-center justify-center bg-cover bg-center hover:border-gold transition-colors cursor-pointer group"
+                        style="background-image: url('assets/offers/fifty.png');">
+                    </div>
+                    <span class="text-xs uppercase tracking-widest text-gray-400">50% Bonus on 5th Reload</span>
+                </div>
+                <div class="flex-shrink-0 flex flex-col items-center gap-4 w-40 snap-center">
+                    <div class="w-32 h-32 rounded-full border border-white/10 flex items-center justify-center bg-cover bg-center hover:border-gold transition-colors cursor-pointer group"
+                        style="background-image: url('assets/offers/instantpayout.png');">
+                    </div>
+                    <span class="text-xs uppercase tracking-widest text-gold font-bold">instant Cashouts</span>
+                </div>
+                <div class="flex-shrink-0 flex flex-col items-center gap-4 w-40 snap-center">
+                    <div class="w-32 h-32 rounded-full border border-white/10 flex items-center justify-center bg-cover bg-center hover:border-gold transition-colors cursor-pointer group"
+                        style="background-image: url('assets/offers/open247.jpg');">
+                    </div>
+                    <span class="text-xs uppercase tracking-widest text-gray-400">Open 24/7</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fourth: Safety, Cancellation, Fair Play -->
+    <section style="background-color: #0F0F0F;" class="py-16 px-6 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-[#1A1A1A] p-10 text-center border border-white/5 hover:border-[#C5A059]/30 transition-all group">
+            <div class="mb-6 flex justify-center"><div class="w-16 h-16 border border-[#C5A059] rounded-full flex items-center justify-center"><svg class="w-8 h-8 text-[#C5A059]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg></div></div>
+            <h3 class="font-serif text-2xl text-white mb-4" style="font-family: 'Cinzel', serif;">Keeping <br> You Safe</h3>
+            <p class="text-sm leading-relaxed mb-8 text-gray-400">The wellbeing of our Players and partners is of paramount importance. We have appointed a Data Privacy Manager (DPM) who is responsible for overseeing questions in relation to this Privacy Notice.</p>
+            <a href="https://www.facebook.com/people/Wesbets-Your-Ultimate-Online-Casino/61586380964033/"><button class="border border-[#C5A059]/50 text-xs tracking-widest px-8 py-3 uppercase hover:bg-[#C5A059] hover:text-black transition-all">Play Now</button></a>
+        </div>
+        <div class="bg-[#1A1A1A] p-10 text-center border border-white/5 hover:border-[#C5A059]/30 transition-all">
+            <div class="mb-6 flex justify-center"><div class="w-16 h-16 border border-[#C5A059] rounded-full flex items-center justify-center"><svg class="w-8 h-8 text-[#C5A059]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg></div></div>
+            <h3 class="font-serif text-2xl text-white mb-4" style="font-family: 'Cinzel', serif;">Cancellation <br>& Refund</h3>
+            <p class="text-sm leading-relaxed mb-8 text-gray-400">We understand that sometimes things do not go to plan. You can ask for a refund that workd in accordance to our cancelation policy. Cancellations are available on bookings up to 12 hours.</p>
+            <a href="https://www.facebook.com/people/Wesbets-Your-Ultimate-Online-Casino/61586380964033/"><button class="bg-[#C5A059] text-black font-bold text-xs tracking-widest px-8 py-3 uppercase hover:brightness-110 transition-all">Play Now</button></a>
+        </div>
+        <div class="bg-[#1A1A1A] p-10 text-center border border-white/5 hover:border-[#C5A059]/30 transition-all">
+            <div class="mb-6 flex justify-center"><div class="w-16 h-16 border border-[#C5A059] rounded-full flex items-center justify-center"><svg class="w-8 h-8 text-[#C5A059]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg></div></div>
+            <h3 class="font-serif text-2xl text-white mb-4" style="font-family: 'Cinzel', serif;">Fair Play <br> Policy</h3>
+            <p class="text-sm leading-relaxed mb-8 text-gray-400">At Wesbets we understand that integrity and fairness of our games is important to all of our players. Random Number Generators (RNG) are utilised on all games such as Slots, Roulette and Blackjack. </p>
+            <a href="https://www.facebook.com/people/Wesbets-Your-Ultimate-Online-Casino/61586380964033/"><button class="border border-[#C5A059]/50 text-xs tracking-widest px-8 py-3 uppercase hover:bg-[#C5A059] hover:text-black transition-all">Play Now</button></a>
+        </div>
+    </section>
+
+    <!-- Fifth: Offers Section -->
+    <main style="background-color: #0a0a0a;" class="max-w-6xl mx-auto px-6 py-16">
+        <header class="text-center mb-16">
+            <p class="text-[#c5a059] tracking-[0.3em] text-xs uppercase mb-2 font-medium">Play Memorables</p>
+            <div class="flex items-center justify-center gap-4">
+                <span class="h-[1px] w-12 bg-[#c5a059] hidden sm:block"></span>
+                <h1 class="text-3xl md:text-5xl font-serif text-white" style="font-family: 'Playfair Display', serif;">Best Offers At Our Casino</h1>
+                <span class="h-[1px] w-12 bg-[#c5a059] hidden sm:block"></span>
+            </div>
+        </header>
+        <section class="space-y-8">
+            <article class="flex flex-col md:flex-row bg-[#111111] overflow-hidden rounded-sm shadow relative group">
+                <div class="md:w-1/2 relative h-64 md:h-auto overflow-hidden"><span class="absolute top-4 left-4 z-10 bg-[#d4af37] text-black px-3 py-1 text-xs font-bold uppercase">$5 Freeplay</span><img src="assets/offers/1.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"></div>
+                <div class="md:w-1/2 p-8 md:p-12 relative flex flex-col justify-center"><span class="text-8xl opacity-5 absolute right-8 top-8 font-serif">01</span><h2 class="text-2xl md:text-3xl font-serif mb-4 leading-tight pr-12">Take a break, place your bets, and enjoy $5 Freeplay</h2><div class="flex items-center gap-2 mb-4"><div class="flex text-[#c5a059] text-sm">★★★★★</div><span class="text-xs text-[#a1a1aa]">4.9 Reviews</span></div><p class="text-[#a1a1aa] text-sm mb-8 leading-relaxed max-w-sm">Verify your New Join, Birthdays, anniversaries, engagements – whatever the milestone, it'll be a celebration fit for a Freeplay</p><div class="mt-auto flex items-center justify-between"><div><span class="text-xl font-medium">$100</span><span class="text-xs text-[#a1a1aa] ml-2 italic underline underline-offset-4 decoration-[#c5a059]/30">Expiry: 21 April</span></div><a href="https://www.facebook.com/profile.php?id=61586380964033">   <button class="px-6 py-2 border border-white/20 rounded-full text-xs uppercase tracking-widest hover:bg-white hover:text-black transition-colors duration-300">Play</button> </a></div></div>
+            </article>
+            <article class="flex flex-col md:flex-row bg-[#111111] overflow-hidden rounded-sm shadow relative group">
+                <div class="md:w-1/2 relative h-64 md:h-auto overflow-hidden"><span class="absolute top-4 left-4 z-10 bg-[#d4af37] text-black px-3 py-1 text-xs font-bold uppercase">100% Sign up</span><img src="assets/offers/2.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"></div>
+                <div class="md:w-1/2 p-8 md:p-12 relative flex flex-col justify-center"><span class="text-8xl opacity-5 absolute right-8 top-8 font-serif">02</span><h2 class="text-2xl md:text-3xl font-serif mb-4 leading-tight pr-12">Sign up today and enjoy a 100% bonus on your first deposit</h2><div class="flex items-center gap-2 mb-4"><div class="flex text-[#c5a059] text-sm">★★★★★</div><span class="text-xs text-[#a1a1aa]">4.9 Reviews</span></div><p class="text-[#a1a1aa] text-sm mb-4 leading-relaxed max-w-sm">Text us → Create your account → Deposit → Get 2X Bonus</p><div class="mt-auto flex items-center justify-between"><div><span class="text-xl font-medium">$UNLIMITED</span><span class="text-xs text-[#a1a1aa] ml-2 italic underline underline-offset-4 decoration-[#c5a059]/30">Expiry: 21 April</span></div><a href="https://www.facebook.com/profile.php?id=61586380964033"><button class="px-6 py-2 border border-white/20 rounded-full text-xs uppercase tracking-widest hover:bg-white hover:text-black transition-colors duration-300">Play</button></a></a></div></div>
+            </article>
+            <article class="flex flex-col md:flex-row bg-[#111111] overflow-hidden rounded-sm shadow relative group">
+                <div class="md:w-1/2 relative h-64 md:h-auto overflow-hidden"><span class="absolute top-4 left-4 z-10 bg-[#d4af37] text-black px-3 py-1 text-xs font-bold uppercase">50% Bonus</span><img src="assets/offers/3.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"></div>
+                <div class="md:w-1/2 p-8 md:p-12 relative flex flex-col justify-center"><span class="text-8xl opacity-5 absolute right-8 top-8 font-serif">03</span><h2 class="text-2xl md:text-3xl font-serif mb-4 leading-tight pr-12">Play daily and enjoy a 50% regular bonus</h2><div class="flex items-center gap-2 mb-4"><div class="flex text-[#c5a059] text-sm">★★★★★</div><span class="text-xs text-[#a1a1aa]">4.9 Reviews</span></div><p class="text-[#a1a1aa] text-sm mb-8 leading-relaxed max-w-sm">Become an Exclusive partner and get 50% Bonus on every deposit</p><div class="mt-auto flex items-center justify-between"><div><span class="text-xl font-medium">$Unlimited</span><span class="text-xs text-[#a1a1aa] ml-2 italic underline underline-offset-4 decoration-[#c5a059]/30">Expiry: 21 April</span></div><a href="https://www.facebook.com/profile.php?id=61586380964033">   <button class="px-6 py-2 border border-white/20 rounded-full text-xs uppercase tracking-widest hover:bg-white hover:text-black transition-colors duration-300">Play</button></a></div></div>
+            </article>
+        </section>
+    </main>
+
+    
+
+    <section style="background-color: #0A0A0A;" class="py-20 bg-[url('https://www.transparenttextures.com/patterns/dark-matter.png')] bg-repeat">
+        <div class="max-w-7xl mx-auto px-4 text-center mb-12">
+            <span class="text-[#C5A02B] uppercase tracking-widest text-xs font-semibold">Testimonials</span>
+            <h2 class="font-serif text-3xl md:text-4xl mt-2" style="font-family: 'Playfair Display', serif;">Customer's Feedback</h2>
+        </div>
+        <div class="relative overflow-hidden drag-cursor" id="testimonial-slider">
+            <div class="flex transition-transform duration-500 ease-out gap-8 px-4" id="slider-track">
+                <div class="min-w-full md:min-w-[700px] relative"><div class="relative h-[400px] rounded-lg overflow-hidden group"><img src="assets/win1.jpg" class="w-full h-full object-cover"><div class="absolute inset-0 bg-black/40"></div><div class="absolute right-0 top-1/2 -translate-y-1/2 bg-black/60 p-8 md:p-12 max-w-md border-l-4 border-[#C5A02B] text-left"><div class="flex text-[#C5A02B] mb-4">★★★★</div><p class="text-sm italic text-gray-300 leading-relaxed mb-6">"Playing at WesBets is a breeze! Fast payouts and a team of professional agents make every session enjoyable and worry-free."</p><div class="flex items-center gap-4"><img src="assets/allen sanders.jpg" class="w-12 h-12 rounded-full border border-[#C5A02B]" alt="Andrew Simon"><div><h4 class="font-semibold text-sm">Allen Sanders</h4><p class="text-[10px] text-[#C5A02B] uppercase tracking-widest"></p></div></div></div><div class="absolute left-0 bottom-0 py-10 px-4 bg-[#C5A02B] text-black [writing-mode:vertical-lr] rotate-180 font-bold tracking-widest text-xs uppercase">Best casino</div></div></div>
+                <div class="min-w-full md:min-w-[700px] relative"><div class="relative h-[400px] rounded-lg overflow-hidden group"><img src="assets/win2.jpg" class="w-full h-full object-cover"><div class="absolute inset-0 bg-black/40"></div><div class="absolute right-0 top-1/2 -translate-y-1/2 bg-black/60 p-8 md:p-12 max-w-md border-l-4 border-[#C5A02B] text-left"><div class="flex text-[#C5A02B] mb-4">★★★★★</div><p class="text-sm italic text-gray-300 leading-relaxed mb-6">"I’m impressed with WesBets! Cashouts are instant, and the support team is friendly, professional, and always ready to help. Makes playing stress-free and fun!"</p><div class="flex items-center gap-4"><img src="assets/lauren daniels.jpg" class="w-12 h-12 rounded-full border border-[#C5A02B]" alt="Michel John"><div><h4 class="font-semibold text-sm">Lauren Daniels</h4><p class="text-[10px] text-[#C5A02B] uppercase tracking-widest"></p></div></div></div><div class="absolute left-0 bottom-0 py-10 px-4 bg-[#C5A02B] text-black [writing-mode:vertical-lr] rotate-180 font-bold tracking-widest text-xs uppercase">Insane Gaming</div></div></div>
+            </div>
+            
+        </div>
+    </section>
+
+
+
+    <!-- ==================== NEW FOOTER FROM SECOND CODE (Room Refresh Service Style) ==================== -->
+
+    <footer class="bg-[#121214] border-t border-white/5 pt-20 pb-10 px-6 md:px-12 lg:px-24">
+
+        <div class="flex flex-col items-center mb-16">
+
+            <div class="text-center">
+
+                <span class="block text-p-gold font-serif text-2xl tracking-tighter" style="color:#c09d4a;">WESBETS</span>
+
+                <span class="block text-[8px] tracking-[0.4em] text-white/60 uppercase -mt-1">Since 2024</span>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+
+            <div class="lg:pr-10">
+
+                <h2 class="font-serif text-2xl mb-8 leading-tight" style="font-family: 'Cinzel', serif;">Subscribe To Receive<br>Latest Offers</h2>
+
+                <form class="flex mb-6" onsubmit="event.preventDefault(); alert('Subscribed! Thanks for joining.');">
+
+                    <input type="email" placeholder="Enter Email" class="bg-[#1c1c1e] text-xs px-4 py-3 w-full focus:outline-none border border-transparent focus:border-[#c09d4a]/50 transition-all text-white">
+                    <a href="https://www.facebook.com/profile.php?id=61586380964033"><button class="bg-[#c09d4a] text-black font-bold px-6 py-3 text-[10px] uppercase tracking-widest hover:brightness-110">Subscribe</button></a>
+
+                </form>
+
+                <div class="flex gap-4">
+
+                    <a href="https://www.facebook.com/profile.php?id=61586380964033" class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-[#c09d4a] hover:border-[#c09d4a] transition-all duration-300 text-white"><i class="fab fa-facebook-f text-xs"></i></a>
+
+                    <a href="https://www.facebook.com/profile.php?id=61586380964033" class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-[#c09d4a] hover:border-[#c09d4a] transition-all duration-300"><i class="fab fa-whatsapp text-xs"></i></a>
+                    <a href="https://t.me/crx_15" class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-[#c09d4a] hover:border-[#c09d4a] transition-all duration-300"><i class="fab fa-telegram text-xs"></i></a>
+                    <a href="https://www.youtube.com/@Nova-n2m" class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-[#c09d4a] hover:border-[#c09d4a] transition-all duration-300"><i class="fab fa-youtube text-xs"></i></a>
+                    <a href="https://www.instagram.com/wesbets1.0/reels/" class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-[#c09d4a] hover:border-[#c09d4a] transition-all duration-300"><i class="fab fa-instagram text-xs"></i></a>
+
+                </div>
+
+            </div>
+
+
+
+            <div>
+
+                <h4 class="font-serif text-lg mb-8" style="font-family: 'Cinzel', serif;">Useful Link</h4>
+
+                <ul class="space-y-4 text-p-gray text-xs" style="color:#a1a1a1;">
+                    <a href="index.html"><li class="flex items-center gap-2 hover-gold cursor-pointer"><span class="text-[#c09d4a]">→</span> Home</li></a>
+
+                    <a href="about.html"><li class="flex items-center gap-2 hover-gold cursor-pointer"><span class="text-[#c09d4a]">→</span> About us</li></a>
+
+                    <a href="games.html"><li class="flex items-center gap-2 hover-gold cursor-pointer"><span class="text-[#c09d4a]">→</span> Games</li></a>
+
+                    <a href="terms.html"><li class="flex items-center gap-2 hover-gold cursor-pointer"><span class="text-[#c09d4a]">→</span> Terms</li></a>
+
+                    <a href="rules.html"><li class="flex items-center gap-2 hover-gold cursor-pointer"><span class="text-[#c09d4a]">→</span> Promotions</li></a>
+
+
+                </ul>
+
+            </div>
+
+
+
+            <div>
+
+                <h4 class="font-serif text-lg mb-8" style="font-family: 'Cinzel', serif;">Game Platforms</h4>
+
+                <ul class="space-y-4 text-p-gray text-xs">
+
+                    <li class="flex items-center gap-2 hover-gold cursor-pointer"><span class="text-[#c09d4a]">→</span> Juwa</li>
+
+                    <li class="flex items-center gap-2 hover-gold cursor-pointer"><span class="text-[#c09d4a]">→</span> Orion Stars</li>
+
+                    <li class="flex items-center gap-2 hover-gold cursor-pointer"><span class="text-[#c09d4a]">→</span> Game Vault</li>
+
+                    <li class="flex items-center gap-2 hover-gold cursor-pointer"><span class="text-[#c09d4a]">→</span> Vegas Sweeps</li>
+
+                    <li class="flex items-center gap-2 hover-gold cursor-pointer"><span class="text-[#c09d4a]">→</span> Milky Way</li>
+
+                    <li class="flex items-center gap-2 hover-gold cursor-pointer"><span class="text-[#c09d4a]">→</span> Fire Kirin</li>
+
+                </ul>
+
+            </div>
+
+
+
+            <div>
+
+                <h4 class="font-serif text-lg mb-8" style="font-family: 'Cinzel', serif;">Get In Touch</h4>
+
+                <div class="space-y-6 text-p-gray text-xs">
+
+                    <div class="flex gap-4">
+
+                        <span class="text-[#c09d4a]">📍</span>
+
+                        <p>789 Inner Lane, Holy park, California, USA</p>
+
+                    </div>
+
+                    <div class="flex gap-4">
+
+                        <span class="text-[#c09d4a]">📞</span>
+
+                        <p>+01 234 567 890<br>+09 876 543 210</p>
+
+                    </div>
+
+                    <div class="flex gap-4">
+
+                        <span class="text-[#c09d4a]">✉️</span>
+
+                        <p>support@gamevault88.com<br>play@gamevault88.com</p>
+
+                    </div>
+
+                   
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center text-[10px] text-p-gray gap-4">
+
+            <p>Copyright © 2024 Wesbets, All rights reserved.</p>
+
+            <div class="flex gap-4 items-center">
+
+                <a href="terms.html" class="hover:text-white transition-colors">Terms of service</a>
+
+                <span>|</span>
+
+                <a href="terms.html" class="hover:text-white transition-colors">Privacy policy</a>
+
+                <span>|</span>
+
+                <a href="terms.html" class="hover:text-white transition-colors">Fair Game</a>
+
+            </div>
+
+            <div class="flex gap-3 opacity-60">
+
+                <span class="border border-white/20 px-1 rounded">Cash App</span>
+
+                <span class="border border-white/20 px-1 rounded">Chime</span>
+
+                <span class="border border-white/20 px-1 rounded">Paypal</span>
+
+                <span class="border border-white/20 px-1 rounded">Crypto</span>
+
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+    <script>
+
+        // ==================== HEADER & FOOTER JAVASCRIPT ====================
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Mobile Menu Functionality
+
+            const mobileMenuTrigger = document.getElementById('mobileMenuTrigger');
+
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+
+            const mobileMenuClose = document.getElementById('mobileMenuClose');
+
+            
+
+            if (mobileMenuTrigger && mobileMenu && mobileMenuOverlay) {
+
+                mobileMenuTrigger.addEventListener('click', () => {
+
+                    mobileMenu.classList.add('active');
+
+                    mobileMenuOverlay.classList.add('active');
+
+                    document.body.style.overflow = 'hidden';
+
+                });
+
+                
+
+                const closeMenu = () => {
+
+                    mobileMenu.classList.remove('active');
+
+                    mobileMenuOverlay.classList.remove('active');
+
+                    document.body.style.overflow = '';
+
+                };
+
+                
+
+                if (mobileMenuClose) mobileMenuClose.addEventListener('click', closeMenu);
+
+                mobileMenuOverlay.addEventListener('click', closeMenu);
+
+                document.addEventListener('keydown', (e) => {
+
+                    if (e.key === 'Escape' && mobileMenu.classList.contains('active')) closeMenu();
+
+                });
+
+            }
+
+            
+
+            // Mobile language selector sync
+
+            const mobileLangSelect = document.getElementById('mobileLanguageSelect');
+
+            const mainLangSelect = document.getElementById('languageSelect');
+
+            if (mobileLangSelect && mainLangSelect) {
+
+                mobileLangSelect.value = mainLangSelect.value;
+
+                mobileLangSelect.addEventListener('change', (e) => {
+
+                    mainLangSelect.value = e.target.value;
+
+                    const event = new Event('change', { bubbles: true });
+
+                    mainLangSelect.dispatchEvent(event);
+
+                });
+
+            }
+
+            
+
+            // Button press scale effect for all buttons
+
+            const buttons = document.querySelectorAll('button');
+
+            buttons.forEach(btn => {
+
+                btn.addEventListener('mousedown', () => btn.style.transform = 'scale(0.95)');
+
+                btn.addEventListener('mouseup', () => btn.style.transform = 'scale(1)');
+
+                btn.addEventListener('mouseleave', () => btn.style.transform = 'scale(1)');
+
+            });
+
+
+
+            // Hover effect for footer items (second footer smooth)
+
+            const goldLinks = document.querySelectorAll('.hover-gold');
+
+            goldLinks.forEach(link => {
+
+                link.addEventListener('mouseenter', (e) => {
+
+                    e.currentTarget.style.color = '#c09d4a';
+
+                });
+
+                link.addEventListener('mouseleave', (e) => {
+
+                    e.currentTarget.style.color = '#a1a1a1';
+
+                });
+
+            });
+
+        });
+
+        
+
+        // ==================== LANGUAGE SELECTOR FUNCTIONALITY ====================
+
+        (function() {
+
+            "use strict";
+
+            const MAP = {
+
+                "en": "en", "en-gb": "en", "es": "es", "es-mx": "es", "es-co": "es",
+
+                "pt-br": "pt", "fr": "fr", "ru": "ru", "zh-CN": "zh-CN", "de": "de"
+
+            };
+
+            
+
+            window.googleTranslateElementInit = function() {
+
+                new google.translate.TranslateElement({
+
+                    pageLanguage: 'en',
+
+                    includedLanguages: Array.from(new Set(Object.values(MAP))).join(','),
+
+                    autoDisplay: false
+
+                }, 'google_translate_element');
+
+                const saved = localStorage.getItem("lang") || "en";
+
+                setLanguage(saved, false);
+
+                const select = document.getElementById('languageSelect');
+
+                if (select) select.value = saved in MAP ? saved : 'en';
+
+            };
+
+            
+
+            function setLanguage(appValue, reload = true) {
+
+                const tgt = MAP[appValue] || "en";
+
+                localStorage.setItem("lang", appValue);
+
+                const cookieVal = "/auto/" + tgt;
+
+                const exp = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toUTCString();
+
+                document.cookie = "googtrans=" + cookieVal + "; expires=" + exp + "; path=/";
+
+                document.cookie = "googtrans=" + cookieVal + "; expires=" + exp + "; path=/; domain=" + location.hostname;
+
+                if (reload) location.reload();
+
+            }
+
+            
+
+            function getSavedLang() { return localStorage.getItem("lang") || "en"; }
+
+            
+
+            function updateSelectedLanguage(option) {
+
+                const selectedFlag = document.getElementById('selectedFlag');
+
+                const selectedName = document.getElementById('selectedLanguageName');
+
+                const select = document.getElementById('languageSelect');
+
+                if (option && selectedFlag && selectedName) {
+
+                    const flagCode = option.getAttribute('data-flag');
+
+                    const langName = option.getAttribute('data-name');
+
+                    if (flagCode) selectedFlag.src = `https://flagcdn.com/w40/${flagCode}.png`;
+
+                    selectedName.textContent = langName || 'English';
+
+                    if (select) select.value = option.value;
+
+                }
+
+            }
+
+            
+
+            document.addEventListener('DOMContentLoaded', () => {
+
+                const select = document.getElementById('languageSelect');
+
+                const selectedDiv = document.getElementById('selectedLanguage');
+
+                if (select && selectedDiv) {
+
+                    const saved = getSavedLang();
+
+                    const savedOption = select.querySelector(`option[value="${saved}"]`) || select.querySelector('option[value="en"]');
+
+                    if (savedOption) updateSelectedLanguage(savedOption);
+
+                    selectedDiv.addEventListener('click', () => select.click());
+
+                    select.addEventListener('change', function(e) {
+
+                        const selectedOption = this.options[this.selectedIndex];
+
+                        updateSelectedLanguage(selectedOption);
+
+                        setLanguage(this.value, true);
+
+                    });
+
+                }
+
+            });
+
+            
+
+            const s = document.createElement('script');
+
+            s.src = "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+
+            s.defer = true;
+
+            document.head.appendChild(s);
+
+        })();
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Wesbets - Chicken Road | High-Stakes Casino Game</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Archivo:wght@800;900&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ========== HEADER & FOOTER SPECIFIC STYLES ========== */
+        body {
+            background: #0a0c12;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Header styles */
+        header.fixed {
+            background: rgba(15, 11, 21, 0.95) !important;
+            backdrop-filter: blur(8px) !important;
+            -webkit-backdrop-filter: blur(8px) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Language selector */
+        .language-selector-simple {
+            position: relative;
+            display: inline-block;
+            margin-left: 15px;
+        }
+
+        .selected-language {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 6px 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .selected-language:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(52, 152, 219, 0.5);
+        }
+
+        .selected-flag {
+            width: 20px;
+            height: 15px;
+            object-fit: cover;
+            border-radius: 3px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .dropdown-arrow {
+            margin-left: auto;
+            color: #3498db;
+            transition: transform 0.3s ease;
+        }
+
+        .language-selector-simple.active .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .language-select-hidden {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        /* Mobile Menu Styles */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 400px;
+            height: 100vh;
+            background: #0f0b15;
+            z-index: 1000;
+            transition: right 0.3s ease;
+            padding: 2rem 1.5rem;
+            border-left: 1px solid rgba(139, 92, 246, 0.3);
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-menu-close {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .mobile-menu-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+            display: block;
+            text-decoration: none;
+        }
+
+        .mobile-menu-item:hover {
+            color: #8b5cf6;
+            padding-left: 10px;
+        }
+
+        .mobile-menu-socials {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+
+        .mobile-menu-social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        @media (min-width: 1025px) {
+            .mobile-menu-trigger {
+                display: none !important;
+            }
+        }
+
+        /* Footer specific styles */
+        footer .flex-wrap {
+            position: relative;
+            z-index: 10;
+        }
+
+        button {
+            cursor: pointer;
+            min-height: 48px;
+            outline: none !important;
+            box-shadow: none !important;
+            -webkit-tap-highlight-color: transparent;
+        }
+        button:focus {
+            outline: none !important;
+            box-shadow: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .language-selector-simple {
+                margin-left: 8px;
+            }
+            .selected-language {
+                padding: 4px 8px;
+                font-size: 12px;
+                gap: 4px;
+            }
+            .selected-flag {
+                width: 16px;
+                height: 12px;
+            }
+        }
+
+        /* ========== CHICKEN ROAD GAME STYLES ========== */
+        .lane-border { 
+            border-left: 2px dashed rgba(255,255,255,0.08);
+            position: relative;
+        }
+        .active-lane { 
+            background: linear-gradient(to top, rgba(16, 185, 129, 0.15), transparent);
+            border-left: 2px solid #10b981;
+        }
+        
+        @keyframes walk {
+            0% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-4px) rotate(-3deg); }
+            75% { transform: translateY(-2px) rotate(3deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        
+        @keyframes flutter {
+            0% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.05) rotate(5deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        
+        @keyframes roastBurn {
+            0% { 
+                filter: brightness(1) drop-shadow(0 0 0 rgba(255,100,0,0));
+                transform: scale(1);
+            }
+            30% {
+                filter: brightness(0.9) sepia(0.5) hue-rotate(350deg) drop-shadow(0 0 15px rgba(255,80,0,0.8));
+                transform: scale(1.05);
+            }
+            70% {
+                filter: brightness(0.6) sepia(0.9) hue-rotate(340deg) drop-shadow(0 0 25px rgba(255,40,0,1));
+                transform: scale(0.98) rotate(10deg);
+            }
+            100% {
+                filter: brightness(0.3) sepia(1) hue-rotate(330deg) grayscale(0.4);
+                transform: scale(0.85) rotate(15deg);
+            }
+        }
+        
+        @keyframes fireGlow {
+            0% { text-shadow: 0 0 5px #ff6600, 0 0 10px #ff3300; opacity: 0.8; }
+            100% { text-shadow: 0 0 20px #ff3300, 0 0 30px #ff9900; opacity: 1; }
+        }
+        
+        .chicken-animate { 
+            animation: walk 0.4s ease-in-out infinite, flutter 3s ease-in-out infinite;
+            transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            cursor: pointer;
+            filter: drop-shadow(0 8px 12px rgba(0,0,0,0.3));
+        }
+        
+        .chicken-roasted {
+            animation: roastBurn 0.8s cubic-bezier(0.34, 1.2, 0.64, 1) forwards !important;
+            transform-origin: center bottom;
+            pointer-events: none;
+        }
+        
+        .roasted-smoke {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, rgba(120,70,40,0.6) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 20;
+            animation: smokeRise 1.2s ease-out forwards;
+        }
+        
+        @keyframes smokeRise {
+            0% {
+                opacity: 0.8;
+                transform: translateX(-50%) translateY(0) scale(0.5);
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-80px) scale(1.5);
+            }
+        }
+        
+        .fire-particle {
+            position: absolute;
+            width: 6px;
+            height: 12px;
+            background: linear-gradient(180deg, #ff8800, #ff3300);
+            border-radius: 50%;
+            filter: blur(1px);
+            animation: fireRise 0.6s ease-out forwards;
+            pointer-events: none;
+            z-index: 25;
+        }
+        
+        @keyframes fireRise {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.3);
+            }
+        }
+        
+        .leg-piece {
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+        }
+        
+        .multiplier-circle {
+            transition: all 0.25s cubic-bezier(0.34, 1.2, 0.64, 1);
+            backdrop-filter: blur(4px);
+        }
+        
+        .multiplier-circle:hover {
+            transform: scale(1.08);
+            border-color: #f59e0b;
+        }
+        
+        .btn-glow:active { transform: scale(0.96); }
+        
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #1a1d29; }
+        ::-webkit-scrollbar-thumb { background: #f59e0b; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-brandDark text-white font-sans overflow-x-hidden">
+
+    <!-- ==================== HEADER SECTION ==================== -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-cb-dark/95 backdrop-blur-md px-4 lg:px-10 py-3 lg:py-4 flex items-center justify-between border-b border-white/5">
+        <a href="index.html" class="flex items-center gap-3 lg:gap-4 cursor-pointer group">
+            <img src="assets/wesbets logo bg removed.png" alt="Wesbets Gaming" class="h-12 lg:h-16 w-auto transition-transform group-hover:scale-105">
+            <div class="flex items-center gap-1.5">
+                <span class="text-xl lg:text-3xl font-black tracking-tighter italic">Wesbets</span>
+            </div>
+        </a>
+
+        <nav class="hidden lg:flex absolute left-1/2 transform -translate-x-1/2 items-center gap-6 text-sm font-semibold">
+            <a href="aviator.html" class="hover:text-white transition-colors">Aviator</a>
+            <a href="crash.html" class="hover:text-white transition-colors">Crash</a>
+            <a href="chicken.html" class="hover:text-white transition-colors">Chicken Road</a>
+            <a href="roulette.html" class="hover:text-white transition-colors">Roulette</a>
+            <a href="slots.html" class="hover:text-white transition-colors">Slots</a>
+            <a href="roulette.html" class="hover:text-white transition-colors">Fishing</a>
+            <a href="games.html" class="hover:text-white transition-colors">Games</a>
+            <a href="rules.html" class="hover:text-white transition-colors">Promotions</a>
+        </nav>
+
+        <div class="flex items-center gap-2 lg:gap-3">
+            <div class="language-selector-simple hidden sm:block">
+                <div class="selected-language" id="selectedLanguage">
+                    <img src="https://flagcdn.com/w40/us.png" alt="US" class="selected-flag" id="selectedFlag">
+                    <span id="selectedLanguageName" class="hidden md:inline">English</span>
+                    <svg class="dropdown-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 9l6 6 6-6"/>
+                    </svg>
+                </div>
+                <select id="languageSelect" class="language-select-hidden">
+                    <optgroup label="Americas">
+                        <option value="es" data-flag="es" data-name="Español">🇪🇸 Spanish</option>
+                        <option value="pt-br" data-flag="br" data-name="Português (Brasil)">🇧🇷 Brazil</option>
+                        <option value="fr" data-flag="fr" data-name="Français">🇫🇷 French</option>
+                        <option value="ru" data-flag="ru" data-name="Русский">🇷🇺 Russian</option>
+                    </optgroup>
+                    <optgroup label="Western">
+                        <option value="en" data-flag="us" data-name="English (US)" selected>🇺🇸 US</option>
+                    </optgroup>
+                </select>
+            </div>
+            <div id="google_translate_element" style="display:none"></div>
+            <a href="https://www.facebook.com/profile.php?id=61586380964033"  rel="noopener noreferrer">
+                <button class="px-4 lg:px-6 py-2 lg:py-0 bg-gradient-to-r from-yellow-500 to-orange-600 text-black rounded-full text-xs lg:text-sm font-bold hover:brightness-110 transition-all shadow-[0_0_20px_rgba(245,158,11,0.3)] whitespace-nowrap">
+                    PLAY NOW
+                </button>
+            </a>
+            
+            <button class="lg:hidden p-2 text-white mobile-menu-trigger" id="mobileMenuTrigger">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay & Menu -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <span class="text-xl font-black tracking-tighter italic text-yellow-400">Wesbets</span>
+            <div class="mobile-menu-close" id="mobileMenuClose">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </div>
+        </div>
+        <div class="space-y-1">
+            <a href="games.html" class="mobile-menu-item">Games</a>
+            <a href="rules.html" class="mobile-menu-item">Promotions</a>
+            <a href="aviator.html" class="mobile-menu-item">Aviator</a>
+            <a href="crash.html" class="mobile-menu-item">Crash</a>
+            <a href="chicken.html" class="mobile-menu-item">Chicken Road</a>
+            <a href="roulette.html" class="mobile-menu-item">Roulette</a>
+            <a href="slots.html" class="mobile-menu-item">Slots</a>
+            <a href="roulette.html" class="mobile-menu-item">Fishing</a>
+        </div>
+        <div class="mt-6">
+            <label class="text-sm font-semibold text-gray-400 mb-2 block">Language</label>
+            <select id="mobileLanguageSelect" class="w-full bg-gradient-to-r from-purple-900/80 to-purple-800/80 border border-purple-500/30 rounded-xl p-3 text-white font-medium">
+                <option value="en" selected>🇺🇸 English (US)</option>
+                <option value="es">🇪🇸 Spanish</option>
+                <option value="pt-br">🇧🇷 Brazil</option>
+            </select>
+        </div>
+        <div class="mobile-menu-socials">
+            <a href="https://www.facebook.com/profile.php?id=61586380964033" target="_blank" class="mobile-menu-social-icon bg-[#1877F2]"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/wesbets1.0/" target="_blank" class="mobile-menu-social-icon bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500"><i class="fab fa-instagram"></i></a>
+            <a href="https://t.me/crx_15" target="_blank" class="mobile-menu-social-icon bg-[#0088cc]"><i class="fab fa-telegram-plane"></i></a>
+            <a href="https://www.facebook.com/profile.php?id=61586380964033" target="_blank" class="mobile-menu-social-icon bg-[#25D366]"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </div>
+
+    <!-- ==================== CHICKEN ROAD GAME SECTION ==================== -->
+    <main class="pt-20 md:pt-24">
+        <!-- Live Stats Bar -->
+        <div class="bg-[#0a0c12] px-4 py-2 flex items-center justify-between text-[10px] md:text-xs text-gray-400 border-b border-white/5">
+            <div class="flex items-center gap-5">
+                <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span> Live wins: <span class="text-green-400">+$1,247</span></span>
+                <span>Online: <span class="text-white font-bold">8.2k</span></span>
+            </div>
+            <div class="bg-orange-500/10 text-orange-400 px-3 py-0.5 rounded-full border border-orange-500/30 text-[9px] font-bold">🔥 HOT STREAK 🔥</div>
+        </div>
+
+        <!-- Game Track Area -->
+        <div class="relative h-[50vh] md:h-[60vh] flex bg-[#0a0c12] overflow-hidden border-b border-white/5">
+            <div id="gameTrack" class="flex w-full h-full transition-all duration-700 ease-out" style="will-change: transform;">
+                <div class="min-w-[110px] md:min-w-[160px] h-full flex flex-col justify-end items-center pb-8 relative" id="chickenContainer">
+                    <div id="chicken" class="w-14 md:w-20 chicken-animate relative z-10 transition-all duration-300">
+                        <img id="chickenImg" src="assets/chicken.png" alt="Chicken" class="w-full drop-shadow-2xl">
+                    </div>
+                    <div id="smokeContainer" class="absolute bottom-12 left-1/2 -translate-x-1/2 pointer-events-none"></div>
+                </div>
+            </div>
+            <div class="absolute bottom-0 w-full flex justify-around opacity-20 pointer-events-none">
+                <div class="w-24 h-12 bg-black rounded-t-2xl border-t border-gray-700"></div>
+                <div class="w-24 h-12 bg-black rounded-t-2xl border-t border-gray-700"></div>
+                <div class="w-24 h-12 bg-black rounded-t-2xl border-t border-gray-700"></div>
+                <div class="w-24 h-12 bg-black rounded-t-2xl border-t border-gray-700"></div>
+                <div class="w-24 h-12 bg-black rounded-t-2xl border-t border-gray-700"></div>
+            </div>
+        </div>
+
+        <!-- Game Controls Footer -->
+        <footer class="p-4 md:p-6 bg-brandDark">
+            <div class="max-w-6xl mx-auto bg-gradient-to-br from-[#1e1f2c] to-[#151824] p-4 md:p-6 rounded-2xl border border-white/10 shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-3 space-y-3">
+                        <div class="relative bg-black/40 p-1.5 rounded-xl flex items-center justify-between border border-white/15">
+                            <button id="minBetBtn" class="px-3 text-gray-400 hover:text-yellow-400 font-bold transition">MIN</button>
+                            <input id="betInput" type="number" value="0.6" class="bg-transparent text-center w-full font-extrabold text-white focus:outline-none text-sm md:text-base" step="0.1" min="0.2">
+                            <button id="maxBetBtn" class="px-3 text-gray-400 hover:text-yellow-400 font-bold transition">MAX</button>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2">
+                            <button onclick="setBetPreset(0.5)" class="bg-white/5 hover:bg-yellow-500/20 py-2 rounded-lg text-xs font-bold border border-white/10 transition">0.5 $</button>
+                            <button onclick="setBetPreset(1)" class="bg-white/5 hover:bg-yellow-500/20 py-2 rounded-lg text-xs font-bold border border-white/10 transition">1 $</button>
+                            <button onclick="setBetPreset(2)" class="bg-white/5 hover:bg-yellow-500/20 py-2 rounded-lg text-xs font-bold border border-white/10 transition">2 $</button>
+                            <button onclick="setBetPreset(7)" class="bg-white/5 hover:bg-yellow-500/20 py-2 rounded-lg text-xs font-bold border border-white/10 transition">7 $</button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 space-y-2">
+                        <div class="flex justify-between text-[10px] uppercase tracking-wider text-gray-400 font-bold px-1">
+                            <span>🐔 Difficulty</span>
+                            <span>🎲 Survival chance</span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-1 bg-black/30 p-1 rounded-xl">
+                            <button onclick="setDifficulty('easy')" id="btn-easy" class="diff-btn py-3 rounded-lg text-xs font-bold transition-all text-gray-400">Easy</button>
+                            <button onclick="setDifficulty('medium')" id="btn-medium" class="diff-btn py-3 rounded-lg text-xs font-bold bg-yellow-500/20 text-white border border-yellow-500/40">Medium</button>
+                            <button onclick="setDifficulty('hard')" id="btn-hard" class="diff-btn py-3 rounded-lg text-xs font-bold text-gray-400">Hard</button>
+                            <button onclick="setDifficulty('hardcore')" id="btn-hardcore" class="diff-btn py-3 rounded-lg text-xs font-bold text-gray-400">Hardcore</button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-4 grid grid-cols-2 gap-4">
+                        <button id="cashoutBtn" disabled class="flex flex-col items-center justify-center bg-gradient-to-br from-yellow-500 to-orange-600 hover:from-yellow-400 hover:to-orange-500 text-black font-black rounded-xl transition-all opacity-50 cursor-not-allowed transform active:scale-95 py-4 shadow-lg">
+                            <span class="text-xs uppercase tracking-wider font-black">🔥 CASH OUT 🔥</span>
+                            <span id="potentialWinDisplay" class="text-xl font-black">0.00 USD</span>
+                        </button>
+                        <button id="goBtn" class="bg-gradient-to-br from-emerald-500 to-green-700 hover:from-emerald-400 hover:to-green-600 text-white font-black rounded-xl text-2xl tracking-widest transition-all transform active:scale-95 py-4 shadow-xl flex items-center justify-center gap-2">
+                            <span>🐔</span> GO
+                        </button>
+                    </div>
+                </div>
+                <div class="mt-4 text-center">
+                    <div class="bg-gradient-to-r from-yellow-500/10 to-orange-500/10 rounded-full px-4 py-2 inline-flex items-center gap-3">
+                        <span class="text-xs text-gray-400">💰 BALANCE:</span>
+                        <span id="balanceDisplay" class="font-extrabold text-yellow-400 text-sm md:text-base">999 992.80</span>
+                        <span class="text-yellow-500 text-xs font-bold">USD</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ==================== FOOTER SECTION ==================== -->
+    <div class="regular-content">
+        <footer class="bg-cb-dark pt-10 lg:pt-12 md:pt-16 xl:pt-20 pb-5 lg:pb-6 md:pb-8 xl:pb-10 px-4 lg:px-6 border-t border-white/5">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 lg:gap-6 md:gap-8 xl:gap-12 mb-8 lg:mb-12 md:mb-16 xl:mb-20 text-[10px] lg:text-xs">
+                    <div><h4 class="font-black uppercase mb-3 lg:mb-4 tracking-widest">Resources</h4><ul class="space-y-1 lg:space-y-2 text-gray-400"><li>Home</li><li>Games</li><li>Offers</li></ul></div>
+                    <div><h4 class="font-black uppercase mb-3 lg:mb-4 tracking-widest">Platforms</h4><ul class="space-y-1 lg:space-y-2 text-gray-400"><li>Orion Stars</li><li>Game Vault</li><li>Juwa</li><li>Gameroom</li><li>Vegas Sweeps</li></ul></div>
+                    <div><h4 class="font-black uppercase mb-3 lg:mb-4 tracking-widest">Games</h4><ul class="space-y-1 lg:space-y-2 text-gray-400"><li>Casino</li><li>Blackjack</li><li>Roulette</li><li>Slots</li><li>Crash</li><li>Fishing</li></ul></div>
+                    <div><h4 class="font-black uppercase mb-3 lg:mb-4 tracking-widest">Grand Slams</h4><ul class="space-y-1 lg:space-y-2 text-gray-400"><li>Dice</li><li>Temple Run</li><li>Shooter</li><li>Black Jack</li><li>Magic Wheels</li></ul></div>
+                </div>
+                <div class="flex flex-col md:flex-row justify-between items-center pt-5 lg:pt-6 border-t border-white/5 gap-4">
+                    <div class="flex gap-3 lg:gap-4">
+                        <a href="https://www.facebook.com/profile.php?id=61586380964033" target="_blank" class="opacity-40 hover:opacity-100 transition"><div class="w-6 h-6 lg:w-7 lg:h-7 rounded-full bg-[#1877F2] flex items-center justify-center"><i class="fab fa-facebook-f text-white text-[10px]"></i></div></a>
+                        <a href="https://www.instagram.com/wesbets1.0/" target="_blank" class="opacity-40 hover:opacity-100 transition"><div class="w-6 h-6 lg:w-7 lg:h-7 rounded-full bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 flex items-center justify-center"><i class="fab fa-instagram text-white text-[10px]"></i></div></a>
+                        <a href="https://t.me/crx_15" target="_blank" class="opacity-40 hover:opacity-100 transition"><div class="w-6 h-6 lg:w-7 lg:h-7 rounded-full bg-[#0088cc] flex items-center justify-center"><i class="fab fa-telegram-plane text-white text-[10px]"></i></div></a>
+                        <a href="https://www.youtube.com/@Nova-n2m" target="_blank" class="opacity-40 hover:opacity-100 transition"><div class="w-6 h-6 lg:w-7 lg:h-7 rounded-full bg-[#FF0000] flex items-center justify-center"><i class="fab fa-youtube text-white text-[10px]"></i></div></a>
+                    </div>
+                    <div class="text-[8px] lg:text-[9px] text-gray-400 text-center md:text-right">#1 global Casino Platform | Wesbets Gaming | Chicken Road - Cross the road, win big!<br>Play responsibly. 18+</div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // ==================== CHICKEN ROAD GAME LOGIC ====================
+        const MULTIPLIERS = [1.25, 2.80, 5.20, 12.50, 18.90, 29.40, 48.60, 85.30, 168.20, 412.90, 1250.00];
+        const DIFFICULTIES = { easy: { winProb: 0.82 }, medium: { winProb: 0.62 }, hard: { winProb: 0.38 }, hardcore: { winProb: 0.18 } };
+        
+        let balance = 999992.80;
+        let currentBet = 0.6;
+        let currentLane = -1;
+        let isPlaying = false;
+        let difficulty = 'medium';
+        let animationInProgress = false;
+        
+        const gameTrack = document.getElementById('gameTrack');
+        const chickenDiv = document.getElementById('chicken');
+        const chickenImg = document.getElementById('chickenImg');
+        const smokeContainer = document.getElementById('smokeContainer');
+        const goBtn = document.getElementById('goBtn');
+        const cashoutBtn = document.getElementById('cashoutBtn');
+        const betInput = document.getElementById('betInput');
+        const balanceDisplay = document.getElementById('balanceDisplay');
+        const potentialWinDisplay = document.getElementById('potentialWinDisplay');
+        
+        function createFireAndSmoke() {
+            smokeContainer.innerHTML = '';
+            const smoke = document.createElement('div');
+            smoke.className = 'roasted-smoke';
+            smokeContainer.appendChild(smoke);
+            for (let i = 0; i < 18; i++) {
+                setTimeout(() => {
+                    const fire = document.createElement('div');
+                    fire.className = 'fire-particle';
+                    const randomX = (Math.random() - 0.5) * 40;
+                    fire.style.left = `calc(50% + ${randomX}px)`;
+                    fire.style.bottom = '20px';
+                    smokeContainer.appendChild(fire);
+                    setTimeout(() => fire.remove(), 700);
+                }, i * 40);
+            }
+        }
+        
+        function roastChickenAndTransform() {
+            chickenDiv.classList.remove('chicken-animate');
+            chickenDiv.classList.add('chicken-roasted');
+            createFireAndSmoke();
+            const burnText = document.createElement('div');
+            burnText.innerText = '🔥 SIZZLE 🔥';
+            burnText.style.cssText = 'position:absolute; bottom:-30px; left:50%; transform:translateX(-50%); font-size:10px; font-weight:bold; color:#ff884d; white-space:nowrap; animation:fireGlow 0.3s infinite alternate';
+            chickenDiv.appendChild(burnText);
+            setTimeout(() => {
+                chickenImg.src = "assets/chickenroast.png";
+                chickenDiv.style.transform = 'scale(0.9) rotate(5deg)';
+                chickenDiv.classList.add('leg-piece');
+                setTimeout(() => burnText?.remove(), 1200);
+            }, 550);
+        }
+        
+        function resetChickenToNormal() {
+            chickenDiv.classList.remove('chicken-roasted', 'leg-piece');
+            chickenDiv.classList.add('chicken-animate');
+            chickenImg.src = "assets/chicken.png";
+            chickenDiv.style.transform = 'scale(1) rotate(0deg)';
+            smokeContainer.innerHTML = '';
+        }
+        
+        function initLanes() {
+            while(gameTrack.children.length > 1) gameTrack.removeChild(gameTrack.lastChild);
+            MULTIPLIERS.forEach((mult, index) => {
+                const lane = document.createElement('div');
+                lane.className = `lane-border min-w-[110px] md:min-w-[160px] h-full flex flex-col justify-center items-center gap-20 relative transition-all`;
+                lane.id = `lane-${index}`;
+                lane.innerHTML = `<div class="w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-white/10 flex items-center justify-center bg-[#1e1f2c]/80 text-gray-300 font-black text-lg md:text-xl transition-all duration-300 multiplier-circle backdrop-blur-sm shadow-lg">${mult}x</div>`;
+                gameTrack.appendChild(lane);
+            });
+        }
+        
+        function setBetPreset(val) { if(!isPlaying && !animationInProgress) betInput.value = val; }
+        window.setBetPreset = setBetPreset;
+        
+        function setDifficulty(lvl) {
+            if(isPlaying || animationInProgress) return;
+            difficulty = lvl;
+            document.querySelectorAll('.diff-btn').forEach(b => {
+                b.classList.remove('bg-yellow-500/20', 'text-white', 'border-yellow-500/40');
+                b.classList.add('text-gray-400', 'bg-white/5');
+            });
+            const activeBtn = document.getElementById(`btn-${lvl}`);
+            activeBtn.classList.add('bg-yellow-500/20', 'text-white', 'border', 'border-yellow-500/40');
+        }
+        window.setDifficulty = setDifficulty;
+        
+        function updateUI() {
+            balanceDisplay.innerText = balance.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            if(isPlaying && currentLane >= 0) {
+                const winPotential = currentBet * MULTIPLIERS[currentLane];
+                potentialWinDisplay.innerText = `${winPotential.toFixed(2)} USD`;
+                cashoutBtn.disabled = false;
+                cashoutBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                betInput.disabled = true;
+                goBtn.innerHTML = `<span>🐔</span> NEXT ➡️`;
+            } else {
+                potentialWinDisplay.innerText = "0.00 USD";
+                cashoutBtn.disabled = true;
+                cashoutBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                betInput.disabled = false;
+                goBtn.innerHTML = `<span>🐔</span> GO`;
+            }
+        }
+        
+        async function moveChickenToLane(laneIndex) {
+            const laneWidth = window.innerWidth < 768 ? 110 : 160;
+            const targetX = (laneIndex + 1) * laneWidth;
+            const chickenContainer = document.getElementById('chickenContainer');
+            if(chickenContainer) chickenContainer.style.transform = `translateX(${targetX}px)`;
+            if(laneIndex > 2) gameTrack.style.transform = `translateX(-${(laneIndex - 2) * laneWidth}px)`;
+            await new Promise(r => setTimeout(r, 380));
+        }
+        
+        async function gameOver() {
+            roastChickenAndTransform();
+            updateUI();
+            isPlaying = false;
+            goBtn.innerHTML = `<span>💀</span> LOST`;
+            goBtn.classList.remove('bg-gradient-to-br', 'from-emerald-500', 'to-green-700');
+            goBtn.classList.add('bg-gradient-to-br', 'from-red-600', 'to-red-800');
+            cashoutBtn.disabled = true;
+            setTimeout(() => {
+                resetGameVisuals();
+                goBtn.innerHTML = `<span>🐔</span> GO`;
+                goBtn.classList.remove('bg-gradient-to-br', 'from-red-600', 'to-red-800');
+                goBtn.classList.add('bg-gradient-to-br', 'from-emerald-500', 'to-green-700');
+                updateUI();
+                animationInProgress = false;
+            }, 2100);
+        }
+        
+        function resetGameVisuals() {
+            currentLane = -1;
+            isPlaying = false;
+            const chickenContainer = document.getElementById('chickenContainer');
+            if(chickenContainer) chickenContainer.style.transform = `translateX(0px)`;
+            gameTrack.style.transform = `translateX(0px)`;
+            document.querySelectorAll('.multiplier-circle').forEach(c => {
+                c.classList.remove('border-green-500', 'text-green-400', 'scale-110');
+                c.classList.add('border-white/10');
+            });
+            resetChickenToNormal();
+            updateUI();
+        }
+        
+        async function handleGo() {
+            if(animationInProgress) return;
+            if(!isPlaying) {
+                currentBet = parseFloat(betInput.value);
+                if(isNaN(currentBet) || currentBet <= 0) currentBet = 0.5;
+                if(balance < currentBet) { alert("Insufficient funds!"); return; }
+                balance -= currentBet;
+                isPlaying = true;
+                currentLane = 0;
+                resetChickenToNormal();
+                const chickenContainer = document.getElementById('chickenContainer');
+                if(chickenContainer) chickenContainer.style.transform = `translateX(0px)`;
+                gameTrack.style.transform = `translateX(0px)`;
+                document.querySelectorAll('.multiplier-circle').forEach(c => c.classList.remove('border-green-500', 'text-green-400', 'scale-110'));
+                updateUI();
+                await moveChickenToLane(0);
+                const roll = Math.random();
+                const survive = roll < DIFFICULTIES[difficulty].winProb;
+                if(!survive) { await gameOver(); }
+                else {
+                    const activeCircle = document.getElementById(`lane-${currentLane}`)?.querySelector('.multiplier-circle');
+                    if(activeCircle) activeCircle.classList.add('border-green-500', 'text-green-400', 'scale-110');
+                }
+                return;
+            }
+            if(animationInProgress) return;
+            animationInProgress = true;
+            if(currentLane < MULTIPLIERS.length - 1) {
+                currentLane++;
+                await moveChickenToLane(currentLane);
+                const roll = Math.random();
+                const survive = roll < DIFFICULTIES[difficulty].winProb;
+                if(!survive) { await gameOver(); }
+                else {
+                    document.querySelectorAll('.multiplier-circle').forEach(c => c.classList.remove('border-green-500', 'text-green-400', 'scale-110'));
+                    const activeCircle = document.getElementById(`lane-${currentLane}`)?.querySelector('.multiplier-circle');
+                    if(activeCircle) activeCircle.classList.add('border-green-500', 'text-green-400', 'scale-110');
+                    updateUI();
+                }
+            } else {
+                const finalWin = currentBet * MULTIPLIERS[MULTIPLIERS.length-1];
+                balance += finalWin;
+                isPlaying = false;
+                updateUI();
+                resetGameVisuals();
+                alert(`🎉 GRAND SLAM! You won ${finalWin.toFixed(2)} USD! 🎉`);
+            }
+            animationInProgress = false;
+        }
+        
+        function handleCashout() {
+            if(!isPlaying || animationInProgress) return;
+            if(currentLane >= 0 && MULTIPLIERS[currentLane]) {
+                const winAmount = currentBet * MULTIPLIERS[currentLane];
+                balance += winAmount;
+                isPlaying = false;
+                updateUI();
+                resetGameVisuals();
+                const msg = document.createElement('div');
+                msg.innerText = `✅ CASHED OUT! +${winAmount.toFixed(2)} USD ✅`;
+                msg.style.cssText = 'position:fixed; bottom:30%; left:50%; transform:translateX(-50%); background:#10b981; color:white; padding:10px 24px; border-radius:40px; font-weight:bold; z-index:999; box-shadow:0 0 20px rgba(16,185,129,0.6)';
+                document.body.appendChild(msg);
+                setTimeout(() => msg.remove(), 1800);
+            }
+        }
+        
+        goBtn.addEventListener('click', handleGo);
+        cashoutBtn.addEventListener('click', handleCashout);
+        document.getElementById('minBetBtn').addEventListener('click', () => { if(!isPlaying) betInput.value = 0.2; });
+        document.getElementById('maxBetBtn').addEventListener('click', () => { if(!isPlaying) betInput.value = 250; });
+        
+        initLanes();
+        updateUI();
+        setDifficulty('medium');
+        
+        // ==================== HEADER & LANGUAGE SCRIPTS ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuTrigger = document.getElementById('mobileMenuTrigger');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+            const mobileMenuClose = document.getElementById('mobileMenuClose');
+            if (mobileMenuTrigger && mobileMenu && mobileMenuOverlay) {
+                mobileMenuTrigger.addEventListener('click', () => { mobileMenu.classList.add('active'); mobileMenuOverlay.classList.add('active'); document.body.style.overflow = 'hidden'; });
+                const closeMenu = () => { mobileMenu.classList.remove('active'); mobileMenuOverlay.classList.remove('active'); document.body.style.overflow = ''; };
+                if (mobileMenuClose) mobileMenuClose.addEventListener('click', closeMenu);
+                mobileMenuOverlay.addEventListener('click', closeMenu);
+            }
+            const mobileLangSelect = document.getElementById('mobileLanguageSelect');
+            const mainLangSelect = document.getElementById('languageSelect');
+            if (mobileLangSelect && mainLangSelect) {
+                mobileLangSelect.value = mainLangSelect.value;
+                mobileLangSelect.addEventListener('change', (e) => { mainLangSelect.value = e.target.value; const event = new Event('change', { bubbles: true }); mainLangSelect.dispatchEvent(event); });
+            }
+        });
+        
+        (function() {
+            const MAP = { "en":"en", "es":"es", "pt-br":"pt", "fr":"fr", "ru":"ru" };
+            window.googleTranslateElementInit = function() {
+                new google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'google_translate_element');
+                const saved = localStorage.getItem("lang") || "en";
+                setLanguage(saved, false);
+                const select = document.getElementById('languageSelect');
+                if (select) select.value = saved;
+            };
+            function setLanguage(appValue, reload = true) {
+                const tgt = MAP[appValue] || "en";
+                localStorage.setItem("lang", appValue);
+                const cookieVal = "/auto/" + tgt;
+                const exp = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toUTCString();
+                document.cookie = "googtrans=" + cookieVal + "; expires=" + exp + "; path=/";
+                if (reload) location.reload();
+            }
+            document.addEventListener('DOMContentLoaded', () => {
+                const select = document.getElementById('languageSelect');
+                const selectedDiv = document.getElementById('selectedLanguage');
+                if (select && selectedDiv) {
+                    const saved = localStorage.getItem("lang") || "en";
+                    const savedOption = select.querySelector(`option[value="${saved}"]`) || select.querySelector('option[value="en"]');
+                    if (savedOption) {
+                        const flagImg = document.getElementById('selectedFlag');
+                        const nameSpan = document.getElementById('selectedLanguageName');
+                        if(flagImg && savedOption.dataset.flag) flagImg.src = `https://flagcdn.com/w40/${savedOption.dataset.flag}.png`;
+                        if(nameSpan && savedOption.dataset.name) nameSpan.textContent = savedOption.dataset.name;
+                    }
+                    selectedDiv.addEventListener('click', () => select.click());
+                    select.addEventListener('change', function(e) {
+                        const opt = this.options[this.selectedIndex];
+                        const flagImg = document.getElementById('selectedFlag');
+                        const nameSpan = document.getElementById('selectedLanguageName');
+                        if(opt.dataset.flag && flagImg) flagImg.src = `https://flagcdn.com/w40/${opt.dataset.flag}.png`;
+                        if(opt.dataset.name && nameSpan) nameSpan.textContent = opt.dataset.name;
+                        setLanguage(this.value, true);
+                    });
+                }
+            });
+            const s = document.createElement('script');
+            s.src = "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+            s.defer = true;
+            document.head.appendChild(s);
+        })();
+    </script>
+</body>
+</html>
